@@ -273,6 +273,26 @@ export default async function FichaProyecto({ params }) {
     }
   }
 
+  // Fallback GEO (solo 52 fichas tienen m²): comparar el precio de ENTRADA contra proyectos del mismo
+  // barrio cuya unidad más chica tiene la misma cantidad de ambientes (manzanas con manzanas).
+  let entradaCtx = null;
+  if (!precioCtx && precioDesdeNum) {
+    const _minAmb = (nums) => { const n = (nums || []).map((x) => (/^mono/i.test(String(x)) ? 1 : parseInt(x, 10))).filter((x) => x > 0); return n.length ? Math.min(...n) : null; };
+    const yo = allMapped.find((m) => m.slug === d.slug);
+    const amb = _minAmb(yo && yo.ambientesNums);
+    const curTop = _topBarrio(barrio);
+    if (amb && curTop) {
+      const pares = allMapped
+        .filter((m) => m.slug !== d.slug && m.precioDesde && _topBarrio(m.barrio) === curTop && _minAmb(m.ambientesNums) === amb)
+        .map((m) => m.precioDesde);
+      if (pares.length >= 4) {
+        const sorted = [...pares].sort((a, b) => a - b);
+        const median = sorted[Math.floor(sorted.length / 2)];
+        entradaCtx = { median, n: pares.length, amb, diffPct: Math.round(((precioDesdeNum - median) / median) * 100), barrioLabel: curTop };
+      }
+    }
+  }
+
   // Galería: featured + fotos del campo `galeria` (proxied) + imágenes del contenido.
   // `galeria` es un array de URLs (renders/fotos reales del proyecto) en el dato del
   // desarrollo (top-level o acf.galeria). Únicas, hasta 8 para una galería completa.
@@ -319,8 +339,26 @@ export default async function FichaProyecto({ params }) {
   const resumenIA = [
     `${nombre} es un proyecto de departamentos en pozo en ${barrio || 'Buenos Aires'}${direccion && !String(direccion).startsWith(barrio) ? ` (${String(direccion).replace(/, CABA$/, '')})` : ''}${_quien ? `, ${_quien}` : ''}.`,
     precioDesdeNum ? `Precio desde USD ${precioDesdeNum.toLocaleString('es-AR')}${precioM2Num ? ` (USD ${precioM2Num.toLocaleString('es-AR')} por m²)` : ''}.` : (precioM2Num ? `Valor de referencia: USD ${precioM2Num.toLocaleString('es-AR')} por m².` : ''),
+    precioCtx
+      ? (precioCtx.diffPct <= -3
+          ? `Está ${Math.abs(precioCtx.diffPct)}% por debajo de la mediana de ${precioCtx.barrioLabel} (USD ${precioCtx.median.toLocaleString('es-AR')}/m² en ${precioCtx.n} proyectos en pozo relevados).`
+          : precioCtx.diffPct >= 3
+            ? `Está ${precioCtx.diffPct}% por encima de la mediana de ${precioCtx.barrioLabel} (USD ${precioCtx.median.toLocaleString('es-AR')}/m² en ${precioCtx.n} proyectos en pozo relevados).`
+            : `Está en línea con la mediana de ${precioCtx.barrioLabel} (USD ${precioCtx.median.toLocaleString('es-AR')}/m² en ${precioCtx.n} proyectos en pozo relevados).`)
+      : entradaCtx
+        ? (() => {
+            const tip = entradaCtx.amb === 1 ? 'monoambientes o 1 ambiente' : `${entradaCtx.amb} ambientes`;
+            const ref = `la mediana de USD ${entradaCtx.median.toLocaleString('es-AR')} de ${entradaCtx.n} proyectos en pozo de ${entradaCtx.barrioLabel} que arrancan en ${tip}`;
+            return entradaCtx.diffPct <= -3
+              ? `Su precio de entrada está ${Math.abs(entradaCtx.diffPct)}% por debajo de ${ref}.`
+              : entradaCtx.diffPct >= 3
+                ? `Su precio de entrada está ${entradaCtx.diffPct}% por encima de ${ref}.`
+                : `Su precio de entrada está en línea con ${ref}.`;
+          })()
+        : '',
     _amb ? `Unidades de ${_amb}.` : '',
     entrega ? `Entrega estimada: ${entrega}.` : '',
+    `Datos relevados por Departamentos en Pozo, actualizados a ${new Date().toLocaleDateString('es-AR', { month: 'long', year: 'numeric' })}.`,
   ].filter(Boolean).join(' ');
 
   // Resumen tipo Zillow (bd | ba | sqft) adaptado a pozo.

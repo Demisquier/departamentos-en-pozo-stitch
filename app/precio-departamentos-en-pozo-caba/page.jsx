@@ -6,7 +6,7 @@ import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import AlertaCTA from "../_ui/AlertaCTA";
 import { SITE } from "../../lib/wp";
-import { catalogoConSellos, statsPorBarrio, statsGlobal, usd, mesAnio } from "../../lib/statsPozo";
+import { catalogoConSellos, statsPorBarrio, statsGlobal, statsEntradaPorBarrio, usd, mesAnio } from "../../lib/statsPozo";
 
 export const revalidate = 86400;
 const URL = `${SITE}/precio-departamentos-en-pozo-caba/`;
@@ -27,10 +27,14 @@ export default async function PrecioPozoPage() {
   const conM2 = filas.filter((f) => f.medM2);
   const barato = conM2[0], caro = conM2[conM2.length - 1];
   const mes = mesAnio();
+  const entrada = statsEntradaPorBarrio(items).sort((a, b) => b.n - a.n);
+  const _celda = (c) => (c ? `${usd(c.med)} (${c.n})` : "—");
+  const ej2 = entrada.filter((f) => f.a2).sort((a, b) => b.a2.n - a.a2.n)[0];
 
   const faq = [
     ["¿Cuánto cuesta un departamento en pozo en CABA?", `En ${mes}, la mediana del precio de lista en pozo es ${usd(g.medM2)} por m² (rango intercuartil ${usd(g.p25)}–${usd(g.p75)}), calculada sobre ${g.nM2} proyectos con precio publicado. El "precio desde" mediano es ${usd(g.medDesde)}.`],
     ["¿Cuál es el barrio más barato para comprar en pozo?", barato ? `Entre los barrios con al menos 3 proyectos con precio, el más accesible es ${barato.label} (mediana ${usd(barato.medM2)}/m²) y el más caro ${caro.label} (${usd(caro.medM2)}/m²).` : "Depende del mes; mirá la tabla actualizada."],
+    ...(ej2 ? [[`¿Cuánto cuesta un 2 ambientes en pozo en ${ej2.label}?`, `En ${mes}, los proyectos en pozo de ${ej2.label} que arrancan en 2 ambientes tienen un precio de entrada mediano de ${usd(ej2.a2.med)} (${ej2.a2.n} proyectos relevados). Mirá la tabla por barrio y ambientes para otras zonas.`]] : []),
     ["¿El pozo es más barato que un usado o un a estrenar?", "En general el pozo cotiza por debajo del a estrenar terminado de la misma zona, como compensación por el riesgo y el plazo de obra. La diferencia varía por barrio y por desarrolladora: compará siempre el USD/m² del proyecto contra la mediana de su barrio."],
     ["¿Cómo se calcula este índice?", "Tomamos el precio por m² y el 'precio desde' publicados por la desarrolladora o la comercializadora en cada ficha activa del catálogo, agrupamos por barrio y usamos la mediana (no el promedio) para que un proyecto de lujo no distorsione el dato. Mostramos solo barrios con 3 o más proyectos con precio."],
   ];
@@ -80,6 +84,34 @@ export default async function PrecioPozoPage() {
         </table>
       </div>
       <p className="text-[12.5px] text-on-surface-variant mt-2">Fuente: fichas activas de Departamentos en Pozo (precios de lista publicados por cada desarrolladora o comercializadora). Actualizado {mes}.</p>
+
+      {entrada.length > 0 && (
+        <>
+          <h2 id="precio-por-ambientes" className="font-headline-sm text-headline-sm text-primary mt-12 mb-2">Cuánto cuesta entrar: precio desde por barrio y ambientes</h2>
+          <p className="text-body-md text-on-surface-variant mb-3">
+            Mediana del "precio desde" (unidad más chica) de los proyectos en pozo de cada barrio, según con cuántos ambientes arrancan.
+            {ej2 ? ` Por ejemplo, en ${ej2.label} un proyecto que arranca en 2 ambientes tiene un precio de entrada mediano de ${usd(ej2.a2.med)} (${ej2.a2.n} proyectos).` : ""}
+          </p>
+          <div className="overflow-x-auto border border-outline-variant rounded-xl">
+            <table className="w-full text-[14px]">
+              <thead className="bg-surface-container-low text-on-surface-variant">
+                <tr>{["Barrio", "Mono / 1 amb", "2 ambientes", "3 ambientes"].map((h) => <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {entrada.map((f) => (
+                  <tr key={f.slug} className="border-t border-outline-variant">
+                    <td className="px-3 py-2"><Link href={`/desarrollos-inmobiliarios-en-${f.slug}/`} className="text-primary font-medium hover:underline">{f.label}</Link></td>
+                    <td className="px-3 py-2 whitespace-nowrap">{_celda(f.a1)}</td>
+                    <td className="px-3 py-2 whitespace-nowrap">{_celda(f.a2)}</td>
+                    <td className="px-3 py-2 whitespace-nowrap">{_celda(f.a3)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-[12.5px] text-on-surface-variant mt-2">Entre paréntesis, cantidad de proyectos. Solo celdas con 3 o más proyectos. Precio de lista en USD, sin cochera.</p>
+        </>
+      )}
 
       <div className="mt-10 grid md:grid-cols-3 gap-4">
         {[

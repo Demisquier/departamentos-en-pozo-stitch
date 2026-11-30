@@ -325,8 +325,26 @@ async function callTool(rawName, args, req) {
     const id = args && (args.id || args.slug);
     const m = mapped.find((x) => x.slug === id);
     if (!m) return fail({ error: "not_found", id: id || null });
+    // Contexto de precio vs. el barrio (misma lógica que la ficha web): m² si hay ≥3 pares, si no
+    // precio de entrada vs. proyectos del barrio que arrancan en la misma tipología (≥4 pares).
+    const _top = (b) => (String(b || "").startsWith("Palermo") ? "Palermo" : String(b || ""));
+    const _minA = (n) => { const v = (n || []).map((x) => (/^mono/i.test(String(x)) ? 1 : parseInt(x, 10))).filter((x) => x > 0); return v.length ? Math.min(...v) : null; };
+    const _med = (arr) => { const s = [...arr].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+    let contexto = "";
+    const p2 = m.precioM2 ? mapped.filter((x) => x.slug !== m.slug && x.precioM2 && _top(x.barrio) === _top(m.barrio)).map((x) => x.precioM2) : [];
+    if (p2.length >= 3) {
+      const md = _med(p2), dp = Math.round(((m.precioM2 - md) / md) * 100);
+      contexto = `Precio por m² ${dp <= -3 ? `${Math.abs(dp)}% por debajo de` : dp >= 3 ? `${dp}% por encima de` : "en línea con"} la mediana de ${_top(m.barrio)} (USD ${md}/m², ${p2.length} proyectos en pozo).`;
+    } else if (m.precioDesde && _minA(m.ambientesNums)) {
+      const a = _minA(m.ambientesNums);
+      const pe = mapped.filter((x) => x.slug !== m.slug && x.precioDesde && _top(x.barrio) === _top(m.barrio) && _minA(x.ambientesNums) === a).map((x) => x.precioDesde);
+      if (pe.length >= 4) {
+        const md = _med(pe), dp = Math.round(((m.precioDesde - md) / md) * 100);
+        contexto = `Precio de entrada ${dp <= -3 ? `${Math.abs(dp)}% por debajo de` : dp >= 3 ? `${dp}% por encima de` : "en línea con"} la mediana (USD ${md}) de ${pe.length} proyectos en pozo de ${_top(m.barrio)} que arrancan en ${a} ambiente(s).`;
+      }
+    }
     return ok({
-      id: m.slug, title: `${m.nombre}${m.barrio ? " — " + m.barrio : ""}`, url: fichaUrl(m.slug), text: fichaTexto(m),
+      id: m.slug, title: `${m.nombre}${m.barrio ? " — " + m.barrio : ""}`, url: fichaUrl(m.slug), text: fichaTexto(m) + (contexto ? ". " + contexto : ""),
       metadata: {
         barrio: m.barrio || null, direccion: m.direccion || null, precio_desde_usd: m.precioDesde || null, precio_m2_usd: m.precioM2 || null,
         ambientes: m.ambientes || null, entrega: m.entrega || null, entrega_anio: m.entregaAnio || null, etapa: m.etapa || null,

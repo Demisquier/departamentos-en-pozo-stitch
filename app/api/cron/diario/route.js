@@ -8,6 +8,7 @@
 // (solo conteos), así que no hay riesgo de abuso ni de filtrar información.
 import { GET as leadsDestino } from "../leads-destino/route";
 import { compactarMetricas } from "../../../../lib/metricas";
+import { pingIndexNow } from "../../../../lib/indexnow";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -46,5 +47,7 @@ export async function GET(req) {
     try { const x = await fn(r); out[k] = resumen(await x.json()); } catch (e) { out[k] = { ok: false, error: e.message }; }
   }
   try { out.metricas = resumen(await compactarMetricas()); } catch (e) { out.metricas = { ok: false, error: e.message }; }
+  // 4) IndexNow: avisa a Bing (índice que usa ChatGPT search) las fichas/guías cambiadas en 48 h.
+  try { out.indexnow = resumen(await pingIndexNow()); } catch (e) { out.indexnow = { ok: false, error: e.message }; }
   return Response.json(out);
 }

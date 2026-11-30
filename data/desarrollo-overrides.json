@@ -688,11 +688,8 @@
   "render_url": "https://static.tokkobroker.com/dev_water_pics/18109403554242746030256466872870125858784494344692818787298074779215087844103.jpg",
   "fecha_entrega": "20271001",
   "tipologias": [
-   "1_ambiente",
    "2_ambientes",
-   "3_ambientes",
-   "4_ambientes",
-   "4_mas"
+   "3_ambientes"
   ],
   "direccion": "Av. Jorge Newbery 3710"
  },
@@ -778,7 +775,8 @@
    "2_ambientes",
    "3_ambientes"
   ],
-  "direccion": "Av. San Martín 64"
+  "direccion": "Av. San Martín 64",
+  "precio_desde": 83000
  },
  "40302": {
   "render_url": "https://api.wbsuite.app/public/5a7ce7556c3db94.jpg",
@@ -811,7 +809,13 @@
   "precio_desde": 93000
  },
  "41003": {
-  "desarrolladora": "IRSA"
+  "desarrolladora": "IRSA",
+  "precio_desde": 150700,
+  "tipologias": [
+   "1_ambiente",
+   "2_ambientes",
+   "3_ambientes"
+  ]
  },
  "10198": {
   "precio_desde": 123567
@@ -851,5 +855,49 @@
  },
  "44001": {
   "precio_desde": 338000
+ },
+ "30051": {
+  "precio_desde": 176000,
+  "tipologias": [
+   "1_ambiente",
+   "2_ambientes",
+   "3_ambientes",
+   "4_ambientes"
+  ]
+ },
+ "30139": {
+  "precio_desde": 190642,
+  "tipologias": [
+   "2_ambientes",
+   "3_ambientes"
+  ]
+ },
+ "43004": {
+  "precio_desde": 189000,
+  "tipologias": [
+   "2_ambientes",
+   "3_ambientes",
+   "4_ambientes"
+  ]
+ },
+ "10205": {
+  "tipologias": [
+   "1_ambiente",
+   "2_ambientes",
+   "3_ambientes",
+   "4_ambientes"
+  ]
+ },
+ "30033": {
+  "tipologias": [
+   "4_ambientes"
+  ]
+ },
+ "45023": {
+  "tipologias": [
+   "2_ambientes",
+   "3_ambientes",
+   "4_ambientes"
+  ]
  }
 }
