@@ -376,7 +376,7 @@
   "brigos-nunez-nunez": {
    "email": "contacto@grupobriones.com.ar",
    "dev": "Grupo Briones",
-   "proyecto": "Brigos Nunez"
+   "proyecto": "Briones Cabildo"
   },
   "echeverria-4957-villa-urquiza": {
    "email": "info@gomezdemontanari.com.ar",
@@ -2610,6 +2610,21 @@
    "comercial": "emprendimientos@toribioachaval.com",
    "comNombre": "Toribio Achával",
    "proyecto": "Sunny"
+  },
+  "casa-huidobro-saavedra": {
+   "email": "contacto@grupobriones.com.ar",
+   "dev": "Grupo Briones",
+   "proyecto": "Briones Huidobro"
+  },
+  "larrea-844-barrio-norte": {
+   "email": "contacto@grupobriones.com.ar",
+   "dev": "Grupo Briones",
+   "proyecto": "Brigos Larrea"
+  },
+  "briones-vedia-saavedra": {
+   "email": "contacto@grupobriones.com.ar",
+   "dev": "Grupo Briones",
+   "proyecto": "Briones Vedia"
   }
  },
  "devs": {

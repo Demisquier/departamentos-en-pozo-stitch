@@ -151,24 +151,28 @@
   "amenities": "Piscina cubierta, piscina exterior, SUM, gimnasio, parrillas, coworking, sala de reuniones, spa"
  },
  "10158": {
-  "desarrolladora": "Interwin Marketing Inmobiliario"
+  "desarrolladora": "Interwin Marketing Inmobiliario",
+  "amenities": "terraza verde con piscina y solárium, parrillas, guardabicicletas"
  },
  "10159": {
   "desarrolladora": "GCH (Grupo Chomer)",
   "amenities": "Piscina cubierta y descubierta, spa, solárium, sauna, business center, gimnasio, SUM, jardín interno, terraza parquizada, laundry"
  },
  "10160": {
-  "desarrolladora": "Interwin Marketing Inmobiliario"
+  "desarrolladora": "Interwin Marketing Inmobiliario",
+  "amenities": "piscina, solárium, gimnasio, sauna, ducha escocesa, cowork, sala de reuniones, laundry, parrilla"
  },
  "10161": {
   "amenities": "Terraza, parrilla, SUM, coworking, gimnasio, pileta con solárium, laundry",
   "desarrolladora": "Interwin Marketing Inmobiliario"
  },
  "10162": {
-  "desarrolladora": "Grupo Premiere"
+  "desarrolladora": "Grupo Premiere",
+  "amenities": "pileta, solárium, gimnasio, SUM, laundry"
  },
  "10163": {
-  "desarrolladora": "Soldati"
+  "desarrolladora": "Soldati",
+  "amenities": "rooftop y SUM con parrilla, solárium con jacuzzi, sauna, sala de relax, gimnasio, laundry, bicicleteros, seguridad 24 h"
  },
  "10165": {
   "amenities": "Microcine, kids club, sala de masajes, sala de música, piscina semiolímpica cubierta, piscina exterior, solárium, coworking/SUM, gimnasio, sala de juegos, seguridad 24h"
@@ -443,7 +447,8 @@
   "render_url": "https://www.argenprop.com/static-content/73772381/8edc48c9-53a7-4c52-96f7-cc3289f169ad.jpg"
  },
  "30115": {
-  "render_url": "https://www.argenprop.com/static-content/95005291/9b5c8e7e-8a1c-4216-b751-2df627a684be.jpg"
+  "render_url": "https://www.argenprop.com/static-content/95005291/9b5c8e7e-8a1c-4216-b751-2df627a684be.jpg",
+  "amenities": "piscina, solárium, lounge con parrillas"
  },
  "30116": {
   "render_url": "https://imgar.zonapropcdn.com/avisos/resize/1/00/56/70/84/40/1200x1200/2049879157.jpg"
@@ -591,7 +596,8 @@
   "direccion": "Lisandro de la Torre 1858"
  },
  "40196": {
-  "render_url": "https://d1v2p1s05qqabi.cloudfront.net/25452186/1783544498.jpg"
+  "render_url": "https://d1v2p1s05qqabi.cloudfront.net/25452186/1783544498.jpg",
+  "amenities": "SUM, terraza, guardabicicletas, laundry"
  },
  "40199": {
   "render_url": "https://imgar.zonapropcdn.com/avisos/resize/1/00/57/85/99/13/1200x1200/2019972828.jpg",
@@ -602,7 +608,8 @@
    "2_ambientes",
    "3_ambientes"
   ],
-  "direccion": "Achala 3547"
+  "direccion": "Achala 3547",
+  "amenities": "gimnasio, SUM, solárium, parrilla, juegos para chicos, espacios verdes"
  },
  "40204": {
   "render_url": "https://imgar.zonapropcdn.com/avisos/resize/1/00/58/42/93/21/1200x1200/2085151462.jpg",
@@ -614,19 +621,23 @@
    "3_ambientes",
    "4_ambientes"
   ],
-  "direccion": "Estados Unidos 1776"
+  "direccion": "Estados Unidos 1776",
+  "amenities": "pileta infinita con jacuzzi, solárium, gimnasio, laundry, SUM con terraza mirador, patio parrillero parquizado, juegos para niños"
  },
  "40205": {
-  "render_url": "https://d1v2p1s05qqabi.cloudfront.net/27118924/1789754421.jpg"
+  "render_url": "https://d1v2p1s05qqabi.cloudfront.net/27118924/1789754421.jpg",
+  "amenities": "piscina climatizada, gimnasio, coworking, laundry, parrillas"
  },
  "40206": {
-  "render_url": "https://d1v2p1s05qqabi.cloudfront.net/26209004/1786464094.jpg"
+  "render_url": "https://d1v2p1s05qqabi.cloudfront.net/26209004/1786464094.jpg",
+  "amenities": "SUM, parrillas, solárium, piscina, laundry"
  },
  "40207": {
   "render_url": "https://d1v2p1s05qqabi.cloudfront.net/21600222/1772740832.jpg"
  },
  "40208": {
-  "render_url": "https://d1v2p1s05qqabi.cloudfront.net/27075350/1789588933.jpg"
+  "render_url": "https://d1v2p1s05qqabi.cloudfront.net/27075350/1789588933.jpg",
+  "amenities": "SUM, parrilla, gimnasio, piscina"
  },
  "40217": {
   "render_url": "https://imgar.zonapropcdn.com/avisos/resize/1/00/57/82/31/84/1200x1200/2018018192.jpg",
@@ -653,7 +664,8 @@
   "direccion": "Muñiz 230"
  },
  "40231": {
-  "render_url": "https://d1v2p1s05qqabi.cloudfront.net/26009157/1785787363.jpg"
+  "render_url": "https://d1v2p1s05qqabi.cloudfront.net/26009157/1785787363.jpg",
+  "amenities": "SUM con cocina, gimnasio, co-working, parrillas, jardín parquizado, piscina climatizada con solárium, guardabicicletas, bauleras"
  },
  "40232": {
   "render_url": "https://imgar.zonapropcdn.com/avisos/resize/1/00/57/92/20/91/1200x1200/2020573606.jpg",
@@ -815,7 +827,8 @@
    "1_ambiente",
    "2_ambientes",
    "3_ambientes"
-  ]
+  ],
+  "amenities": "piscina con solárium, gimnasio, SUM gourmet, coworking, microcine, kids club, parrillas, espacios verdes, canchas de fútbol, básquet y tenis, plaza de juegos, circuito aeróbico, laundry, seguridad 24 h"
  },
  "10198": {
   "precio_desde": 123567
@@ -824,7 +837,8 @@
   "precio_desde": 183323
  },
  "41008": {
-  "precio_desde": 111024
+  "precio_desde": 111024,
+  "amenities": "piscina, solárium, cocheras, bicicleteros"
  },
  "43001": {
   "precio_desde": 132143,
@@ -899,5 +913,124 @@
    "3_ambientes",
    "4_ambientes"
   ]
+ },
+ "10166": {
+  "amenities": "piscina, solárium, SUM"
+ },
+ "10180": {
+  "amenities": "gimnasio, piscina, solárium"
+ },
+ "10217": {
+  "amenities": "terraza verde accesible, bicicletero, cocheras, balcón jardín"
+ },
+ "40058": {
+  "amenities": "SUM, gimnasio, piscina, solárium con parrilla, plaza de juegos"
+ },
+ "40201": {
+  "amenities": "gimnasio, piscina, solárium, spa, SUM, quincho, parrilla"
+ },
+ "41007": {
+  "amenities": "gimnasio, sauna seco, piscina, solárium, laundry, coworking, cocheras"
+ },
+ "45069": {
+  "amenities": "piscina, co-working, parrilla, espacios verdes, plaza de juegos para niños, cochera cubierta"
+ },
+ "45400": {
+  "amenities": "piscina, parrilla"
+ },
+ "45401": {
+  "amenities": "gimnasio, piscina, co-working, parrilla, SUM, spa, bike garage, baulera",
+  "desarrolladora": "CRED"
+ },
+ "45402": {
+  "amenities": "gimnasio, piscina, parrilla, bike garage"
+ },
+ "arce-523-las-canitas": {
+  "amenities": "piscina, parrilla, bike garage"
+ },
+ "comu-belgrano": {
+  "amenities": "terraza común con parrilla y pileta con vistas, espacios de trabajo compartido"
+ },
+ "gasset-las-canitas": {
+  "amenities": "piscina con solárium, gimnasio, SUM con parrilla, huerta orgánica, coworking, laundry, guardabicicletas"
+ },
+ "grand-atlantida-residences-monserrat": {
+  "amenities": "gimnasio, piscina, rooftop, workspace, media room, sala de entretenimiento, guest room, laundry, parrilla, bike garage, cochera cubierta"
+ },
+ "habita-freire-belgrano": {
+  "amenities": "gimnasio, piscina, sauna, spa, lounge, kids club, plaza de juegos, parrilla, bike garage, cochera cubierta"
+ },
+ "jaramillo-4737-saavedra": {
+  "amenities": "parrilla, bike garage"
+ },
+ "lavenue-palermo": {
+  "amenities": "gimnasio, piscina, spa, sauna, steam room, vestuarios, rooftop, lounge, cochera cubierta",
+  "desarrolladora": "Grupo Portland"
+ },
+ "niu-ramallo-nunez": {
+  "amenities": "gimnasio, co-working, piscina, rooftop, parrilla, fogonero, zona chillout, espacios verdes, cochera cubierta"
+ },
+ "pereyra-lucena-palermo-chico": {
+  "amenities": "rooftop con piscina, solárium y SUM con parrilla, laundry, sector de late check out"
+ },
+ "vo-live-nunez": {
+  "amenities": "piscina, co-working, parrilla, quincho"
+ },
+ "brigos-nunez-nunez": {
+  "_titulo": "Briones Cabildo — Núñez",
+  "_force": {
+   "desarrolladora": "Grupo Briones",
+   "comercializadora": "",
+   "precio_desde": "120000",
+   "fecha_entrega": "202903",
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes"
+   ],
+   "estado_obra": "En pozo",
+   "direccion": "Av. Cabildo 4987, Núñez",
+   "esquema_cuotas": "En dólares: anticipo y cuotas, o tasa preferencial por pago de contado (la condición se define con un asesor). Venta directa de la desarrolladora, sin comisión.",
+   "amenities": "Pileta, gimnasio, deck solárium, SUM, parrillas, bike parking, vistas panorámicas",
+   "fuente": "Brief enviado por Grupo Briones (30-11-2026) y https://grupobriones.com.ar/proyectos/brigos-nunez"
+  }
+ },
+ "casa-huidobro-saavedra": {
+  "_titulo": "Briones Huidobro — Saavedra",
+  "_force": {
+   "desarrolladora": "Grupo Briones",
+   "comercializadora": "",
+   "precio_desde": "110000",
+   "fecha_entrega": "202802",
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes",
+    "3_ambientes",
+    "4_ambientes"
+   ],
+   "estado_obra": "En construcción",
+   "direccion": "Ruiz Huidobro 3075, Saavedra",
+   "esquema_cuotas": "En dólares: anticipo y cuotas, o tasa preferencial por pago de contado (la condición se define con un asesor). Venta directa de la desarrolladora, sin comisión.",
+   "amenities": "Pileta, jardín, terrazas, parrilla, espacios comunes",
+   "fuente": "Brief enviado por Grupo Briones (30-11-2026) y https://grupobriones.com.ar/proyectos/casa-huidobro"
+  }
+ },
+ "larrea-844-barrio-norte": {
+  "_titulo": "Brigos Larrea — Recoleta",
+  "_force": {
+   "desarrolladora": "Grupo Briones",
+   "comercializadora": "",
+   "precio_desde": "140000",
+   "fecha_entrega": "202906",
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes",
+    "3_ambientes"
+   ],
+   "estado_obra": "En pozo",
+   "direccion": "Larrea 838, Recoleta",
+   "esquema_cuotas": "En dólares: anticipo y cuotas, o tasa preferencial por pago de contado (la condición se define con un asesor). Venta directa de la desarrolladora, sin comisión.",
+   "amenities": "SUM con patio, terraza verde, parrilla, deck solárium, lounge exterior, bike parking",
+   "fuente": "Brief enviado por Grupo Briones (30-11-2026) y https://grupobriones.com.ar/proyectos/brigos-recoleta"
+  }
  }
 }

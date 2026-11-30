@@ -1,0 +1,70 @@
+[
+ {
+  "id": 45501,
+  "slug": "briones-vedia-saavedra",
+  "status": "publish",
+  "type": "desarrollo",
+  "title": {
+   "rendered": "Briones Vedia — Saavedra"
+  },
+  "content": {
+   "rendered": "<p><strong>Briones Vedia</strong> es un edificio de 15 pisos en pozo de <strong>Grupo Briones</strong> en Vedia 2495, Saavedra, a una cuadra de la Plaza San Isidro Labrador y a tres cuadras de la estación Aristóbulo del Valle (Belgrano Norte). Tiene monoambientes y unidades de 2 ambientes, con pileta y terraza en el último piso, SUM, gimnasio y cocheras con montacoches.</p><p>Precio desde USD 120.000. Inicio de obra previsto para enero 2027 y entrega estimada en octubre 2029.</p><p><strong>Forma de pago:</strong> En dólares: anticipo y cuotas, o tasa preferencial por pago de contado (la condición se define con un asesor). Venta directa de la desarrolladora, sin comisión. Datos enviados por la desarrolladora; conviene confirmar disponibilidad y condiciones antes de decidir.</p>"
+  },
+  "excerpt": {
+   "rendered": "Briones Vedia: monoambientes y 2 ambientes en pozo en Saavedra."
+  },
+  "featured_media": 1,
+  "_embedded": {
+   "wp:featuredmedia": [
+    {
+     "source_url": "https://images.weserv.nl/?url=yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-fachada-frente-b4b2tuOAQxeSN2gEoDn9v8dXYrsDXQ.webp&w=1600&output=webp&q=80"
+    }
+   ]
+  },
+  "barrio": "Saavedra",
+  "estado_obra": "En pozo",
+  "galeria": [
+   "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-fachada-frente-b4b2tuOAQxeSN2gEoDn9v8dXYrsDXQ.webp",
+   "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-frente-ACjrXyefCxp4kOHOvcacW5MQwdfw7Y.webp",
+   "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-fachada-1-N1ZDoOMmvCfhOb0bFn58FIrAPUuLwC.webp",
+   "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-sum-YEF861VuOh6BGtfYWUWruWiDheRm5t.webp",
+   "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-gimnasio-interior-tvoY8NT2fmwiyViF3Ci4dxoIiGLGLT.webp",
+   "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-gimnasio-exterior-snmcIDbeDhykV02iCy7YiyuBniXyLU.webp",
+   "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-terraza-1-bNjZPxwzyXW2l7Fgb2QUDvE8BeqByS.webp",
+   "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-terraza-2-UT2uaGCKyXJfrw168W3le6TZvbgAaG.webp",
+   "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-monoambiente-84Yc5UBcF4Su9dwyjF3S2xNyxnWvba.webp",
+   "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-piso-14-estar-2l5Zinx34mRbZPM1SUYBwgg5bB3kGl.webp",
+   "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-dormitorio-en-suite-uQV7wOflaeeQNJb7bjDAwX9uS04Cxf.webp"
+  ],
+  "acf": {
+   "desarrolladora": "Grupo Briones",
+   "comercializadora": "",
+   "precio_desde": "120000",
+   "precio_m2": "",
+   "moneda": "USD",
+   "fecha_entrega": "202910",
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes"
+   ],
+   "direccion": "Vedia 2495, Saavedra",
+   "estado_obra": "En pozo",
+   "esquema_cuotas": "En dólares: anticipo y cuotas, o tasa preferencial por pago de contado (la condición se define con un asesor). Venta directa de la desarrolladora, sin comisión.",
+   "amenities": "Pileta, SUM, gimnasio, terraza, cocheras, bike parking",
+   "fuente": "Brief enviado por Grupo Briones (30-11-2026) y https://grupobriones.com.ar/proyectos/briones-vedia",
+   "galeria": [
+    "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-fachada-frente-b4b2tuOAQxeSN2gEoDn9v8dXYrsDXQ.webp",
+    "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-frente-ACjrXyefCxp4kOHOvcacW5MQwdfw7Y.webp",
+    "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-fachada-1-N1ZDoOMmvCfhOb0bFn58FIrAPUuLwC.webp",
+    "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-sum-YEF861VuOh6BGtfYWUWruWiDheRm5t.webp",
+    "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-gimnasio-interior-tvoY8NT2fmwiyViF3Ci4dxoIiGLGLT.webp",
+    "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-gimnasio-exterior-snmcIDbeDhykV02iCy7YiyuBniXyLU.webp",
+    "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-terraza-1-bNjZPxwzyXW2l7Fgb2QUDvE8BeqByS.webp",
+    "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-terraza-2-UT2uaGCKyXJfrw168W3le6TZvbgAaG.webp",
+    "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-monoambiente-84Yc5UBcF4Su9dwyjF3S2xNyxnWvba.webp",
+    "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-piso-14-estar-2l5Zinx34mRbZPM1SUYBwgg5bB3kGl.webp",
+    "https://yu2a9baohkpdye9x.public.blob.vercel-storage.com/briones/2026-10/vedia-dormitorio-en-suite-uQV7wOflaeeQNJb7bjDAwX9uS04Cxf.webp"
+   ]
+  }
+ }
+]

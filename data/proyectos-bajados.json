@@ -779,6 +779,48 @@
       "tipo": "no_es_pozo",
       "revisable": false,
       "motivo": "Entrega julio 2025, entrega inmediata: no es pozo."
+    },
+    "black-arcos-1100-belgrano": {
+      "fecha": "2026-11-30",
+      "tipo": "entregado",
+      "revisable": true,
+      "motivo": "Obra terminada (ya no es pozo): el aviso oficial dice 'Terminado / entrega o posesión inmediata'. Fuente: toribioachaval.com Black Arcos 1100 (verificado 2026-11-30)."
+    },
+    "black-newbery-1890-las-canitas": {
+      "fecha": "2026-11-30",
+      "tipo": "entregado",
+      "revisable": true,
+      "motivo": "Obra terminada (ya no es pozo): el aviso oficial dice 'Terminado / entrega o posesión inmediata'. Fuente: toribioachaval.com Black Newbery 1890 (verificado 2026-11-30)."
+    },
+    "treba-monserrat": {
+      "fecha": "2026-11-30",
+      "tipo": "entregado",
+      "revisable": true,
+      "motivo": "Obra terminada (ya no es pozo): el aviso oficial dice 'Terminado / entrega o posesión inmediata'. Fuente: toribioachaval.com Treba (verificado 2026-11-30)."
+    },
+    "bah-arenales-recoleta": {
+      "fecha": "2026-11-30",
+      "tipo": "entregado",
+      "revisable": true,
+      "motivo": "Obra terminada (ya no es pozo): el aviso oficial dice 'Terminado / entrega o posesión inmediata'. Fuente: interwin.com.ar BAH Arenales 2521 (verificado 2026-11-30)."
+    },
+    "vista-av-angel-gallardo-700-villa-crespo": {
+      "fecha": "2026-11-30",
+      "tipo": "sin_evidencia_vigencia",
+      "revisable": true,
+      "motivo": "El aviso fuente figura como 'no se encuentra disponible'. Se republica si se verifica que sigue a la venta. Fuente: argenprop.com emprendimiento-en-villa-crespo--18327737"
+    },
+    "mendoza-5195-villa-urquiza": {
+      "fecha": "2026-11-30",
+      "tipo": "sin_evidencia_vigencia",
+      "revisable": true,
+      "motivo": "El aviso fuente figura como 'no se encuentra disponible'. Se republica si se verifica que sigue a la venta. Fuente: argenprop.com emprendimiento-en-villa-urquiza--19718611"
+    },
+    "alsina-1888-balvanera": {
+      "fecha": "2026-11-30",
+      "tipo": "sin_evidencia_vigencia",
+      "revisable": true,
+      "motivo": "El aviso fuente figura como 'no se encuentra disponible'. Se republica si se verifica que sigue a la venta. Fuente: argenprop.com emprendimiento-en-balvanera--15779867"
     }
   },
   "inmobiliarias": [
