@@ -311,6 +311,18 @@ export default async function FichaProyecto({ params }) {
     ['Barrio', barrio || null],
   ].filter(([, v]) => v);
 
+  // GEO: resumen en una frase con datos duros (ver render #resumen-ia).
+  const _quien = comercializadora && constructora && comercializadora !== constructora
+    ? `desarrollado por ${constructora} y comercializado por ${comercializadora}`
+    : (constructora ? `desarrollado por ${constructora}` : (comercializadora ? `comercializado por ${comercializadora}` : ''));
+  const _amb = ambientes ? String(ambientes).replace(/\bamb\b\.?/i, 'ambientes') : '';
+  const resumenIA = [
+    `${nombre} es un proyecto de departamentos en pozo en ${barrio || 'Buenos Aires'}${direccion && !String(direccion).startsWith(barrio) ? ` (${String(direccion).replace(/, CABA$/, '')})` : ''}${_quien ? `, ${_quien}` : ''}.`,
+    precioDesdeNum ? `Precio desde USD ${precioDesdeNum.toLocaleString('es-AR')}${precioM2Num ? ` (USD ${precioM2Num.toLocaleString('es-AR')} por m²)` : ''}.` : (precioM2Num ? `Valor de referencia: USD ${precioM2Num.toLocaleString('es-AR')} por m².` : ''),
+    _amb ? `Unidades de ${_amb}.` : '',
+    entrega ? `Entrega estimada: ${entrega}.` : '',
+  ].filter(Boolean).join(' ');
+
   // Resumen tipo Zillow (bd | ba | sqft) adaptado a pozo.
   const resumen = [
     ambientes ? { icon: 'apartment', label: ambientes } : null,
@@ -404,7 +416,7 @@ export default async function FichaProyecto({ params }) {
   // GEO/rich-results: la marca = desarrolladora (atribuye el proyecto a su dev), y speakable
   // marca el nombre + el precio como el fragmento que la IA/asistentes leen en voz.
   if (constructora) schema.brand = { '@type': 'Organization', name: constructora };
-  schema.speakable = { '@type': 'SpeakableSpecification', cssSelector: ['h1', '#precio-hero'] };
+  schema.speakable = { '@type': 'SpeakableSpecification', cssSelector: ['h1', '#precio-hero', '#resumen-ia'] };
   {
     const address = {};
     if (direccion) address.streetAddress = direccion;
@@ -478,6 +490,10 @@ export default async function FichaProyecto({ params }) {
                 <span className="material-symbols-outlined text-[18px] text-link-gold">location_on</span>
                 {direccion}
               </p>
+              {/* GEO (nov-2026): resumen "answer-first" en una frase con los datos duros. Es lo que los
+                  asistentes de IA (ChatGPT, Gemini) extraen y citan; desde ChatGPT las fichas son el 79% de
+                  las conversiones. Solo usa datos cargados: si falta un dato, la frase lo omite. */}
+              <p id="resumen-ia" className="mt-3 text-[14.5px] leading-relaxed text-on-surface-variant max-w-[68ch]">{resumenIA}</p>
               {sellosHero.length > 0 && (
                 <div className="mt-5 border-y border-outline-variant py-4">
                   <p className="flex items-center gap-1.5 font-label-caps text-[11px] tracking-widest uppercase text-link-gold">
