@@ -258,16 +258,16 @@ export default function ContactoPage() {
                       <h5 className="font-bold text-body-lg mb-2">Foco en pozo y pre-construcción</h5>
                       <ul className="text-on-primary-container text-body-md space-y-2 mt-2">
                         <li className="flex items-center gap-2">
-                          <span className="w-1 h-1 rounded-full bg-link-gold" /> Entrevista de perfil inversor
+                          <span className="w-1 h-1 rounded-full bg-link-gold" /> Te ayudamos a definir barrio, presupuesto y plazo
                         </li>
                         <li className="flex items-center gap-2">
-                          <span className="w-1 h-1 rounded-full bg-link-gold" /> Selección curada de proyectos
+                          <span className="w-1 h-1 rounded-full bg-link-gold" /> Selección de proyectos que encajan con tu búsqueda
                         </li>
                         <li className="flex items-center gap-2">
-                          <span className="w-1 h-1 rounded-full bg-link-gold" /> Visita presencial o virtual
+                          <span className="w-1 h-1 rounded-full bg-link-gold" /> Contacto directo con quien comercializa cada proyecto
                         </li>
                         <li className="flex items-center gap-2">
-                          <span className="w-1 h-1 rounded-full bg-link-gold" /> Firma y gestión administrativa
+                          <span className="w-1 h-1 rounded-full bg-link-gold" /> Checklist de qué revisar antes de firmar
                         </li>
                       </ul>
                     </div>

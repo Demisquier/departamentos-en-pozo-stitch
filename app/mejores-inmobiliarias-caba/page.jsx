@@ -35,9 +35,9 @@ export async function generateMetadata() {
     ...m,
     // og:image: la página WP no tiene imagen destacada → usar la OG por defecto del sitio.
     openGraph: { ...(m.openGraph || {}), images: (m.openGraph && m.openGraph.images && m.openGraph.images.length) ? m.openGraph.images : ["/opengraph-image"] },
-    title: "Mejores Inmobiliarias de CABA 2026: con Matrícula Verificada",
+    title: "Mejores Inmobiliarias de CABA: Ranking y Listado 2026",
     description:
-      "Listado de inmobiliarias de Capital Federal por barrio, con matrícula CUCICBA verificada y los proyectos en pozo que venden. Compará y contactá gratis.",
+      "Ranking y listado de inmobiliarias de Capital Federal por barrio, con matrícula CUCICBA verificada, reconocimientos y los proyectos en pozo que venden. Compará y contactá gratis.",
   };
 }
 

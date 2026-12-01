@@ -131,7 +131,7 @@ export async function generateMetadata() {
   // Meta description propia (antes se derivaba del contenido).
   return {
     ...m,
-    title: "190 Desarrolladoras y Constructoras en CABA (Nov 2026)",
+    title: `190 Desarrolladoras y Constructoras en CABA (${(() => { const s = new Date().toLocaleDateString("es-AR", { month: "short", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" }).replace(".", "").replace(" de ", " "); return s.charAt(0).toUpperCase() + s.slice(1); })()})`,
     description:
       "Las mejores empresas de desarrollo inmobiliario y constructoras de Buenos Aires: 190 desarrolladoras con obras entregadas verificadas, proyectos en pozo con precio y contacto directo.",
   };

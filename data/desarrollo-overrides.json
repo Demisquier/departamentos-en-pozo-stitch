@@ -1032,5 +1032,16 @@
    "amenities": "SUM con patio, terraza verde, parrilla, deck solárium, lounge exterior, bike parking",
    "fuente": "Brief enviado por Grupo Briones (30-11-2026) y https://grupobriones.com.ar/proyectos/brigos-recoleta"
   }
+ },
+ "nord-ii-villa-crespo": {
+  "fecha_entrega": "Diciembre 2026"
+ },
+ "kick-chacarita-chacarita": {
+  "_force": {
+   "direccion": "Jorge Newbery 4016, Chacarita",
+   "esquema_cuotas": "Anticipo + cuotas durante la obra + cancelación a la entrega (condiciones a confirmar con la desarrolladora).",
+   "amenities": "Edificio mixto: 116 unidades de vivienda de 2 a 4 ambientes, oficinas en los primeros pisos y local comercial en planta baja",
+   "fuente": "https://www.estudiopink.com.ar/ (Pink by Pavlotzky, proyectos en comercialización)"
+  }
  }
 }
