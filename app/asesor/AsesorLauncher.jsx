@@ -29,16 +29,24 @@ export default function AsesorLauncher() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [oculto, path]);
 
-  // Nudge: una vez visible, a los 8s, no mas de 1 cada 3 dias.
+  // En una ficha la invitación habla de ESE proyecto y abre su chat (no saca al usuario de la ficha).
+  const enFicha = /^\/desarrollos-inmobiliarios\/[^/]+\/?$/.test(path);
+
+  // Nudge discreto: una vez visible; en ficha a los 25s (ya leyó algo), en el resto a los 8s.
+  // No más de 1 cada 3 días (compartido entre páginas).
   useEffect(() => {
     if (oculto || !scrolled) return;
     try { const last = Number(localStorage.getItem("dpp_nudge_v1") || 0); if (Date.now() - last < 3 * 24 * 3600 * 1000) return; } catch {}
-    const t = setTimeout(() => setNudge(true), 8000);
+    const t = setTimeout(() => setNudge(true), enFicha ? 25000 : 8000);
     return () => clearTimeout(t);
-  }, [oculto, scrolled]);
+  }, [oculto, scrolled, enFicha]);
 
   const cerrarNudge = () => { setNudge(false); try { localStorage.setItem("dpp_nudge_v1", String(Date.now())); } catch {} };
-  const abrir = () => { cerrarNudge(); window.location.assign("/explorar/"); };
+  const abrir = () => {
+    cerrarNudge();
+    if (enFicha) { try { window.gtag && window.gtag("event", "nudge_ficha_click"); } catch {} window.dispatchEvent(new Event("dpp-abrir-asesor-ficha")); return; }
+    window.location.assign("/explorar/");
+  };
 
   if (oculto || !scrolled) return null;
 
@@ -47,7 +55,7 @@ export default function AsesorLauncher() {
       {nudge && !open && (
         <div className="fixed bottom-40 md:bottom-20 right-3 md:right-4 z-[91] max-w-[240px] bg-surface border border-outline-variant shadow-xl rounded-2xl rounded-br-sm p-3.5 text-[13px] text-on-surface leading-snug">
           <button type="button" onClick={cerrarNudge} aria-label="Cerrar" className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-surface border border-outline-variant text-[13px] leading-none text-on-surface-variant hover:text-primary">✕</button>
-          ¿Querés el precio y la cuota de algún proyecto? Te lo consigo en 1 minuto, gratis.
+          {enFicha ? "¿Querés el precio actualizado y la disponibilidad de este proyecto? Te lo pasamos sin costo." : "¿Querés el precio y la cuota de algún proyecto? Te lo consigo en 1 minuto, gratis."}
           <button type="button" onClick={abrir} className="block mt-2 text-secondary font-medium underline hover:no-underline">Sí, dale →</button>
         </div>
       )}

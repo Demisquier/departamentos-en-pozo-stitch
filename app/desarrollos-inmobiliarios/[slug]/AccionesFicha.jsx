@@ -25,6 +25,12 @@ export default function AccionesFicha({
     try { window.gtag && window.gtag("set", "user_properties", { ab_cta: v }); } catch {}
   }, []);
   const abrirAsesor = (ubic) => { track("cta_ficha_click", { variante: abCta, ubicacion: ubic, slug }); setAsesorOpen(true); };
+  // El botón flotante / la invitación del launcher abren ESTE chat (del proyecto), sin salir de la ficha.
+  useEffect(() => {
+    const h = () => abrirAsesor("nudge");
+    window.addEventListener("dpp-abrir-asesor-ficha", h);
+    return () => window.removeEventListener("dpp-abrir-asesor-ficha", h);
+  });
   const ctaDesk = abCta === "B" ? "VER PRECIOS Y DISPONIBILIDAD" : "QUIERO QUE ME CONTACTEN";
   const ctaMob = abCta === "B" ? "VER PRECIOS" : "PEDIR INFO";
 

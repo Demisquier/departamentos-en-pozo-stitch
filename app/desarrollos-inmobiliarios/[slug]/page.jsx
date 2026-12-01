@@ -127,7 +127,7 @@ export default async function FichaProyecto({ params }) {
     // Ficha dada de baja / terminada / slug viejo: en vez de un 404 (≈30 visitas/mes se perdían),
     // mandamos al listado del barrio, que se deduce del final del slug (…-belgrano, …-villa-urquiza).
     const s = String(params.slug || '');
-    const barrio = Object.keys(BARRIO_CATALOGO).sort((x, y) => y.length - x.length).find((k) => s === k || s.endsWith('-' + k));
+    const barrio = Object.keys(BARRIO_CATALOGO).sort((x, y) => y.length - x.length).find((k) => s === k || s.endsWith('-' + k) || ('-' + s + '-').includes('-' + k + '-'));
     if (barrio) permanentRedirect(`/desarrollos-inmobiliarios-en-${barrio}/`);
     notFound();
   }
