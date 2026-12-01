@@ -27,6 +27,14 @@ export default function CatalogoBarrioView({ slug, label, items, intro, schema }
   const entregaMin = entregaAnios[0] || null;
   const entregaMax = entregaAnios[entregaAnios.length - 1] || null;
   const fmt = (x) => "USD " + Math.round(x).toLocaleString("es-AR");
+  // Precio de ENTRADA por tipología (unidad más chica del proyecto): responde "cuánto cuesta un
+  // 2 ambientes en pozo en {barrio}" con datos propios. Solo tipologías con ≥3 proyectos.
+  const _minAmb = (nums) => { const v = (nums || []).map((x) => (/^mono/i.test(String(x)) ? 1 : parseInt(x, 10))).filter((x) => x > 0); return v.length ? Math.min(...v) : null; };
+  const entrada = [1, 2, 3].map((a) => {
+    const v = items.filter((i) => i.precioDesde && i.precioDesde > 15000 && _minAmb(i.ambientesNums) === a).map((i) => i.precioDesde).sort((x, y) => x - y);
+    return v.length >= 3 ? { a, n: v.length, med: v[Math.floor(v.length / 2)], min: v[0] } : null;
+  }).filter(Boolean);
+  const _ambLabel = (a) => (a === 1 ? "monoambiente o 1 ambiente" : `${a} ambientes`);
 
   // FAQ con datos propios del barrio → captura long-tail/AEO. Se renderiza VISIBLE (matchea el schema).
   const faqBarrio = [
@@ -40,6 +48,8 @@ export default function CatalogoBarrioView({ slug, label, items, intro, schema }
      `Los principales son el avance de obra y los plazos de entrega${entregaMin ? ` (las entregas en ${label} van de ${entregaMin} a ${entregaMax || entregaMin})` : ""}, el ajuste de las cuotas por CAC y la estructura legal del proyecto (fideicomiso). Los mitigan la trayectoria de la desarrolladora y el estado de avance al momento de comprar.`],
     [`¿Qué desarrolladoras construyen en pozo en ${label}?`,
      `En este listado figuran los proyectos en pozo de ${label} con su desarrolladora, precio, tipologías y fecha de entrega, para comparar proyecto por proyecto con criterio propio.`],
+    ...entrada.map((e) => [`¿Cuánto cuesta un ${_ambLabel(e.a)} en pozo en ${label}?`,
+      `Entre los proyectos en pozo de ${label} que arrancan en ${_ambLabel(e.a)}, el precio de entrada mediano es ${fmt(e.med)} y el más bajo arranca en ${fmt(e.min)} (${e.n} proyectos relevados). Varía según piso, orientación y avance de obra.`]),
   ];
   const faqSchema = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqBarrio.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 
@@ -80,6 +90,31 @@ export default function CatalogoBarrioView({ slug, label, items, intro, schema }
         </div>
 
         <CatalogoFiltros items={items} barrioFijo={label} />
+
+        {entrada.length > 0 && (
+          <section id="precio-entrada" className="mt-10">
+            <h2 className="font-headline-sm text-headline-sm text-primary mb-2">Cuánto cuesta entrar en {label}, según ambientes</h2>
+            <p className="text-[14px] text-on-surface-variant mb-3">Precio de entrada (unidad más chica) de los proyectos en pozo de {label}, agrupados por con cuántos ambientes arrancan.</p>
+            <div className="overflow-x-auto border border-outline-variant rounded-xl max-w-2xl">
+              <table className="w-full text-[14px]">
+                <thead className="bg-surface-container-low text-on-surface-variant">
+                  <tr>{["Arranca en", "Precio de entrada mediano", "Desde", "Proyectos"].map((h) => <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {entrada.map((e) => (
+                    <tr key={e.a} className="border-t border-outline-variant">
+                      <td className="px-3 py-2 text-primary">{e.a === 1 ? "Mono / 1 amb" : `${e.a} ambientes`}</td>
+                      <td className="px-3 py-2 font-semibold text-primary whitespace-nowrap">{fmt(e.med)}</td>
+                      <td className="px-3 py-2 whitespace-nowrap">{fmt(e.min)}</td>
+                      <td className="px-3 py-2">{e.n}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-[12.5px] text-on-surface-variant mt-2">Precios de lista en USD publicados por cada desarrolladora o comercializadora. <Link href="/precio-departamentos-en-pozo-caba/#precio-por-ambientes" className="underline">Comparar con otros barrios</Link>.</p>
+          </section>
+        )}
 
         {/* Cierre: variante de keyword (desarrollos inmobiliarios) + enlaces a las otras capas. */}
         <section className="mt-12 pt-8 border-t border-outline-variant text-[15px] text-on-surface-variant">

@@ -104,7 +104,7 @@ export async function generateMetadata({ params }) {
     const partes = [minDesde ? `desde ${usd(minDesde)}` : "", medM2 ? `${usd(medM2)}/m² promedio` : ""].filter(Boolean).join(", ");
     return {
       // Title ≤60c orientado a la búsqueda real ("departamentos en pozo {barrio}").
-      title: { absolute: nB >= 3 ? `Departamentos en Pozo en ${label}: ${nB} Proyectos 2026` : `Departamentos en Pozo en ${label} (2026)` },
+      title: { absolute: (() => { if (nB < 3) return `Departamentos en Pozo en ${label} (2026)`; const conPrecio = minDesde ? `Departamentos en Pozo en ${label}: ${nB} Proyectos desde ${usd(minDesde)}` : ""; return conPrecio && conPrecio.length <= 64 ? conPrecio : `Departamentos en Pozo en ${label}: ${nB} Proyectos 2026`; })() },
       description: `${nB >= 3 ? nB + " departamentos" : "Departamentos"} en pozo en ${label}${partes ? " " + partes : ""}: cuotas, entrega y desarrolladora. Compará desarrollos y consultá directo.`,
       alternates: { canonical: `${SITE}/${params.slug}/` },
     };
