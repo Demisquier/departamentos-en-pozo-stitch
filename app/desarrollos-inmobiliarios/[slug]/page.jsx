@@ -1,4 +1,5 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { BARRIO_CATALOGO } from '../../../lib/barrios';
 import Link from 'next/link';
 import { getDesarrollos, getDesarrolloBySlug, getDesarrolladoras, featuredImage, proxyImage, acf, stripHtml, SITE, fixImgs } from '../../../lib/wp';
 import { toNumber, expandComercializa } from '../../../lib/format';
@@ -122,7 +123,14 @@ export async function generateMetadata({ params }) {
 
 export default async function FichaProyecto({ params }) {
   const d = await getDesarrolloBySlug(params.slug);
-  if (!d) notFound();
+  if (!d) {
+    // Ficha dada de baja / terminada / slug viejo: en vez de un 404 (≈30 visitas/mes se perdían),
+    // mandamos al listado del barrio, que se deduce del final del slug (…-belgrano, …-villa-urquiza).
+    const s = String(params.slug || '');
+    const barrio = Object.keys(BARRIO_CATALOGO).sort((x, y) => y.length - x.length).find((k) => s === k || s.endsWith('-' + k));
+    if (barrio) permanentRedirect(`/desarrollos-inmobiliarios-en-${barrio}/`);
+    notFound();
+  }
 
   // El título viene "Nombre — Barrio"; separamos ambos.
   const tituloRaw = d.title?.rendered || 'Proyecto';
