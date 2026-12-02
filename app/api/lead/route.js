@@ -63,6 +63,11 @@ export async function POST(req) {
   const sheet = body && typeof body.sheet === "object" ? body.sheet : null;
   const mail = body && typeof body.mail === "object" ? body.mail : null;
   if (!sheet && !mail) return Response.json({ ok: false, error: "empty" }, { status: 422 });
+  // Leads internos (pruebas de Demi/QA): nunca se rutean a desarrolladoras ni se cuentan en métricas.
+  // Se marcan desde el navegador (localStorage dpp_interno=1) o por email en LEADS_INTERNOS (env, separado por comas).
+  const _internos = String(process.env.LEADS_INTERNOS || "contacto@departamentosenpozo.com.ar").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
+  const _em = String((sheet && sheet.email) || "").toLowerCase().trim();
+  if (body.interno || (_em && _internos.includes(_em))) return Response.json({ ok: true, interno: true });
 
   // Validación mínima: un lead de contacto necesita al menos email o whatsapp.
   const email = ((sheet && sheet.email) || (mail && (mail.Email || mail._replyto)) || "").toString().trim();
