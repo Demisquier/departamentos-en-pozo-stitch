@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { getInmobiliariaBySlug, getInmobiliarias, getInmobiliariasExtra, featuredImage, acf } from "../../../lib/wp";
 import Container from "../../_ui/Container";
@@ -50,6 +50,8 @@ function anioEntrega(p) {
 export default async function InmobiliariaLanding({ params }) {
   const r = await getInmobiliariaBySlug(params.slug);
   // La landing solo existe si aporta valor único (≥1 proyecto comercializado).
+  // Inmobiliaria conocida que ya no comercializa proyectos → 308 al directorio (conserva señales SEO en vez de 404).
+  if (r?.inmo && !r.proyectos?.length) permanentRedirect("/mejores-inmobiliarias-caba/");
   if (!r || !r.inmo || !r.proyectos.length) notFound();
   const { inmo, proyectos } = r;
   const sellos = sellosInmoDeNombre(inmo.nombre);

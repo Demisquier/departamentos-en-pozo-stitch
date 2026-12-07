@@ -92,7 +92,12 @@ export default function AuthProvider({ children }) {
       const { data: sub } = supabase.auth.onAuthStateChange((_ev, session) => {
         const u = session?.user || null;
         if (u) onLogin(u); else setUser(null);
-        if (_ev === "SIGNED_IN") track("login", { metodo: "google" });
+        // Supabase re-emite SIGNED_IN al restaurar sesión en cada carga → trackear 1 vez por sesión de navegador.
+        if (_ev === "SIGNED_IN" && u) {
+          let ya = false;
+          try { ya = sessionStorage.getItem("dpp_login_ev") === u.id; sessionStorage.setItem("dpp_login_ev", u.id); } catch {}
+          if (!ya) track("login", { metodo: "google" });
+        }
         setAuthReady(true);
       });
       unsub = () => sub?.subscription?.unsubscribe?.();
