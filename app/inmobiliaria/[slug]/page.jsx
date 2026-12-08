@@ -19,11 +19,19 @@ export async function generateStaticParams() {
   const [inmo, extra] = await Promise.all([getInmobiliarias(), getInmobiliariasExtra()]);
   const dir = (inmo || []).filter((d) => d.slug && d.landeable).map((d) => ({ slug: d.slug }));
   const ext = (extra || []).filter((d) => d.slug && d.landeable).map((d) => ({ slug: d.slug }));
-  return [...dir, ...ext];
+  // Excluir las que hoy no tienen proyectos: si se pre-renderizan, Next cachea el redirect sin
+  // header Location (Google lo ve como 308 roto). Sin pre-render, el 308 sale bien formado.
+  const todas = [...dir, ...ext];
+  const ok = await Promise.all(todas.map(async (p) => {
+    try { const r = await getInmobiliariaBySlug(p.slug); return !!(r && r.inmo && r.proyectos && r.proyectos.length); } catch { return true; }
+  }));
+  return todas.filter((_, i) => ok[i]);
 }
 
 export async function generateMetadata({ params }) {
   const r = await getInmobiliariaBySlug(params.slug);
+  // Redirect acá (antes del streaming) para que salga un 308 real con header Location.
+  if (r?.inmo && !r.proyectos?.length) permanentRedirect("/mejores-inmobiliarias-caba/");
   const nombre = r?.inmo?.nombre || "Inmobiliaria";
   const n = r?.proyectos?.length || 0;
   const cnt = {};
