@@ -1040,8 +1040,16 @@
   "_force": {
    "direccion": "Jorge Newbery 4016, Chacarita",
    "esquema_cuotas": "Anticipo + cuotas durante la obra + cancelación a la entrega (condiciones a confirmar con la desarrolladora).",
-   "amenities": "Edificio mixto: 116 unidades de vivienda de 2 a 4 ambientes, oficinas en los primeros pisos y local comercial en planta baja",
+   "amenities": "SUM con cocina y vista al jardín (Social Point), gimnasio (Fit Point), espacio de coworking (Business Point), terraza verde en piso 15 con vista a la ciudad (View Point). Unidades de 2 a 4 ambientes con doble vidrio, piso radiante y cocina equipada; oficinas en los primeros pisos y local en planta baja.",
    "fuente": "https://www.estudiopink.com.ar/ (Pink by Pavlotzky, proyectos en comercialización)"
   }
+ },
+ "voie-las-canitas": {
+  "_force": {
+   "fecha_entrega": "Marzo 2027"
+  }
+ },
+ "vita-pallares-valentin-alsina": {
+  "amenities": "Terraza común con quincho, pérgola y parrilla; coworking en el 1° piso; 8 cocheras (se venden por separado). Dos unidades por piso."
  }
 }
