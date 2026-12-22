@@ -1,0 +1,438 @@
+[
+ {
+  "id": 45701,
+  "slug": "evo-belgrano-4063-almagro",
+  "status": "publish",
+  "type": "desarrollo",
+  "title": {
+   "rendered": "EVO Belgrano 4063 — Almagro"
+  },
+  "content": {
+   "rendered": "<p>Edificio residencial de 7 pisos con 29 unidades de 1 a 3 ambientes, muchas con balcón aterrazado, y 4 dúplex con grandes terrazas en el piso 6. Fachada de hormigón visto y carpinterías de aluminio. Ubicado a metros de la línea A del subte.</p><p>Datos tomados de la web oficial de EVO Desarrollos. Precio y entrega a confirmar con la desarrolladora.</p>"
+  },
+  "excerpt": {
+   "rendered": "EVO Belgrano 4063: proyecto en pozo de EVO Desarrollos en Almagro."
+  },
+  "featured_media": 1,
+  "_embedded": {
+   "wp:featuredmedia": [
+    {
+     "source_url": "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender8.jpeg"
+    }
+   ]
+  },
+  "barrio": "Almagro",
+  "estado_obra": "En construcción",
+  "galeria": [
+   "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender8.jpeg",
+   "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender1.jpeg",
+   "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender2.jpeg",
+   "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender3.jpeg",
+   "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender4.jpeg",
+   "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender5.jpeg",
+   "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender6.jpeg",
+   "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender7.jpeg"
+  ],
+  "acf": {
+   "desarrolladora": "EVO Desarrollos",
+   "comercializadora": "",
+   "precio_desde": "",
+   "precio_m2": "",
+   "moneda": "USD",
+   "fecha_entrega": "",
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes",
+    "3_ambientes"
+   ],
+   "direccion": "Av. Belgrano 4063, Almagro",
+   "estado_obra": "En construcción",
+   "esquema_cuotas": "",
+   "amenities": "Balcones aterrazados; 4 dúplex con terrazas en piso 6; cocheras en PB; ascensor de doble velocidad",
+   "fuente": "https://evodesarrollos.com/belgrano4063",
+   "galeria": [
+    "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender8.jpeg",
+    "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender1.jpeg",
+    "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender2.jpeg",
+    "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender3.jpeg",
+    "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender4.jpeg",
+    "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender5.jpeg",
+    "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender6.jpeg",
+    "https://evodesarrollos.com/assets/img/proyectos/belgrano4063/renders/belgranorender7.jpeg"
+   ]
+  }
+ },
+ {
+  "id": 45702,
+  "slug": "evo-caldas-1679-villa-ortuzar",
+  "status": "publish",
+  "type": "desarrollo",
+  "title": {
+   "rendered": "EVO Caldas 1679 — Villa Ortúzar"
+  },
+  "content": {
+   "rendered": "<p>Edificio de 10 pisos más subsuelo con 32 unidades de monoambiente y 2 ambientes, con dúplex de 2 ambientes en el piso 7 y unidades con patio en subsuelo. Suma dos terrazas con parrillas, solárium y laundry. Está a metros de la línea B del subte.</p><p>Datos tomados de la web oficial de EVO Desarrollos. Precio y entrega a confirmar con la desarrolladora.</p>"
+  },
+  "excerpt": {
+   "rendered": "EVO Caldas 1679: proyecto en pozo de EVO Desarrollos en Villa Ortúzar."
+  },
+  "featured_media": 1,
+  "_embedded": {
+   "wp:featuredmedia": [
+    {
+     "source_url": "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/hero.png"
+    }
+   ]
+  },
+  "barrio": "Villa Ortúzar",
+  "estado_obra": "En construcción",
+  "galeria": [
+   "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/hero.png",
+   "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/exterior2.png",
+   "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/exterior1.png",
+   "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/caldasexterior4.png",
+   "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/dormitoriocaldas.png",
+   "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/azotea2.png",
+   "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/azotea3.png"
+  ],
+  "acf": {
+   "desarrolladora": "EVO Desarrollos",
+   "comercializadora": "",
+   "precio_desde": "",
+   "precio_m2": "",
+   "moneda": "USD",
+   "fecha_entrega": "",
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes"
+   ],
+   "direccion": "Caldas 1679, Villa Ortúzar",
+   "estado_obra": "En construcción",
+   "esquema_cuotas": "",
+   "amenities": "Dos terrazas con parrilla y solárium; laundry; huertas en azotea; local comercial en PB",
+   "fuente": "https://evodesarrollos.com/caldas1679",
+   "galeria": [
+    "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/hero.png",
+    "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/exterior2.png",
+    "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/exterior1.png",
+    "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/caldasexterior4.png",
+    "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/dormitoriocaldas.png",
+    "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/azotea2.png",
+    "https://evodesarrollos.com/assets/img/proyectos/caldas1679/renders/azotea3.png"
+   ]
+  }
+ },
+ {
+  "id": 45703,
+  "slug": "evo-larralde-2602-nunez",
+  "status": "publish",
+  "type": "desarrollo",
+  "title": {
+   "rendered": "EVO Larralde 2602 — Núñez"
+  },
+  "content": {
+   "rendered": "<p>Edificio de 13 pisos con 33 unidades de 2 ambientes y 2 ambientes con escritorio (43 a 86 m²), todas con balcón o terraza, parrilla individual y aire acondicionado en cada ambiente. En la terraza hay parrilla común, solárium y laundry. Está a metros de la línea D del subte.</p><p>Datos tomados de la web oficial de EVO Desarrollos. Precio y entrega a confirmar con la desarrolladora.</p>"
+  },
+  "excerpt": {
+   "rendered": "EVO Larralde 2602: proyecto en pozo de EVO Desarrollos en Núñez."
+  },
+  "featured_media": 1,
+  "_embedded": {
+   "wp:featuredmedia": [
+    {
+     "source_url": "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/hero.jpg"
+    }
+   ]
+  },
+  "barrio": "Núñez",
+  "estado_obra": "En construcción",
+  "galeria": [
+   "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/hero.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/fachada2.png",
+   "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/azotea02.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/dptoa4.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/dptob.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/expansiona-2.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/dptoc1.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/local1.jpg"
+  ],
+  "acf": {
+   "desarrolladora": "EVO Desarrollos",
+   "comercializadora": "",
+   "precio_desde": "",
+   "precio_m2": "",
+   "moneda": "USD",
+   "fecha_entrega": "",
+   "tipologias": [
+    "2_ambientes"
+   ],
+   "direccion": "Crisólogo Larralde 2602, Núñez",
+   "estado_obra": "En construcción",
+   "esquema_cuotas": "",
+   "amenities": "Terraza con parrilla para 10, solárium y laundry; parrilla propia en cada unidad; local comercial en PB",
+   "fuente": "https://evodesarrollos.com/larralde2602",
+   "galeria": [
+    "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/hero.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/fachada2.png",
+    "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/azotea02.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/dptoa4.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/dptob.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/expansiona-2.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/dptoc1.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/larralde2602/renders/local1.jpg"
+   ]
+  }
+ },
+ {
+  "id": 45704,
+  "slug": "evo-soler-3453-palermo",
+  "status": "publish",
+  "type": "desarrollo",
+  "title": {
+   "rendered": "EVO Soler 3453 — Palermo"
+  },
+  "content": {
+   "rendered": "<p>Edificio de 11 pisos con 29 unidades: monoambientes, 2 ambientes con balcones largos y dúplex con patios o terrazas. Se entrega con aire acondicionado en todos los ambientes y ascensor hasta la terraza. Está en preventa, a metros de la línea D del subte.</p><p>Datos tomados de la web oficial de EVO Desarrollos. Precio y entrega a confirmar con la desarrolladora.</p>"
+  },
+  "excerpt": {
+   "rendered": "EVO Soler 3453: proyecto en pozo de EVO Desarrollos en Palermo."
+  },
+  "featured_media": 1,
+  "_embedded": {
+   "wp:featuredmedia": [
+    {
+     "source_url": "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/hero.jpg"
+    }
+   ]
+  },
+  "barrio": "Palermo",
+  "estado_obra": "En pozo",
+  "galeria": [
+   "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/hero.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0001.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0002.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0003.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0004.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0005.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0006.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0007.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0008.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0009.jpg",
+   "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0010.jpg"
+  ],
+  "acf": {
+   "desarrolladora": "EVO Desarrollos",
+   "comercializadora": "",
+   "precio_desde": "",
+   "precio_m2": "",
+   "moneda": "USD",
+   "fecha_entrega": "",
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes",
+    "3_ambientes"
+   ],
+   "direccion": "Soler 3453, Palermo",
+   "estado_obra": "En pozo",
+   "esquema_cuotas": "",
+   "amenities": "Terraza común con parrilla, solárium y ducha; laundry; cocheras",
+   "fuente": "https://evodesarrollos.com/proyectos (link de la card apunta a /soler3043; datos en assets/data/projects/soler3453.json)",
+   "galeria": [
+    "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/hero.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0001.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0002.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0003.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0004.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0005.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0006.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0007.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0008.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0009.jpg",
+    "https://evodesarrollos.com/assets/img/proyectos/soler3453/renders/0010.jpg"
+   ]
+  }
+ },
+ {
+  "id": 45705,
+  "slug": "evo-vidal-2882-belgrano",
+  "status": "publish",
+  "type": "desarrollo",
+  "title": {
+   "rendered": "EVO Vidal 2882 — Belgrano"
+  },
+  "content": {
+   "rendered": "<p>Edificio de 13 pisos con 27 unidades de 1 a 3 ambientes, con aire acondicionado en cada ambiente y placares completos. En la terraza hay un área social con parrilla, solárium y ducha. Está a metros de la línea D del subte.</p><p>Datos tomados de la web oficial de EVO Desarrollos. Precio y entrega a confirmar con la desarrolladora.</p>"
+  },
+  "excerpt": {
+   "rendered": "EVO Vidal 2882: proyecto en pozo de EVO Desarrollos en Belgrano."
+  },
+  "featured_media": 1,
+  "_embedded": {
+   "wp:featuredmedia": [
+    {
+     "source_url": "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/hero.png"
+    }
+   ]
+  },
+  "barrio": "Belgrano",
+  "estado_obra": "En construcción",
+  "galeria": [
+   "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/hero.png",
+   "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/vidalexterior4.png",
+   "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/vidal-interior3final.png",
+   "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/vidal-interior4final.png",
+   "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/vidal-interior5final.png",
+   "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/vidal-interior7final.png",
+   "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/vidal-interior8final.png"
+  ],
+  "acf": {
+   "desarrolladora": "EVO Desarrollos",
+   "comercializadora": "",
+   "precio_desde": "",
+   "precio_m2": "",
+   "moneda": "USD",
+   "fecha_entrega": "",
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes",
+    "3_ambientes"
+   ],
+   "direccion": "Vidal 2882, Belgrano",
+   "estado_obra": "En construcción",
+   "esquema_cuotas": "",
+   "amenities": "Terraza con parrilla, solárium y ducha; cocheras",
+   "fuente": "https://evodesarrollos.com/vidal2882",
+   "galeria": [
+    "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/hero.png",
+    "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/vidalexterior4.png",
+    "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/vidal-interior3final.png",
+    "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/vidal-interior4final.png",
+    "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/vidal-interior5final.png",
+    "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/vidal-interior7final.png",
+    "https://evodesarrollos.com/assets/img/proyectos/vidal2882/renders/vidal-interior8final.png"
+   ]
+  }
+ },
+ {
+  "id": 45706,
+  "slug": "nice-butike-recoleta",
+  "status": "publish",
+  "type": "desarrollo",
+  "title": {
+   "rendered": "Nice Butike — Recoleta"
+  },
+  "content": {
+   "rendered": "<p>Proyecto de la marca Nice en la esquina de Las Heras y Agüero, en Recoleta, con unidades loft studio, de 1 y 2 ambientes pensadas para un estilo de vida moderno. Tiene piscina, solárium, gimnasio, terraza verde y parrillas. Brothers Developers lo publica como 'en desarrollo / próximamente'.</p><p>Datos tomados de la web oficial de Brothers Developers. Precio y entrega a confirmar con la desarrolladora.</p>"
+  },
+  "excerpt": {
+   "rendered": "Nice Butike: proyecto en pozo de Brothers Developers en Recoleta."
+  },
+  "featured_media": 1,
+  "_embedded": {
+   "wp:featuredmedia": [
+    {
+     "source_url": "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-22_LHyA_Renders_02-scaled.png"
+    }
+   ]
+  },
+  "barrio": "Recoleta",
+  "estado_obra": "En pozo",
+  "galeria": [
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-22_LHyA_Renders_02-scaled.png",
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-22_LHyA_Renders_04-scaled.png",
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-22_LHyA_Renders_01-scaled.png",
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/250424-LHYA-Unidad-copy-EDIT-b-scaled.jpg",
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/250526-LHYA-Loft-copy-222-EDIT-b-scaled.jpg",
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/250424-LHYA-Terraza_-copy-01-EDIT-b-scaled.jpg",
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/250424-LHYA-Expansion_-copy-01-EDIT-b-scaled.jpg"
+  ],
+  "acf": {
+   "desarrolladora": "Brothers Developers",
+   "comercializadora": "",
+   "precio_desde": "",
+   "precio_m2": "",
+   "moneda": "USD",
+   "fecha_entrega": "",
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes"
+   ],
+   "direccion": "Av. Gral. Las Heras y Agüero, Recoleta",
+   "estado_obra": "En pozo",
+   "esquema_cuotas": "",
+   "amenities": "Piscina, solárium, gimnasio, terraza verde, parrillas",
+   "fuente": "https://brothersdvlp.com/proyectos/nice-butike/",
+   "galeria": [
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-22_LHyA_Renders_02-scaled.png",
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-22_LHyA_Renders_04-scaled.png",
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-22_LHyA_Renders_01-scaled.png",
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/250424-LHYA-Unidad-copy-EDIT-b-scaled.jpg",
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/250526-LHYA-Loft-copy-222-EDIT-b-scaled.jpg",
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/250424-LHYA-Terraza_-copy-01-EDIT-b-scaled.jpg",
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/250424-LHYA-Expansion_-copy-01-EDIT-b-scaled.jpg"
+   ]
+  }
+ },
+ {
+  "id": 45707,
+  "slug": "nice-delta-nordelta",
+  "status": "publish",
+  "type": "desarrollo",
+  "title": {
+   "rendered": "Nice Delta — Nordelta (Tigre)"
+  },
+  "content": {
+   "rendered": "<p>Desarrollo de la marca Nice sobre el Boulevard Sausalito, en Nordelta, con unidades de 1 a 4 ambientes en un entorno natural. Los renders son de Estudio Aisenson y los amenities incluyen piscina, gimnasio, yoga, sala teens, sky living y resto en el rooftop.</p><p>Datos tomados de la web oficial de Brothers Developers. Precio y entrega a confirmar con la desarrolladora.</p>"
+  },
+  "excerpt": {
+   "rendered": "Nice Delta: proyecto en pozo de Brothers Developers en Nordelta."
+  },
+  "featured_media": 1,
+  "_embedded": {
+   "wp:featuredmedia": [
+    {
+     "source_url": "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-03_SAU_Renders_01-scaled.png"
+    }
+   ]
+  },
+  "barrio": "Nordelta (Tigre)",
+  "estado_obra": "En pozo",
+  "galeria": [
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-03_SAU_Renders_01-scaled.png",
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-03_Sau_01-scaled.png",
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-01_SAU_Renders_09-scaled.png",
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-01_Sau_-2d-scaled.png",
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/AISENSON-SAUSALITO-07-CAM09-1AMB-01-scaled.png",
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/AISENSON-SAUSALITO-07-CAM13-4AMB-ESQUINA-01-scaled.png",
+   "https://brothersdvlp.com/wp-content/uploads/2025/07/AISENSON-SAUSALITO-07-CAM-15-TERRAZA-GENERAL-OP2-01-d.jpg"
+  ],
+  "acf": {
+   "desarrolladora": "Brothers Developers",
+   "comercializadora": "",
+   "precio_desde": "",
+   "precio_m2": "",
+   "moneda": "USD",
+   "fecha_entrega": "",
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes",
+    "3_ambientes",
+    "4_ambientes"
+   ],
+   "direccion": "Boulevard Sausalito, Rincón de Milberg, Nordelta, Tigre",
+   "estado_obra": "En pozo",
+   "esquema_cuotas": "",
+   "amenities": "Piscina, solárium, gimnasio, SUM, sector verde, yoga, sala teens, parrillas, sky living, resto/rooftop",
+   "fuente": "https://brothersdvlp.com/proyectos/nice-delta/",
+   "galeria": [
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-03_SAU_Renders_01-scaled.png",
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-03_Sau_01-scaled.png",
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-01_SAU_Renders_09-scaled.png",
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/2025-04-01_Sau_-2d-scaled.png",
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/AISENSON-SAUSALITO-07-CAM09-1AMB-01-scaled.png",
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/AISENSON-SAUSALITO-07-CAM13-4AMB-ESQUINA-01-scaled.png",
+    "https://brothersdvlp.com/wp-content/uploads/2025/07/AISENSON-SAUSALITO-07-CAM-15-TERRAZA-GENERAL-OP2-01-d.jpg"
+   ]
+  }
+ }
+]

@@ -1051,5 +1051,31 @@
  },
  "vita-pallares-valentin-alsina": {
   "amenities": "Terraza común con quincho, pérgola y parrilla; coworking en el 1° piso; 8 cocheras (se venden por separado). Dos unidades por piso."
+ },
+ "maure-1892-las-canitas": {
+  "_titulo": "Terre La Imprenta — Las Cañitas",
+  "_force": {
+   "desarrolladora": "PBG Desarrollos",
+   "direccion": "Maure 1892 esq. Luis María Campos, La Imprenta",
+   "estado_obra": "En construcción",
+   "fecha_entrega": "202703",
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes",
+    "3_ambientes"
+   ],
+   "amenities": "Piscina rooftop, parrilla, solárium, SUM/salón gourmet, laundry, agua caliente central, terraza verde, bicicleteros, bauleras, 2 subsuelos de cocheras; diseño Estudio Aisenson; 65 unidades de 37 a 125 m²",
+   "fuente": "https://www.pbgdesarrollos.com.ar/proyecto/Terre-La%20Imprenta/16"
+  }
+ },
+ "terre-palermo-palermo": {
+  "_force": {
+   "desarrolladora": "PBG Desarrollos"
+  }
+ },
+ "belgrano-680-bernal-bernal": {
+  "_force": {
+   "desarrolladora": "Viare Desarrollos (com. Young Propiedades)"
+  }
  }
 }
