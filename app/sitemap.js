@@ -2,6 +2,7 @@ import { getAllPages, getPosts, getDesarrollos, getCategories, getDesarrolladora
 import { SITE as BASE } from "../lib/constants";
 import { ZONA_INMO_LABEL, BARRIO_CATALOGO, matchBarrioCatalogo } from "../lib/barrios";
 import { mapDesarrollos } from "../lib/catalogo";
+import { proyectosUY, CIUDADES } from "../lib/uruguay";
 
 /* Sitemap dinámico: mantiene TODAS las URLs indexadas (preservación SEO).
  * Resiliente: si WP no responde, al menos devuelve las rutas fijas. */
@@ -52,6 +53,9 @@ export default async function sitemap() {
   } catch (e) {
     // WP no disponible en build: devolvemos al menos las rutas fijas
   }
+  // Sección Uruguay (catálogo propio, data/uruguay.json).
+  for (const u of ["/uruguay/", "/uruguay/vivienda-promovida/", "/uruguay/como-comprar-siendo-argentino/", ...Object.keys(CIUDADES).map((c) => `/uruguay/${c}/`)]) out.push({ url: BASE + u });
+  for (const p of proyectosUY()) out.push({ url: BASE + `/uruguay/proyecto/${p.slug}/` });
   // dedupe por url
   const seen = new Set();
   return out.filter((x) => (seen.has(x.url) ? false : seen.add(x.url)));

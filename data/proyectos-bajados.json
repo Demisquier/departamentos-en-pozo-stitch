@@ -833,6 +833,132 @@
    "tipo": "entregado",
    "revisable": true,
    "motivo": "Obra terminada (ya no es pozo). Detectado en la auditoría automática del 2026-12-07."
+  },
+  "habana-4557-villa-devoto": {
+   "fecha": "2026-12-14",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "Posesión inmediata según el aviso fuente de la ficha: ya no es pozo."
+  },
+  "bolivia-3098-villa-del-parque": {
+   "fecha": "2026-12-14",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "Posesión inmediata según el aviso fuente de la ficha: ya no es pozo."
+  },
+  "aranguren-2040-flores": {
+   "fecha": "2026-12-14",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "Posesión inmediata según el aviso fuente de la ficha: ya no es pozo."
+  },
+  "azul-171-floresta": {
+   "fecha": "2026-12-14",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "Posesión inmediata según el aviso fuente de la ficha: ya no es pozo."
+  },
+  "concordia-1100-villa-santa-rita": {
+   "fecha": "2026-12-14",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "Posesión inmediata según el aviso fuente de la ficha: ya no es pozo."
+  },
+  "le-lis-mais-villa-santa-rita": {
+   "fecha": "2026-12-14",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "Posesión inmediata según el aviso fuente de la ficha: ya no es pozo."
+  },
+  "nazarre-3501-villa-del-parque": {
+   "fecha": "2026-12-14",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "Posesión inmediata según el aviso fuente de la ficha: ya no es pozo."
+  },
+  "lavenue-palermo": {
+   "fecha": "2026-12-14",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "Obra terminada: 'Terminados · Entrega Inmediata' (Toribio Achával)."
+  },
+  "maior-plaza-belgrano": {
+   "fecha": "2026-12-14",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "'TERMINADO | POSESIÓN INMEDIATA' (Interwin)."
+  },
+  "bold-belgrano": {
+   "fecha": "2026-12-14",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "'TERMINADO | OCTUBRE 2026' (Interwin)."
+  },
+  "cinco-cramer-belgrano": {
+   "fecha": "2026-12-14",
+   "tipo": "sin_evidencia_vigencia",
+   "revisable": true,
+   "motivo": "El aviso fuente figura como no disponible. Se republica si se verifica que sigue a la venta."
+  },
+  "grand-atlantida-puerto-madero": {
+   "fecha": "2026-12-14",
+   "tipo": "sin_evidencia_vigencia",
+   "revisable": true,
+   "motivo": "El aviso fuente figura como no disponible. Se republica si se verifica que sigue a la venta."
+  },
+  "altos-de-achala-parque-patricios": {
+   "fecha": "2026-12-14",
+   "tipo": "sin_evidencia_vigencia",
+   "revisable": true,
+   "motivo": "El aviso fuente figura como no disponible. Se republica si se verifica que sigue a la venta."
+  },
+  "wayra-nunez": {
+   "fecha": "2026-12-14",
+   "tipo": "sin_evidencia_vigencia",
+   "revisable": true,
+   "motivo": "Ya no figura en el listado oficial de desarrollos de Achaval Cornejo."
+  },
+  "residenza-caballito": {
+   "fecha": "2026-12-21",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "'Terminado · Posesión Inmediata' (Interwin)."
+  },
+  "grand-atlantida-residences-monserrat": {
+   "fecha": "2026-12-21",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "'Terminados · Entrega Inmediata' (Toribio Achával)."
+  },
+  "haaus-palermo-soho": {
+   "fecha": "2026-12-21",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "'Terminados · Entrega Inmediata' (Armenia 1210, Toribio Achával)."
+  },
+  "rio4-caballito": {
+   "fecha": "2026-12-22",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "Estudio Kohon lo lista como proyecto finalizado (últimas unidades). Ya no es pozo."
+  },
+  "correa-2300-nunez": {
+   "fecha": "2026-12-22",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "Estudio Kohon lo lista como proyecto finalizado (últimas unidades). Ya no es pozo."
+  },
+  "rivera-mystic-villa-urquiza": {
+   "fecha": "2026-12-22",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "Estudio Kohon lo lista como proyecto finalizado (últimas unidades). Ya no es pozo."
+  },
+  "dr-pedro-i-rivera-4927-villa-urquiza": {
+   "fecha": "2026-12-22",
+   "tipo": "entregado",
+   "revisable": true,
+   "motivo": "Estudio Kohon lo lista como proyecto finalizado (últimas unidades). Ya no es pozo."
   }
  },
  "inmobiliarias": [

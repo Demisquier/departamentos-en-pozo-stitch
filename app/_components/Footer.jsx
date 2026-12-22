@@ -36,6 +36,7 @@ export default function Footer() {
             ["Desarrolladoras premiadas", "/desarrolladoras-premiadas/"],
             ["Corralones y materiales", "/corralones-y-materiales-de-construccion-en-caba/"],
             ["Invertir desde el exterior", "/invertir-desde-el-exterior/"],
+            ["Departamentos en pozo en Uruguay", "/uruguay/"],
             ["Publicá tu proyecto", "/publica-tu-proyecto/"],
           ]} />
 

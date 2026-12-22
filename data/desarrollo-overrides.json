@@ -949,7 +949,9 @@
   "amenities": "piscina, parrilla, bike garage"
  },
  "comu-belgrano": {
-  "amenities": "terraza común con parrilla y pileta con vistas, espacios de trabajo compartido"
+  "amenities": "terraza común con parrilla y pileta con vistas, espacios de trabajo compartido",
+  "direccion": "Mendoza 1416, Belgrano",
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/comu-en-belgrano-capital-federal-909 (verificado 2026-12-21)"
  },
  "gasset-las-canitas": {
   "amenities": "piscina con solárium, gimnasio, SUM con parrilla, huerta orgánica, coworking, laundry, guardabicicletas"
@@ -958,23 +960,38 @@
   "amenities": "gimnasio, piscina, rooftop, workspace, media room, sala de entretenimiento, guest room, laundry, parrilla, bike garage, cochera cubierta"
  },
  "habita-freire-belgrano": {
-  "amenities": "gimnasio, piscina, sauna, spa, lounge, kids club, plaza de juegos, parrilla, bike garage, cochera cubierta"
+  "amenities": "gimnasio, piscina, sauna, spa, lounge, kids club, plaza de juegos, parrilla, bike garage, cochera cubierta",
+  "direccion": "Cap. Gral. Ramón Freire 2165, Belgrano",
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/habita-freire-en-belgrano-capital-federal-863 (verificado 2026-12-21)"
  },
  "jaramillo-4737-saavedra": {
-  "amenities": "parrilla, bike garage"
+  "amenities": "parrilla, bike garage",
+  "precio_desde_ok": 99000,
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/jaramillo-4737-en-saavedra-capital-federal-989 (verificado 2026-12-21)"
  },
  "lavenue-palermo": {
   "amenities": "gimnasio, piscina, spa, sauna, steam room, vestuarios, rooftop, lounge, cochera cubierta",
   "desarrolladora": "Grupo Portland"
  },
  "niu-ramallo-nunez": {
-  "amenities": "gimnasio, co-working, piscina, rooftop, parrilla, fogonero, zona chillout, espacios verdes, cochera cubierta"
+  "amenities": "gimnasio, co-working, piscina, rooftop, parrilla, fogonero, zona chillout, espacios verdes, cochera cubierta",
+  "precio_desde_ok": 152603,
+  "direccion": "Ramallo 1657, Núñez",
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/niu-ramallo-en-nunez-capital-federal-1018 (verificado 2026-12-21)"
  },
  "pereyra-lucena-palermo-chico": {
-  "amenities": "rooftop con piscina, solárium y SUM con parrilla, laundry, sector de late check out"
+  "amenities": "rooftop con piscina, solárium y SUM con parrilla, laundry, sector de late check out",
+  "_force": {
+   "fecha_entrega": "202703"
+  },
+  "precio_desde_ok": 270824,
+  "direccion": "Pereyra Lucena 2525, Palermo Chico",
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/pereyra-lucena-en-palermo-chico-capital-federal-932 (verificado 2026-12-21)"
  },
  "vo-live-nunez": {
-  "amenities": "piscina, co-working, parrilla, quincho"
+  "amenities": "piscina, co-working, parrilla, quincho",
+  "direccion": "Vuelta de Obligado 4482, Núñez",
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/vo-live-en-nunez-capital-federal-904 (verificado 2026-12-21)"
  },
  "brigos-nunez-nunez": {
   "_titulo": "Briones Cabildo — Núñez",
@@ -1076,6 +1093,303 @@
  "belgrano-680-bernal-bernal": {
   "_force": {
    "desarrolladora": "Viare Desarrollos (com. Young Propiedades)"
+  }
+ },
+ "torre-quo-nunez": {
+  "_force": {
+   "fecha_entrega": "202703"
+  },
+  "_fuente": "Aviso BrodyFriedman: En construcción | Marzo 2027 (verificado 2026-12-14)"
+ },
+ "maker-nunez-nunez": {
+  "_force": {
+   "fecha_entrega": "202612"
+  },
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/maker-nunez--manzanares-2373 (verificado 2026-12-14)"
+ },
+ "zeta-belgrano-belgrano": {
+  "_force": {
+   "fecha_entrega": "202612"
+  },
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/zeta-belgrano--zabala-1851 (verificado 2026-12-14)"
+ },
+ "green-built-xiv-belgrano": {
+  "_force": {
+   "fecha_entrega": "202709"
+  },
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/green-built-xiv--virrey-del-pino-2268 (verificado 2026-12-14)"
+ },
+ "solar-access-belgrano": {
+  "_force": {
+   "fecha_entrega": "202610"
+  },
+  "_fuente": "https://melpropiedades.com.ar/emprendimientos/solar-access-37 (verificado 2026-12-14)"
+ },
+ "11-de-septiembre-2948-nunez": {
+  "_force": {
+   "fecha_entrega": "202703"
+  },
+  "_fuente": "https://melpropiedades.com.ar/emprendimientos/11-de-septiembre-2948-92 (verificado 2026-12-14)"
+ },
+ "atelier-grand-atlantida-monserrat": {
+  "_force": {
+   "fecha_entrega": "202704"
+  },
+  "precio_desde_ok": 250000,
+  "direccion": "Azopardo 565, Monserrat",
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/atelier-grand-atlantida-en-monserrat-capital-federal-964 (verificado 2026-12-21)"
+ },
+ "novo-belgrano-belgrano": {
+  "_force": {
+   "fecha_entrega": "202701"
+  },
+  "precio_desde_ok": 164904,
+  "direccion": "Ciudad de la Paz y Céspedes, Belgrano",
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/novo-belgrano--ciudad-de-la-paz-1072 (verificado 2026-12-21)"
+ },
+ "amenna-nunez": {
+  "_force": {
+   "fecha_entrega": "202805"
+  },
+  "precio_desde_ok": 154892,
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/amenna--amenabar-3892 (verificado 2026-12-21)"
+ },
+ "sucre-garden-belgrano": {
+  "precio_desde_ok": 114660,
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/sucre-garden--sucre-2070 (verificado 2026-12-21)"
+ },
+ "bleau-ugarte-nunez": {
+  "_force": {
+   "fecha_entrega": "202704"
+  },
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/bleau-ugarte--ugarte-1640 (verificado 2026-12-21)"
+ },
+ "tres-ayres-blvd-nunez": {
+  "precio_desde_ok": 97428,
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/tres-ayres-blvd--av.-san-isidro-labrador-4541 (verificado 2026-12-21)"
+ },
+ "astoria-libertador-nunez": {
+  "precio_desde_ok": 144749,
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/astoria-libertador--av.-del-libertador-7402 (verificado 2026-12-21)"
+ },
+ "premiere-cabildo-nunez": {
+  "_force": {
+   "fecha_entrega": "202803"
+  },
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/premiere-cabildo--cabildo-3081 (verificado 2026-12-21)"
+ },
+ "sentire-nunez-nunez": {
+  "precio_desde_ok": 85083,
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/sentire-nunez--cabildo-3201 (verificado 2026-12-21)"
+ },
+ "solar-cavia-palermo-chico": {
+  "_force": {
+   "fecha_entrega": "202711"
+  },
+  "precio_desde_ok": 707531,
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/solar-cavia--cavia-3094 (verificado 2026-12-21)"
+ },
+ "habitual-belgrano": {
+  "_force": {
+   "fecha_entrega": "202612"
+  },
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/habitual--soldado-de-la-independencia-1288 (verificado 2026-12-21)"
+ },
+ "stories-zabala-belgrano": {
+  "_force": {
+   "fecha_entrega": "202812"
+  },
+  "precio_desde_ok": 115497,
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/stories-zabala--zabala-2595 (verificado 2026-12-21)"
+ },
+ "bnh-la-pampa-belgrano": {
+  "_force": {
+   "fecha_entrega": "202706"
+  },
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/bnh-la-pampa--la-pampa-1575 (verificado 2026-12-21)"
+ },
+ "maker-belgrano-belgrano": {
+  "_force": {
+   "fecha_entrega": "202703"
+  },
+  "precio_desde_ok": 131834,
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/maker-belgrano--vuelta-de-obligado-2602 (verificado 2026-12-21)"
+ },
+ "gurruchaga-195-villa-crespo": {
+  "_force": {
+   "fecha_entrega": "202803"
+  },
+  "precio_desde_ok": 79008,
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/gurruchaga-y-murillo--gurruchaga-195 (verificado 2026-12-21)"
+ },
+ "green-built-xvi-palermo": {
+  "_force": {
+   "fecha_entrega": "202905"
+  },
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/green-built-xvi--guatemala-4487 (verificado 2026-12-21)"
+ },
+ "la-pampa-2447-belgrano": {
+  "_force": {
+   "fecha_entrega": "202909"
+  },
+  "precio_desde_ok": 141865,
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/green-built-xviii--la-pampa-2447 (verificado 2026-12-21)"
+ },
+ "aurea-belgrano": {
+  "_force": {
+   "fecha_entrega": "202611"
+  },
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/aurea-belgrano--ciudad-de-la-paz-2246 (verificado 2026-12-21)"
+ },
+ "pringles-1283-villa-crespo": {
+  "fecha_entrega": "202706",
+  "amenities": "Pileta con solárium en piso 13, SUM con parrilla interior, lounge con parrilla exterior y terraza semicubierta, sector coworking, lockers, guardado de bicicletas",
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/pringles-y-cordoba--pringles-1283 (verificado 2026-12-21)"
+ },
+ "drago-select-villa-crespo": {
+  "amenities": "Piscina cubierta, SUM y cowork, gimnasio, kids club, terraza verde con solárium y piscina para niños en piso 13; parrilla propia en todas las unidades",
+  "_fuente": "https://www.interwin.com.ar/emprendimientos/drago-select--luis-maria-drago-261 (verificado 2026-12-21)"
+ },
+ "avalos-1090-parque-chas": {
+  "precio_desde_ok": 71745,
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/avalos-1090-en-parque-chas-capital-federal-979 (verificado 2026-12-21)"
+ },
+ "black-libertador-nunez": {
+  "precio_desde_ok": 389257,
+  "fecha_entrega": "202711",
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/black-libertador-en-nunez-capital-federal-872 (verificado 2026-12-21)"
+ },
+ "estar-austria": {
+  "_force": {
+   "fecha_entrega": "202811",
+   "direccion": "Austria 2148, Recoleta"
+  },
+  "precio_desde_ok": 148830,
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/estar-en-austria-en-recoleta-capital-federal-993 (verificado 2026-12-21)"
+ },
+ "palmera-nova-nunez": {
+  "_force": {
+   "fecha_entrega": "202807"
+  },
+  "precio_desde_ok": 323907,
+  "amenities": "Piscina, playa, rooftop, gimnasio, coworking, parrilla, zona chillout, cochera cubierta, bike garage, depósito de compras online",
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/palmera-nova-en-nunez-capital-federal-846 (verificado 2026-12-21)"
+ },
+ "piet-gascon-palermo-soho": {
+  "_force": {
+   "fecha_entrega": "202701"
+  },
+  "precio_desde_ok": 225750,
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/piet-gascon-en-palermo-capital-federal-955 (verificado 2026-12-21)"
+ },
+ "paseo-plaza-thames-palermo-soho": {
+  "_force": {
+   "fecha_entrega": "202706"
+  },
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/paseo-plaza-thames-en-palermo-capital-federal-892 (verificado 2026-12-21)"
+ },
+ "rio-de-janeiro-645-almagro": {
+  "_force": {
+   "fecha_entrega": "202703"
+  },
+  "precio_desde_ok": 94000,
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/rio-de-janeiro-645-en-almagro-capital-federal-914 (verificado 2026-12-21)"
+ },
+ "velo-miller-saavedra": {
+  "precio_desde_ok": 162300,
+  "direccion": "Miller 4458, Saavedra",
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/velo-miller-en-saavedra-capital-federal-963 (verificado 2026-12-21)"
+ },
+ "donna-zaffira-caballito": {
+  "_force": {
+   "fecha_entrega": "202806"
+  },
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/donna-zaffira-en-caballito-capital-federal-998 (verificado 2026-12-21)"
+ },
+ "nice-cordoba-palermo": {
+  "_force": {
+   "fecha_entrega": "202703"
+  },
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/nice-cordoba-en-palermo-capital-federal-901 (verificado 2026-12-21)"
+ },
+ "nice-hollywood-palermo-hollywood": {
+  "_force": {
+   "fecha_entrega": "202703"
+  },
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/nice-hollywood-en-palermo-capital-federal-902 (verificado 2026-12-21)"
+ },
+ "harbour-tower-puerto-madero": {
+  "_force": {
+   "fecha_entrega": "202704"
+  },
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/harbour-tower-en-puerto-madero-capital-federal-921 (verificado 2026-12-21)"
+ },
+ "osten-tower-i-puerto-madero": {
+  "_force": {
+   "fecha_entrega": "202708"
+  },
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/osten-tower-en-puerto-madero-capital-federal-922 (verificado 2026-12-21)"
+ },
+ "o-nunez-nunez": {
+  "amenities": "Piscina, rooftop, parrilla, fogonero, coworking, cochera cubierta",
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/o-nunez-en-nunez-capital-federal-944 (verificado 2026-12-21)"
+ },
+ "sunny-rincon-de-milberg-tigre": {
+  "_force": {
+   "fecha_entrega": "202701"
+  },
+  "amenities": "Pileta semiolímpica climatizada con sector para niños, solárium, SUM con gimnasio, coworking, plaza con juegos infantiles, muelle con salida al río Luján, seguridad 24 h",
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/sunny-en-rincon-de-milberg-tigre-912 (verificado 2026-12-21)"
+ },
+ "brickell-boulevard-tigre": {
+  "amenities": "Piscina, spa, gimnasio, cine, coworking, parrilla, juegos para niños, espacios verdes, bike garage, cochera de cortesía, seguridad 24 h",
+  "_fuente": "https://toribioachaval.com/divisiones/emprendimientos/emprendimientos-gral/propiedades/brickell-boulevard-en-tigre-tigre-839 (verificado 2026-12-21)"
+ },
+ "vuelta-de-obligado-3290-nunez": {
+  "precio_desde_ok": 243338,
+  "_fuente": "https://melpropiedades.com.ar/emprendimientos/vuelta-de-obligado-3290-72 (verificado 2026-12-21)"
+ },
+ "mariano-acha-2002-villa-urquiza": {
+  "precio_desde_ok": 122535,
+  "_fuente": "https://melpropiedades.com.ar/emprendimientos/mariano-acha-2002-69 (verificado 2026-12-21)"
+ },
+ "ciudad-de-la-paz-488-colegiales": {
+  "amenities": "Terraza de uso común con parrillas, solárium y duchas; cocheras cubiertas y descubiertas",
+  "_fuente": "https://lepore.com.ar/emprendimientos/ciudad-de-la-paz-488-640/ (verificado 2026-12-21)"
+ },
+ "sens-luxury-homes-palermo-hollywood": {
+  "_force": {
+   "fecha_entrega": "202712"
+  },
+  "_fuente": "https://soldati.com/emprendimiento/sens-luxury-homes--4651 (verificado 2026-12-21)"
+ },
+ "humboldt-1545-palermo-hollywood": {
+  "_force": {
+   "fecha_entrega": "202912",
+   "avance_obra": "En pozo",
+   "amenities": "Piscina climatizada in/out con solárium, SUM con playroom, gimnasio, laundry, bicicletero; todas las unidades apto profesional"
+  },
+  "precio_desde_ok": 161238,
+  "_fuente": "https://soldati.com/emprendimiento/juanbhumboldt--10080 (verificado 2026-12-21)"
+ },
+ "arcos-2849-nunez": {
+  "_force": {
+   "fecha_entrega": "202702"
+  },
+  "precio_desde_ok": 107000,
+  "_fuente": "https://soldati.com/emprendimiento/arcos-2849--5065 (verificado 2026-12-21)"
+ },
+ "velvet-coleccion-sucre-865-bajo-belgrano": {
+  "_force": {
+   "fecha_entrega": "202612"
+  },
+  "precio_desde_ok": 1520000,
+  "_fuente": "https://soldati.com/emprendimiento/velvet-sucre--11110 (verificado 2026-12-21)"
+ },
+ "b-mitre-4100-almagro": {
+  "_force": {
+   "desarrolladora": "EVO Desarrollos",
+   "direccion": "Bartolomé Mitre 4191, Almagro"
   }
  }
 }

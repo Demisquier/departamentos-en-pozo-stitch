@@ -2715,6 +2715,221 @@
    "email": "brothers@brothersdvlp.com",
    "dev": "Brothers Developers",
    "proyecto": "Nice Delta"
+  },
+  "livegot-bogota-2636-flores": {
+   "email": "livegotviviendas@gmail.com",
+   "dev": "LiveGot!",
+   "proyecto": "LiveGot! Bogotá 2636"
+  },
+  "livegot-aguirre-1317-villa-crespo": {
+   "email": "livegotviviendas@gmail.com",
+   "dev": "LiveGot!",
+   "proyecto": "LiveGot! Aguirre 1317"
+  },
+  "livegot-donato-alvarez-1870-la-paternal": {
+   "email": "livegotviviendas@gmail.com",
+   "dev": "LiveGot!",
+   "proyecto": "LiveGot! Donato Álvarez 1870 (DNT)"
+  },
+  "livegot-fragata-sarmiento-1840-la-paternal": {
+   "email": "livegotviviendas@gmail.com",
+   "dev": "LiveGot!",
+   "proyecto": "LiveGot! Fragata Sarmiento 1840"
+  },
+  "livegot-brasil-2689-parque-patricios": {
+   "email": "livegotviviendas@gmail.com",
+   "dev": "LiveGot!",
+   "proyecto": "LiveGot! Brasil 2689"
+  },
+  "livegot-gascon-737-almagro": {
+   "email": "livegotviviendas@gmail.com",
+   "dev": "LiveGot!",
+   "proyecto": "LiveGot! Gascón 737"
+  },
+  "dorrego-place-palermo": {
+   "email": "palermo@lepore.com.ar",
+   "dev": "Land Ventures (con Estudio RCR)",
+   "proyecto": "Dorrego Place"
+  },
+  "evo-moldes-3083-nunez": {
+   "email": "info@evodesarrollos.com",
+   "dev": "EVO Desarrollos (com. Lepore)",
+   "proyecto": "EVO Moldes 3083"
+  },
+  "brisas-del-plata-hudson": {
+   "email": "contacto@dypsa.com",
+   "dev": "DYPSA Group",
+   "proyecto": "Brisas del Plata"
+  },
+  "nice-park-palermo-chico": {
+   "email": "brothers@brothersdvlp.com",
+   "dev": "Brothers Developers",
+   "proyecto": "Nice Park"
+  },
+  "uy-americas-village-ciudad-de-la-costa": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Americas Village (Uruguay)"
+  },
+  "uy-blend-soho-montevideo": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Blend Soho (Uruguay)"
+  },
+  "uy-cosmopolitan-montevideo": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Cosmopolitan (Uruguay)"
+  },
+  "uy-costanera-housing-ciudad-de-la-costa": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Costanera Housing (Uruguay)"
+  },
+  "uy-costanera-village-ciudad-de-la-costa": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Costanera Village (Uruguay)"
+  },
+  "uy-cristalinas-ciudad-de-la-costa": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Cristalinas (Uruguay)"
+  },
+  "uy-ventura-palermo-montevideo": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Ventura Palermo (Uruguay)"
+  },
+  "uy-ventura-park-ciudad-de-la-costa": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Ventura Park (Uruguay)"
+  },
+  "uy-ventura-sky-residences-montevideo": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Ventura Sky Residences (Uruguay)"
+  },
+  "uy-ventura-tres-cruces-ii-montevideo": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Ventura Tres Cruces II (Uruguay)"
+  },
+  "uy-ventura-uptown-montevideo": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Ventura Uptown (Uruguay)"
+  },
+  "uy-ventura-vitra-montevideo": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Ventura Vitra (Uruguay)"
+  },
+  "uy-winks-americas-ciudad-de-la-costa": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Winks Americas (Uruguay)"
+  },
+  "uy-winks-rivera-montevideo": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Winks Rivera (Uruguay)"
+  },
+  "uy-winks-soho-montevideo": {
+   "email": "estudio@kopelsanchez.com",
+   "dev": "Kopel Sánchez",
+   "proyecto": "Winks Soho (Uruguay)"
+  },
+  "uy-more-atlantico-t3-punta-del-este": {
+   "email": "info@altius.com",
+   "dev": "Altius Group",
+   "proyecto": "More Atlántico T3 (Uruguay)"
+  },
+  "uy-more-botavara-ciudad-de-la-costa": {
+   "email": "info@altius.com",
+   "dev": "Altius Group",
+   "proyecto": "More Botavara (Uruguay)"
+  },
+  "uy-more-pocitos-montevideo": {
+   "email": "info@altius.com",
+   "dev": "Altius Group",
+   "proyecto": "More Pocitos (Uruguay)"
+  },
+  "uy-nostrum-cordon-montevideo": {
+   "email": "info@altius.com",
+   "dev": "Altius Group",
+   "proyecto": "Nostrum Cordón (Uruguay)"
+  },
+  "uy-nostrum-garden-montevideo": {
+   "email": "info@altius.com",
+   "dev": "Altius Group",
+   "proyecto": "Nostrum Garden (Uruguay)"
+  },
+  "uy-nostrum-home-montevideo": {
+   "email": "info@altius.com",
+   "dev": "Altius Group",
+   "proyecto": "Nostrum Home (Uruguay)"
+  },
+  "uy-nostrum-plaza-iii-montevideo": {
+   "email": "info@altius.com",
+   "dev": "Altius Group",
+   "proyecto": "Nostrum Plaza III (Uruguay)"
+  },
+  "uy-nostrum-roosevelt-punta-del-este": {
+   "email": "info@altius.com",
+   "dev": "Altius Group",
+   "proyecto": "Nostrum Roosevelt (Uruguay)"
+  },
+  "uy-nostrum-uruguay-montevideo": {
+   "email": "info@altius.com",
+   "dev": "Altius Group",
+   "proyecto": "Nostrum Uruguay (Uruguay)"
+  },
+  "uy-beone-caracas-montevideo": {
+   "email": "ventas@beone.com.uy",
+   "dev": "BeOne Desarrollos",
+   "proyecto": "BeOne Caracas (Uruguay)"
+  },
+  "uy-beone-debritos-montevideo": {
+   "email": "ventas@beone.com.uy",
+   "dev": "BeOne Desarrollos",
+   "proyecto": "BeOne DeBritos (Uruguay)"
+  },
+  "uy-beone-foresti-montevideo": {
+   "email": "ventas@beone.com.uy",
+   "dev": "BeOne Desarrollos",
+   "proyecto": "BeOne Foresti (Uruguay)"
+  },
+  "uy-beone-life-60-montevideo": {
+   "email": "ventas@beone.com.uy",
+   "dev": "BeOne Desarrollos",
+   "proyecto": "BeOne Life+60 (Uruguay)"
+  },
+  "uy-beone-rivera-montevideo": {
+   "email": "ventas@beone.com.uy",
+   "dev": "BeOne Desarrollos",
+   "proyecto": "BeOne Rivera (Uruguay)"
+  },
+  "uy-summit-punta-del-este": {
+   "email": "ventas@zulamian.com",
+   "dev": "Zulamián Desarrollos Inmobiliarios",
+   "proyecto": "Summit (Uruguay)"
+  },
+  "uy-solerios-peninsula-residences-hotel-punta-del-este": {
+   "email": "ventas@zulamian.com",
+   "dev": "Zulamián Desarrollos Inmobiliarios",
+   "proyecto": "Solerios Península Residences & Hotel (Uruguay)"
+  },
+  "uy-grou-lagun-ciudad-de-la-costa": {
+   "email": "info@grou.uy",
+   "dev": "GROU",
+   "proyecto": "GROU Lagún (Uruguay)"
+  },
+  "uy-grou-orillas-ciudad-de-la-costa": {
+   "email": "info@grou.uy",
+   "dev": "GROU",
+   "proyecto": "GROU Orillas (Uruguay)"
   }
  },
  "devs": {
