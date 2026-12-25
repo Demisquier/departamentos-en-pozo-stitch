@@ -27,7 +27,11 @@ export function GridUY({ items }) {
   return <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{items.map((p) => <CardUY key={p.slug} p={p} />)}</div>;
 }
 
-export function NavUY({ actual }) {
+export function NavUY() {
+  // La navegación de la sección vive en layout.jsx (NavSubUY). Se mantiene el export por compatibilidad.
+  return null;
+}
+function _NavUYViejo({ actual }) {
   const links = [
     ["/uruguay/", "Uruguay"], ["/uruguay/montevideo/", "Montevideo"], ["/uruguay/punta-del-este/", "Punta del Este"],
     ["/uruguay/ciudad-de-la-costa/", "Ciudad de la Costa"], ["/uruguay/vivienda-promovida/", "Vivienda Promovida"],

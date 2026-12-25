@@ -7,6 +7,7 @@ import AuthButton from "../_auth/AuthButton";
 const NAV = [
   // "INICIO" salió del menú: el logo ya lleva al home.
   { label: "PROYECTOS EN POZO", href: "/desarrollos-inmobiliarios/", primary: true },
+  { label: "URUGUAY", href: "/uruguay/" },
 ];
 
 // "Directorios" agrupa los verticales de empresas (desarrolladoras, inmobiliarias, corralones)

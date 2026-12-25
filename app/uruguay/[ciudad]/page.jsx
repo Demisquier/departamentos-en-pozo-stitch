@@ -1,10 +1,12 @@
 // /uruguay/[ciudad]/ — Montevideo, Punta del Este, Ciudad de la Costa (con agrupación por barrio).
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import BuscadorUY from "../BuscadorUY";
 import Container from "../../_ui/Container";
 import JsonLd from "../../_ui/JsonLd";
 import Breadcrumb from "../../_ui/Breadcrumb";
 import { GridUY, NavUY, AvisoUY } from "../_ui";
-import { CIUDADES, porCiudad, ordenar, stats, usd, SITE } from "../../../lib/uruguay";
+import { CIUDADES, porCiudad, ordenar, stats, usd, SITE, paraBuscador } from "../../../lib/uruguay";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return Object.keys(CIUDADES).map((ciudad) => ({ ciudad })); }
@@ -36,13 +38,24 @@ export default function CiudadUY({ params }) {
       <div className="mt-5 border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl max-w-3xl leading-relaxed">
         {c.intro} Hoy relevamos <b>{st.n} proyectos</b>{st.min ? <> con precios desde <b>{usd(st.min)}</b> (mediana de los precios de entrada: {usd(st.med)})</> : null}.
       </div>
-      <div className="mt-8"><NavUY actual={`/uruguay/${params.ciudad}/`} /></div>
-      {grupos.map(([b, arr]) => (
-        <section key={b} className="mb-12">
-          <h2 className="font-headline-sm text-headline-sm text-primary mb-4">Departamentos en pozo en {b}{params.ciudad === "montevideo" ? ", Montevideo" : ""} ({arr.length})</h2>
-          <GridUY items={arr} />
-        </section>
-      ))}
+      <div className="mt-8">
+        <Suspense fallback={<GridUY items={items} />}>
+          <BuscadorUY items={paraBuscador(items)} ciudadFija={params.ciudad} />
+        </Suspense>
+      </div>
+      <h2 className="font-headline-sm text-headline-sm text-primary mt-14 mb-2">Proyectos por barrio</h2>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {grupos.map(([b, arr]) => (
+          <section key={b} className="rounded-xl border border-outline-variant p-4">
+            <h3 className="font-semibold text-[17px] text-primary">Departamentos en pozo en {b} <span className="text-on-surface-variant font-normal">({arr.length})</span></h3>
+            <ul className="mt-2 space-y-1">
+              {arr.map((p) => (
+                <li key={p.slug}><a className="text-[14px] text-primary underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-link-gold rounded" href={`/uruguay/proyecto/${p.slug}/`}>{p.nombre}</a> <span className="text-[13px] text-on-surface-variant">{p.precioDesde ? "· desde " + usd(p.precioDesde) : "· consultar"}</span></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
       <AvisoUY />
     </Container>
   );
