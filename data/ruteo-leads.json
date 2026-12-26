@@ -2930,6 +2930,51 @@
    "email": "info@grou.uy",
    "dev": "GROU",
    "proyecto": "GROU Orillas (Uruguay)"
+  },
+  "uy-cuore-italia-montevideo": {
+   "email": "contacto@cipia.com.uy",
+   "dev": "Cipia Desarrollos Inmobiliarios",
+   "proyecto": "Cuore Italia"
+  },
+  "uy-sls-punta-del-este-residences-punta-del-este": {
+   "email": "info@slspuntadelesteresidences.com",
+   "dev": "GNV Group (Lyndos Investment SAS)",
+   "proyecto": "SLS Punta del Este Residences"
+  },
+  "uy-nostrum-plaza-2-montevideo": {
+   "email": "info@altius.com.uy",
+   "dev": "Altius Group",
+   "proyecto": "Nostrum Plaza 2"
+  },
+  "uy-more-atlantico-t2-punta-del-este": {
+   "email": "info@altius.com.uy",
+   "dev": "Altius Group",
+   "proyecto": "More Atlántico T2"
+  },
+  "uy-orionis-ciudad-de-la-costa": {
+   "email": "hola@acsa.uy",
+   "dev": "ACSA",
+   "proyecto": "Orionis"
+  },
+  "uy-senderos-housing-montevideo": {
+   "email": "hola@acsa.uy",
+   "dev": "ACSA",
+   "proyecto": "Senderos Housing"
+  },
+  "uy-o2-tower-montevideo": {
+   "email": "hola@acsa.uy",
+   "dev": "ACSA",
+   "proyecto": "O2 Tower"
+  },
+  "uy-onn-avenida-montevideo": {
+   "email": "ventas@onndesarrollos.com.uy",
+   "dev": "ONN Desarrollos",
+   "proyecto": "ONN Avenida"
+  },
+  "uy-selenza-punta-del-este": {
+   "email": "info@altius.com.uy",
+   "dev": "Altius Group",
+   "proyecto": "Selenza Residences & Beach Club"
   }
  },
  "devs": {

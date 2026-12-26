@@ -1,6 +1,6 @@
 {
  "_doc": "Catálogo Uruguay: proyectos en pozo / en construcción relevados de las webs oficiales de cada desarrolladora (22/12/2026). Leads: ruteo-leads.json con prefijo uy-.",
- "actualizado": "2026-12-22",
+ "actualizado": "2026-12-26",
  "proyectos": [
   {
    "slug": "americas-village-ciudad-de-la-costa",
@@ -1127,6 +1127,306 @@
    ],
    "fuente": "https://www.grouorillas.uy/",
    "desarrolladora": "GROU"
+  },
+  {
+   "slug": "cuore-italia-montevideo",
+   "nombre": "Cuore Italia",
+   "ciudad": "Montevideo",
+   "ciudadSlug": "montevideo",
+   "barrio": "Malvín",
+   "barrioSlug": "malvin",
+   "direccion": "Av. Italia esq. Comercio",
+   "viviendaPromovida": null,
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes",
+    "3_ambientes"
+   ],
+   "precioDesde": null,
+   "entrega": "",
+   "estado": "En construcción",
+   "amenities": "Piscina cerrada climatizada, gimnasio, sala de juegos, 2 barbacoas, espacio gourmet, cowork, espacios verdes, laundry",
+   "descripcion": "Torre de 20 pisos de Cipia sobre Avenida Italia, con monoambientes y unidades de 1 y 2 dormitorios y vistas abiertas a la ciudad y al Río de la Plata. Proyecto y dirección de obra de Estudio ZIP; es el tercer edificio de la marca Cuore. Al momento del relevamiento la desarrolladora anunciaba últimas unidades.",
+   "esquemaPago": "",
+   "fotos": [
+    "https://www.cuore.com.uy/Images/Gallery/Italia/galeria-full-1.jpg",
+    "https://www.cuore.com.uy/Images/Gallery/Italia/galeria-full-2.jpg",
+    "https://www.cuore.com.uy/Images/Gallery/Italia/galeria-full-5.jpg",
+    "https://www.cuore.com.uy/Images/Gallery/Italia/galeria-full-6.jpg",
+    "https://www.cuore.com.uy/Images/Gallery/Italia/galeria-full-3.jpg",
+    "https://www.cuore.com.uy/Images/Gallery/Italia/galeria-full-4.jpg",
+    "https://www.cuore.com.uy/Images/Gallery/Italia/5ac85dac-d47a-4620-90a8-222552225f5d-hall-entrada-edificio-cuore-italia.jpg",
+    "https://www.cuore.com.uy/Images/Gallery/Italia/f2100678-8b80-47b4-85da-88987828c966-aerea-frontal-edificio-cuore-italia.jpg"
+   ],
+   "fuente": "https://www.cuore.com.uy/Italia",
+   "desarrolladora": "Cipia Desarrollos Inmobiliarios"
+  },
+  {
+   "slug": "sls-punta-del-este-residences-punta-del-este",
+   "nombre": "SLS Punta del Este Residences",
+   "ciudad": "Punta del Este (Maldonado)",
+   "ciudadSlug": "punta-del-este",
+   "barrio": "Playa Brava",
+   "barrioSlug": "playa-brava",
+   "direccion": "",
+   "viviendaPromovida": false,
+   "tipologias": [
+    "2_ambientes",
+    "3_ambientes",
+    "4_ambientes"
+   ],
+   "precioDesde": null,
+   "entrega": "",
+   "estado": "En construcción",
+   "amenities": "Rooftop bar, spa, piscina interior, piscina exterior, cancha de pádel, gimnasio, restaurantes, servicios de hotel SLS",
+   "descripcion": "Branded residences de SLS en dos torres diseñadas por Gómez Platero, a metros de la playa en Punta del Este. Ofrece residencias de 1 a 3 dormitorios de 68 a 224 m² con servicios de hotel, rooftop y spa. Lo desarrolla GNV Group a través de Lyndos Investment SAS.",
+   "esquemaPago": "",
+   "fotos": [
+    "https://slspuntadelesteresidences.com/wp-content/uploads/2025/09/Metaform_GNV_SLS_Drop-scaled.jpg",
+    "https://slspuntadelesteresidences.com/wp-content/uploads/2024/12/sls3.webp",
+    "https://slspuntadelesteresidences.com/wp-content/uploads/2025/09/Metaform_B001_Gnv_Sls_Gym_002-scaled.jpg",
+    "https://slspuntadelesteresidences.com/wp-content/uploads/2025/09/Metaform_B001_Gnv_Sls_Spa-Pool_001-1-scaled.jpg",
+    "https://slspuntadelesteresidences.com/wp-content/uploads/2025/09/Metaform_B001_Gnv_Sls_Restaurant_004-scaled.jpg",
+    "https://slspuntadelesteresidences.com/wp-content/uploads/2024/12/sls2.webp",
+    "https://slspuntadelesteresidences.com/wp-content/uploads/2025/09/Metaform_GNV_SLS_Padel_02-1-1-scaled.jpg",
+    "https://slspuntadelesteresidences.com/wp-content/uploads/2024/12/sls1.webp",
+    "https://slspuntadelesteresidences.com/wp-content/uploads/2025/07/Dormitorio-scaled.jpg"
+   ],
+   "fuente": "https://slspuntadelesteresidences.com/es/",
+   "desarrolladora": "GNV Group (Lyndos Investment SAS)"
+  },
+  {
+   "slug": "nostrum-plaza-2-montevideo",
+   "nombre": "Nostrum Plaza 2",
+   "ciudad": "Montevideo",
+   "ciudadSlug": "montevideo",
+   "barrio": "Tres Cruces",
+   "barrioSlug": "tres-cruces",
+   "direccion": "La Paz 2054 esq. Defensa",
+   "viviendaPromovida": true,
+   "tipologias": [
+    "3_ambientes"
+   ],
+   "precioDesde": 162781,
+   "entrega": "202702",
+   "estado": "En construcción",
+   "amenities": "Barbacoa, business center, cowork, gimnasio, equipamiento fitness, juegos exteriores, multicancha, parrillero, petgarden, solarium, WiFi, grupo electrógeno, acceso universal",
+   "descripcion": "Edificio de Nostrum (Altius Group) sobre La Paz, a pocas cuadras de la Terminal y el Shopping Tres Cruces. Tiene 135 unidades de 1 a 3 dormitorios en seis niveles, proyectado por Plan Proyecto Consultores y acogido a Vivienda Promovida. Al relevamiento quedaban unidades de 2 dormitorios, con entrega estimada en febrero de 2027.",
+   "esquemaPago": "",
+   "fotos": [
+    "https://altius.com.uy/wp-content/uploads/2025/04/230927-Plaza-2-aerea_-6.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/04/230927-Plaza-2-aerea_-14.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/04/230927-Plaza-2-aerea_-17.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/04/230927-Plaza-2-aerea_-19.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/04/230927-Nostrum-Plaza-2-03.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/04/230927-Nostrum-Plaza-2-57.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/04/230927-Nostrum-Plaza-2-70.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/04/230927-Nostrum-Plaza-2-72.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/04/230927-Nostrum-Plaza-2-18.jpg"
+   ],
+   "fuente": "https://altius.com.uy/proyecto/nostrum-plaza-2/",
+   "desarrolladora": "Altius Group"
+  },
+  {
+   "slug": "more-atlantico-t2-punta-del-este",
+   "nombre": "More Atlántico T2",
+   "ciudad": "Punta del Este (Maldonado)",
+   "ciudadSlug": "punta-del-este",
+   "barrio": "Roosevelt",
+   "barrioSlug": "roosevelt",
+   "direccion": "Av. Roosevelt parada 22 esq. Camacho",
+   "viviendaPromovida": true,
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes",
+    "3_ambientes"
+   ],
+   "precioDesde": 124118,
+   "entrega": "",
+   "estado": "En construcción",
+   "amenities": "Piscina exterior, piscina interior, gimnasio, sauna, sala de masajes, vestuarios, playroom, laundry, barbacoa, parrillero, guardado de artículos de playa, juegos exteriores, petgrooming, WiFi",
+   "descripcion": "Segunda torre del complejo de usos mixtos Atlántico Punta del Este, con shopping y cuatro torres residenciales firmadas por Gómez Platero sobre Av. Roosevelt. Tiene 149 unidades de monoambiente a 3 dormitorios, a unos 1.000 metros de Playa Mansa. Está acogida a Vivienda Promovida.",
+   "esquemaPago": "",
+   "fotos": [
+    "https://altius.com.uy/wp-content/uploads/2025/03/More_Atlantico_T2_A02_Ultimo_Piso_web.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/03/More_Atlantico_T2_A03_Acceso_web.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/03/More_Atlantico_T2_Atlantico_E01_web.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/03/More_Atlantico_T2_D02_03_Unidad_707_web.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/03/More_Atlantico_T2_Gym_web.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/03/More_Atlantico_T2_Piscina_Exterior_web.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/03/More_Atlantico_T2_Piscina_Interior_web.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/03/More_Atlantico_T2_Rooftop_web.jpg",
+    "https://altius.com.uy/wp-content/uploads/2025/03/More_Atlantico_T2_Unidad_701_web.jpg"
+   ],
+   "fuente": "https://altius.com.uy/proyecto/more-atlantico-t2/",
+   "desarrolladora": "Altius Group"
+  },
+  {
+   "slug": "orionis-ciudad-de-la-costa",
+   "nombre": "Orionis",
+   "ciudad": "Ciudad de la Costa (Canelones)",
+   "ciudadSlug": "ciudad-de-la-costa",
+   "barrio": "Carrasco Este",
+   "barrioSlug": "carrasco-este",
+   "direccion": "Av. de las Américas km 0",
+   "viviendaPromovida": true,
+   "tipologias": [
+    "2_ambientes",
+    "3_ambientes",
+    "4_ambientes",
+    "5_ambientes"
+   ],
+   "precioDesde": null,
+   "entrega": "202809",
+   "estado": "En pozo",
+   "amenities": "Piscina, gimnasio, cowork, 2 barbacoas, fogón, solárium, lavadero, juegos infantiles, parque central, 201 cocheras",
+   "descripcion": "Conjunto residencial de ACSA sobre Av. de las Américas, con seis bloques de cinco niveles alrededor de un gran parque central. Ofrece apartamentos de 1 a 4 dormitorios, todos con terraza, en un entorno de baja densidad cerca de Carrasco y del aeropuerto. Está acogido a Vivienda Promovida y la entrega se anuncia para septiembre de 2028.",
+   "esquemaPago": "",
+   "fotos": [
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2026/06/2603_03_AEREA_ORIONIS_C2.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2026/06/2603_01_AEREA_ORIONIS_C2.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2026/06/2603_05_EXT_ORIONIS_F.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2026/06/2603_06_EXT_ORIONIS_C2.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2026/06/2603_13_piscina_ORIONIS_F.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2026/06/2603_15_ORIONIS_F.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2026/06/2603_31_AMENITIES_F.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2026/06/2603_35_GYM_ORIONIS_F.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2026/06/2603_36_ORIONIS_F.jpg"
+   ],
+   "fuente": "https://proyectos.acsa.com.uy/portfolio/orionis/",
+   "desarrolladora": "ACSA"
+  },
+  {
+   "slug": "senderos-housing-montevideo",
+   "nombre": "Senderos Housing",
+   "ciudad": "Montevideo",
+   "ciudadSlug": "montevideo",
+   "barrio": "Parque Rivera",
+   "barrioSlug": "parque-rivera",
+   "direccion": "Pedro Cosio 2091",
+   "viviendaPromovida": true,
+   "tipologias": [
+    "3_ambientes",
+    "4_ambientes"
+   ],
+   "precioDesde": 198000,
+   "entrega": "202707",
+   "estado": "En construcción",
+   "amenities": "Patio exclusivo con parrillero, cochera con previsión para cargador eléctrico, sendero central parquizado, portón automatizado con acceso por tag",
+   "descripcion": "Conjunto de 10 casas dúplex de ACSA en Parque Rivera, organizadas en torno a un sendero central con jardines. Las unidades de 2 y 3 dormitorios tienen patio propio con parrillero, cochera y equipamiento completo de cocina. Está en construcción bajo el régimen de Vivienda Promovida.",
+   "esquemaPago": "",
+   "fotos": [
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2023/01/01.-Vista-Aerea.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2023/01/02.-Fachada.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2023/01/03.-Fachada-Nocturna.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2023/01/07.-Sendero.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2023/01/11.-Living.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2023/01/15.-Parrillero.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2023/01/18.-Cocina.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2023/01/21.-Dormitorio-pr_.jpg"
+   ],
+   "fuente": "https://proyectos.acsa.com.uy/portfolio/senderos/",
+   "desarrolladora": "ACSA"
+  },
+  {
+   "slug": "o2-tower-montevideo",
+   "nombre": "O2 Tower",
+   "ciudad": "Montevideo",
+   "ciudadSlug": "montevideo",
+   "barrio": "Parque Batlle",
+   "barrioSlug": "parque-batlle",
+   "direccion": "Av. Italia y Manuel Albo",
+   "viviendaPromovida": true,
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes",
+    "3_ambientes"
+   ],
+   "precioDesde": null,
+   "entrega": "202706",
+   "estado": "En construcción",
+   "amenities": "Gimnasio, cowork con sala de reuniones, laundry, 3 barbacoas con parrillero, rooftop de 400 m², solárium, 109 cocheras, 48 racks para bicicletas",
+   "descripcion": "Torre de ACSA en Parque Batlle, sobre Avenida Italia, con monoambientes y unidades de 1 y 2 dormitorios. Suma un rooftop de 400 m², gimnasio y cowork, y está amparada en la Ley de Vivienda Promovida. La entrega está prevista para el primer semestre de 2027.",
+   "esquemaPago": "",
+   "fotos": [
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2024/01/03-FINAL_ext_ppal.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2024/01/02-FINAL_BALCON_.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2024/01/08-EXT_TORREB.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2024/01/06-INT_LIVING.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2024/01/01-1D.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2024/01/12-GYM.jpg",
+    "https://proyectos.acsa.com.uy/wp-content/uploads/2024/01/14-ROOFTOP.jpg"
+   ],
+   "fuente": "https://proyectos.acsa.com.uy/portfolio/o2-tower/",
+   "desarrolladora": "ACSA"
+  },
+  {
+   "slug": "onn-avenida-montevideo",
+   "nombre": "ONN Avenida",
+   "ciudad": "Montevideo",
+   "ciudadSlug": "montevideo",
+   "barrio": "Parque Batlle",
+   "barrioSlug": "parque-batlle",
+   "direccion": "Av. Italia 3175",
+   "viviendaPromovida": null,
+   "tipologias": [
+    "1_ambiente",
+    "2_ambientes",
+    "3_ambientes"
+   ],
+   "precioDesde": null,
+   "entrega": "202705",
+   "estado": "En construcción",
+   "amenities": "Salón de usos múltiples, barbacoa, piscina, solárium, gimnasio, bici-parking, cocheras en subsuelo",
+   "descripcion": "Edificio de ONN Desarrollos sobre Avenida Italia, con once pisos de monoambientes y unidades de 1 y 2 dormitorios, local comercial y gimnasio en planta baja. La planta de amenities suma salón de usos múltiples con barbacoa, solárium y piscina. La obra empezó en 2024 y la desarrolladora estima la entrega para mayo de 2027.",
+   "esquemaPago": "",
+   "fotos": [
+    "https://onndesarrollos.com.uy/images/banner-avenida.jpg",
+    "https://onndesarrollos.com.uy/images/avenida-foto1.jpg",
+    "https://onndesarrollos.com.uy/images/avenida-foto2.jpg",
+    "https://onndesarrollos.com.uy/images/avenida-foto3.jpg",
+    "https://onndesarrollos.com.uy/images/avenida-foto4.jpg",
+    "https://onndesarrollos.com.uy/images/avenida-foto5.jpg",
+    "https://onndesarrollos.com.uy/images/avenida-foto6.jpg",
+    "https://onndesarrollos.com.uy/images/avenida-foto7.jpg"
+   ],
+   "fuente": "https://onndesarrollos.com.uy/venta-avenida.html",
+   "desarrolladora": "ONN Desarrollos"
+  },
+  {
+   "slug": "selenza-punta-del-este",
+   "nombre": "Selenza Residences & Beach Club",
+   "ciudad": "Punta del Este (Maldonado)",
+   "ciudadSlug": "punta-del-este",
+   "barrio": "Manantiales",
+   "barrioSlug": "manantiales",
+   "direccion": "Ruta 10 km 164,5, Manantiales",
+   "viviendaPromovida": false,
+   "tipologias": [
+    "2_ambientes",
+    "3_ambientes",
+    "4_ambientes",
+    "5_ambientes"
+   ],
+   "precioDesde": 218708,
+   "entrega": "202710",
+   "estado": "En construcción",
+   "amenities": "Beach club, bar en piscina, piscina exterior, canchas de tenis y pádel, multicancha, gimnasio, sauna, sala de masajes, vestuarios, sala de adolescentes, sala multifunción, solárium, sectores enjardinados",
+   "descripcion": "Complejo frente al mar en Manantiales relanzado por Altius Group, con cinco edificios residenciales diseñados por Gómez Platero y un beach club propio. Las unidades van de 1 a 4 dormitorios, con galerías, terrazas al mar y, en algunos casos, piscinas privadas. Está en obra, con entrega estimada en octubre de 2027.",
+   "esquemaPago": "",
+   "fotos": [
+    "https://selenza.com/wp-content/uploads/2026/12/selenza-inicio-aerea-atardecer.jpg",
+    "https://selenza.com/wp-content/uploads/2026/12/selenza-living-atardecer.jpg",
+    "https://selenza.com/wp-content/uploads/2025/12/175_03_Selenza_A02_Aerea_Nuevo_02.jpg",
+    "https://selenza.com/wp-content/uploads/2025/12/175_03_Selenza_E03_Balcon-1-scaled.jpg",
+    "https://selenza.com/wp-content/uploads/2025/12/175_03_Selenza_I06_Sala-scaled.jpg",
+    "https://selenza.com/wp-content/uploads/2025/12/175_03_Selenza_I09_Dormitorio-1-scaled.jpg",
+    "https://selenza.com/wp-content/uploads/2025/12/175_03_Selenza_I08_Living-scaled.jpg",
+    "https://selenza.com/wp-content/uploads/2025/12/175_03_Selenza_E05_Piscina-1-1-scaled.jpg",
+    "https://selenza.com/wp-content/uploads/2026/12/selenza-cancha-de-tenis.jpg"
+   ],
+   "fuente": "https://altius.com.uy/proyecto/selenza/",
+   "desarrolladora": "Altius Group"
   }
  ]
 }

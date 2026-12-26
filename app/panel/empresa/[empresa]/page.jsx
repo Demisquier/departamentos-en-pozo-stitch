@@ -30,6 +30,10 @@ export default async function ReporteEmpresa({ params, searchParams }) {
       <Kpis t={data.total} />
       <Serie serie={data.serie} />
       <Acciones empresa={slug} t={t} nombre={data.nombre} fichas={data.fichas.map((f) => ({ slug: f.slug, nombre: f.nombre, barrio: f.barrio }))} verificada={(verificacionDeEmpresa(slug) || {}).fecha || ""} />
+      <a href={`/desarrolladoras/amplifica/?e=${slug}&utm_source=panel&utm_medium=web`} className="flex items-center justify-between gap-4 rounded-xl bg-[#0C1A36] text-white px-5 py-4 mb-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-link-gold">
+        <span><span className="block font-semibold text-[16px]">Amplificá tus leads</span><span className="block text-[13px] text-white/75">Campañas en Meta y Google que llevan tráfico calificado a tus fichas. Setup USD 300 + 15% de la pauta.</span></span>
+        <span className="shrink-0 rounded-lg bg-[#C9A04A] text-[#0C1A36] px-4 py-2 text-[13px] font-semibold">Ver cómo →</span>
+      </a>
       <h2 className="font-headline-sm text-headline-sm text-primary mb-3">Tus proyectos</h2>
       <TablaProyectos rows={filas} />
       <p className="text-[12px] text-on-surface-variant mt-6">Impresiones: veces que la tarjeta del proyecto se vio en un listado. Visitas: aperturas de la ficha. Leads: consultas por formulario o chat, que te llegaron directo por mail. Excluye robots. ¿Dudas? Escribinos a contacto@departamentosenpozo.com.ar.</p>

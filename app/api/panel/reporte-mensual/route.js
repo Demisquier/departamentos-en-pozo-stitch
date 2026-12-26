@@ -26,6 +26,7 @@ function htmlReporte(e, proyectos, desde, hasta) {
   ${filas ? `<tr><td style="padding:0 26px 10px"><table width="100%" style="font-size:13px;color:#1c2431;border-collapse:collapse"><tr style="color:#6b7480"><td style="padding:6px 8px">Proyecto</td><td style="padding:6px 8px;text-align:right">Visitas</td><td style="padding:6px 8px;text-align:right">WhatsApp</td><td style="padding:6px 8px;text-align:right">Leads</td></tr>${filas}</table></td></tr>` : ""}
   <tr><td align="center" style="padding:16px 26px 8px"><a href="${link}" style="display:inline-block;background:#c19a3e;color:#fff;font-weight:bold;text-decoration:none;padding:13px 24px;border-radius:10px">Ver mi panel y actualizar datos</a></td></tr>
   <tr><td style="padding:6px 26px 22px;font-size:13px;color:#6b7480;text-align:center">Desde el panel podés corregir precios, entregas y fotos, y activar la insignia <b>Datos verificados</b>.</td></tr>
+  <tr><td style="padding:0 26px 22px"><table width="100%" cellpadding="0" cellspacing="0" style="background:#0C1A36;border-radius:12px"><tr><td style="padding:18px 20px;color:#fff"><div style="font-size:16px;font-weight:bold">Amplificá tus leads</div><div style="font-size:13px;color:#c8cfdc;margin-top:4px">Campañas en Meta y Google que llevan tráfico calificado a tus fichas. Setup USD 300 + 15% de la pauta, sin permanencia.</div></td><td align="right" style="padding:18px 20px"><a href="${SITE}/desarrolladoras/amplifica/?e=${encodeURIComponent(e.slug)}&utm_source=reporte&utm_medium=email" style="display:inline-block;background:#C9A04A;color:#0C1A36;font-weight:bold;text-decoration:none;padding:10px 16px;border-radius:8px;font-size:13px">Ver cómo</a></td></tr></table></td></tr>
   <tr><td style="background:#0b1730;padding:14px 26px;color:#98a4bd;font-size:12px">Departamentos en Pozo · contacto@departamentosenpozo.com.ar · Si no querés recibir este reporte, respondé "baja".</td></tr></table></div>`;
 }
 
@@ -43,10 +44,12 @@ export async function GET(req) {
     const proyectos = data.proyectos.filter((p) => p.empresa === e.nombre);
     salida.push({ e, mails, html: htmlReporte(e, proyectos, data.desde, data.hasta) });
   }
-  const conMail = salida.filter((s) => s.mails.length && (s.e.vis > 0 || s.e.imp > 0));
+  // Gate: solo empresas con tracción real (default ≥3 contactos = leads + WhatsApp en 30 días). Override: &min=N
+  const min = Math.max(0, parseInt(u.searchParams.get("min") || "3", 10) || 0);
+  const conMail = salida.filter((s) => s.mails.length && (s.e.vis > 0 || s.e.imp > 0) && ((s.e.leads || 0) + (s.e.wa || 0)) >= min);
   if (!enviar) {
     const tabla = conMail.map((s) => `<tr><td>${s.e.nombre}</td><td>${s.mails.join(", ")}</td><td>${n(s.e.vis)}</td><td>${n(s.e.leads)}</td></tr>`).join("");
-    await sendMail({ to: CONTACTO, subject: `👀 Preview reporte mensual: ${conMail.length} empresas`, html: `<p>Se enviaría a <b>${conMail.length}</b> empresas (con mail y con actividad en 30 días). Para enviar: agregar <code>&enviar=1</code> al link.</p><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:12px"><tr><th>Empresa</th><th>Mail</th><th>Visitas</th><th>Leads</th></tr>${tabla}</table><hr><p>Ejemplo:</p>${conMail[0] ? conMail[0].html : ""}` });
+    await sendMail({ to: CONTACTO, subject: `👀 Preview reporte mensual: ${conMail.length} empresas`, html: `<p>Se enviaría a <b>${conMail.length}</b> empresas (con mail y ≥${min} contactos en 30 días). Para enviar: agregar <code>&enviar=1</code> al link.</p><table border="1" cellpadding="4" style="border-collapse:collapse;font-size:12px"><tr><th>Empresa</th><th>Mail</th><th>Visitas</th><th>Leads</th></tr>${tabla}</table><hr><p>Ejemplo:</p>${conMail[0] ? conMail[0].html : ""}` });
     return Response.json({ ok: true, preview: true, empresas: conMail.length });
   }
   let ok = 0, err = 0;
