@@ -8,6 +8,7 @@ import { ranking, SELLOS_DEF, METODOLOGIA_URL, fechaLarga } from "../../lib/sell
 import { SITE } from "../../lib/constants";
 
 const OTROS = [
+  ["/ranking-desarrolladoras-2026/", "Ranking 2026 de desarrolladoras confiables (edición anual)"],
   ["/proyectos-en-pozo-de-desarrolladoras-confiables/", "Proyectos en pozo de desarrolladoras confiables"],
   ["/ranking-inmobiliarias-confiables/", "Ranking de inmobiliarias confiables"],
   ["/ranking-desarrolladoras-confiables/", "Ranking de desarrolladoras confiables"],

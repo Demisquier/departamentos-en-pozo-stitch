@@ -1,0 +1,4 @@
+{
+  "_doc": "Fichas cuyos datos confirmó la propia desarrolladora/comercializadora desde su panel privado. empresas: {slugEmpresa: {nombre, fecha, slugs:[...]}}. Se carga a mano al recibir el mail de verificación del panel. Vence a los 6 meses.",
+  "empresas": {}
+}

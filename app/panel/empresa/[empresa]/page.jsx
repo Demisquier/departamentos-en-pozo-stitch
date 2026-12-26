@@ -5,6 +5,8 @@ import Container from "../../../_ui/Container";
 import { cargarEmpresa, RANGOS } from "../../_datos";
 import { Kpis, Rangos, TablaProyectos, Serie } from "../../_ui";
 import { tokenEmpresa, panelKey } from "../../../../lib/metricas";
+import { verificacionDeEmpresa } from "../../../../lib/verificados";
+import Acciones from "./Acciones";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Reporte de rendimiento — Departamentos en Pozo", robots: { index: false, follow: false } };
@@ -27,9 +29,10 @@ export default async function ReporteEmpresa({ params, searchParams }) {
       <Rangos base={`/panel/empresa/${slug}`} dias={dias} extra={`&t=${t}`} />
       <Kpis t={data.total} />
       <Serie serie={data.serie} />
+      <Acciones empresa={slug} t={t} nombre={data.nombre} fichas={data.fichas.map((f) => ({ slug: f.slug, nombre: f.nombre, barrio: f.barrio }))} verificada={(verificacionDeEmpresa(slug) || {}).fecha || ""} />
       <h2 className="font-headline-sm text-headline-sm text-primary mb-3">Tus proyectos</h2>
       <TablaProyectos rows={filas} />
-      <p className="text-[12px] text-on-surface-variant mt-6">Impresiones: veces que la tarjeta del proyecto se vio en un listado. Visitas: aperturas de la ficha. Leads: consultas por formulario o chat, que te llegaron directo por mail. Excluye robots. ¿Querés mejorar tus resultados o actualizar datos y fotos? Escribinos a contacto@departamentosenpozo.com.ar.</p>
+      <p className="text-[12px] text-on-surface-variant mt-6">Impresiones: veces que la tarjeta del proyecto se vio en un listado. Visitas: aperturas de la ficha. Leads: consultas por formulario o chat, que te llegaron directo por mail. Excluye robots. ¿Dudas? Escribinos a contacto@departamentosenpozo.com.ar.</p>
     </Container>
   );
 }

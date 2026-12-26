@@ -22,6 +22,7 @@ import { inmobiliariaSlugPorNombre } from '../../../lib/content';
 import CTAContextual from './CTAContextual';
 import IntakeLauncher from '../../_ui/IntakeLauncher';
 import { SellosChips } from '../../_ui/SellosDev';
+import DatosVerificados from '../../_ui/DatosVerificados';
 import { sellosDeNombre, sellosInmoDeNombre, SELLOS_DEF, METODOLOGIA_URL } from '../../../lib/sellos';
 
 export const dynamicParams = !process.env.EXPORT;
@@ -825,6 +826,7 @@ export default async function FichaProyecto({ params }) {
 
                 </div>
                 <SellosChips data={sellosDev} className="mb-3" />
+                <DatosVerificados slug={params.slug} className="mb-3" />
                 <p className="text-body-md text-on-surface-variant mb-2">
                   {devStats.verificada
                     ? <>Sí tiene <strong className="text-primary">obras entregadas verificadas</strong> con fuentes independientes (ver sellos y evidencia).</>
