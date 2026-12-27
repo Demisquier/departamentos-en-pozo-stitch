@@ -11,6 +11,7 @@ import AsesorLauncher from "./asesor/AsesorLauncher";
 import PlanToast from "./_components/PlanToast";
 import PlanContextBar from "./_components/PlanContextBar";
 import CookieBanner from "./_components/CookieBanner";
+import AdsTracking from "./_ui/AdsTracking";
 import { SITE, GA_ID } from "../lib/constants";
 
 // Fuentes self-hosteadas por Next (next/font): se sirven desde nuestro dominio, con
@@ -96,6 +97,7 @@ gtag('config', '${GA_ID}');`}
           <AsesorLauncher />
           <PlanToast />
           <CookieBanner />
+          <AdsTracking />
         </AuthProvider>
       </body>
     </html>

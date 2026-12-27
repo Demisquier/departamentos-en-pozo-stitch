@@ -1067,7 +1067,12 @@
   }
  },
  "vita-pallares-valentin-alsina": {
-  "amenities": "Terraza común con quincho, pérgola y parrilla; coworking en el 1° piso; 8 cocheras (se venden por separado). Dos unidades por piso."
+  "amenities": "Coworking en el 1° piso; terraza con quincho, pérgola y parrilla de uso común; 8 cocheras (4 cubiertas, 4 descubiertas); dos unidades por piso",
+  "_force": {
+   "esquema_cuotas": "Anticipo + cuotas en pesos ajustadas por CAC (venta directa de Aconif)",
+   "estado_obra": "En construcción",
+   "fuente": "https://aconif.com/departamentos-de-pozo/lanus/vita-pallares-valentin-alsina/"
+  }
  },
  "maure-1892-las-canitas": {
   "_titulo": "Terre La Imprenta — Las Cañitas",

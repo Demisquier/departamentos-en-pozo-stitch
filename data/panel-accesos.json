@@ -1,0 +1,7 @@
+{
+  "_doc": "Control de acceso a los reportes privados /panel/empresa/{slug}. Para REVOCAR el link de una empresa: subir version[slug] en 1 (invalida el link viejo y los tokens legacy). Para bloquearla del todo: agregar el slug a revocados. expiraDias = vida de los links nuevos. legacy=true acepta los tokens viejos (sin version) de empresas con version 0; poner false cuando ya se hayan reenviado los links nuevos.",
+  "expiraDias": 120,
+  "legacy": true,
+  "revocados": [],
+  "version": {}
+}

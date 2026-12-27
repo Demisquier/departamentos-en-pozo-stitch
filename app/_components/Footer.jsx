@@ -38,6 +38,7 @@ export default function Footer() {
             ["Invertir desde el exterior", "/invertir-desde-el-exterior/"],
             ["Departamentos en pozo en Uruguay", "/uruguay/"],
             ["Publicá tu proyecto", "/publica-tu-proyecto/"],
+            ["Ofrecé tu terreno", "/terrenos/"],
           ]} />
 
           <FootCol title="Herramientas" links={[

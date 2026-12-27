@@ -7,6 +7,7 @@
 //  • Por defecto: reenvía al webhook del Apps Script (comportamiento histórico).
 import { pipelineVercelActivo, procesarLead, SHEET_WEBHOOK } from "../../../lib/leadPipeline";
 import { registrarMetricas } from "../../../lib/metricas";
+import { origenAds, enviarCapiLead } from "../../../lib/adsServer";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -63,6 +64,11 @@ export async function POST(req) {
   const sheet = body && typeof body.sheet === "object" ? body.sheet : null;
   const mail = body && typeof body.mail === "object" ? body.mail : null;
   if (!sheet && !mail) return Response.json({ ok: false, error: "empty" }, { status: 422 });
+  // Atribución de campañas (utm_*/fbclid/gclid capturados en el cliente por AdsTracking). Campo aparte: no toca "origen".
+  if (sheet && body.atribucion && typeof body.atribucion === "object") {
+    const oa = origenAds(body.atribucion);
+    if (oa) sheet.origenAds = oa;
+  }
   // Leads internos (pruebas de Demi/QA): nunca se rutean a desarrolladoras ni se cuentan en métricas.
   // Se marcan desde el navegador (localStorage dpp_interno=1) o por email en LEADS_INTERNOS (env, separado por comas).
   const _internos = String(process.env.LEADS_INTERNOS || "contacto@departamentosenpozo.com.ar").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
@@ -79,6 +85,8 @@ export async function POST(req) {
 
   // Métrica propia: lead por proyecto (para el panel por desarrolladora/inmobiliaria).
   if (!isIntake && sheet.proyectoSlug) await registrarMetricas([{ s: String(sheet.proyectoSlug), t: "lead" }]).catch(() => {});
+  // Meta Conversions API (opcional: sólo si META_CAPI_TOKEN + NEXT_PUBLIC_META_PIXEL_ID). Dedupe con el Pixel vía event_id.
+  if (!isIntake && !/alerta/i.test(String(sheet.origen || "") + " " + String(sheet.tipo || ""))) await enviarCapiLead({ sheet, eventId: body.eventId, req, atribucion: body.atribucion }).catch(() => {});
 
   // Modo Vercel: pipeline propio.
   if (pipelineVercelActivo()) {

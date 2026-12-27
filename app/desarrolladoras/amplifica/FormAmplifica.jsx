@@ -3,7 +3,7 @@
 import { useState, useId, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 
-const PRESUPUESTOS = [["300-500", "USD 300 – 500"], ["500-1000", "USD 500 – 1.000"], ["1000-2500", "USD 1.000 – 2.500"], ["2500+", "Más de USD 2.500"]];
+const PRESUPUESTOS = [["300-1000", "USD 300 – 1.000"], ["1000-2000", "USD 1.000 – 2.000"], ["2000-6000", "USD 2.000 – 6.000"], ["6000+", "Más de USD 6.000"]];
 const CANALES = ["Meta", "Google", "Ambos"];
 const OBJETIVOS = ["Más leads", "Leads más calificados", "Lanzamiento"];
 const titulo = (s) => String(s || "").replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).slice(0, 80);
@@ -11,7 +11,7 @@ const titulo = (s) => String(s || "").replace(/[-_]+/g, " ").replace(/\b\w/g, (c
 export default function FormAmplifica() {
   const sp = useSearchParams();
   const id = useId();
-  const [f, setF] = useState({ empresa: "", nombre: "", email: "", whatsapp: "", proyectos: "", presupuesto: "500-1000", canales: "Ambos", objetivo: "Más leads", material: "", comentarios: "", web: "" });
+  const [f, setF] = useState({ empresa: "", nombre: "", email: "", whatsapp: "", proyectos: "", presupuesto: "300-1000", canales: "Ambos", objetivo: "Más leads", material: "", comentarios: "", web: "" });
   const [estado, setEstado] = useState("");
   useEffect(() => { const e = sp && sp.get("e"); if (e) setF((x) => (x.empresa ? x : { ...x, empresa: titulo(e) })); }, [sp]);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });

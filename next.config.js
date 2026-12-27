@@ -34,6 +34,15 @@ const nextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
         ],
       },
+      // Reportes y panel privados: nunca indexar, no cachear, no filtrar el token por Referer.
+      ...["/panel", "/panel/:path*", "/api/panel/:path*"].map((source) => ({
+        source,
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+        ],
+      })),
     ];
   },
   async redirects() {

@@ -1,8 +1,8 @@
 // /api/panel/correccion — Desde el panel privado de cada empresa: pedir corrección de datos/fotos de una ficha
-// o confirmar que los datos están correctos (insignia "Datos verificados"). Valida el token HMAC de la empresa
+// o confirmar que los datos están correctos (insignia "Datos verificados"). Valida el token firmado de la empresa (lib/panelAcceso)
 // y manda el pedido a contacto@ (único destino). Nada se publica solo: se revisa y se aplica a mano.
 import { sendMail } from "../../../../lib/resend";
-import { tokenEmpresa, panelKey } from "../../../../lib/metricas";
+import { validarToken } from "../../../../lib/panelAcceso";
 
 export const dynamic = "force-dynamic";
 const CONTACTO = "contacto@departamentosenpozo.com.ar";
@@ -13,7 +13,7 @@ export async function POST(req) {
   let b = {};
   try { b = await req.json(); } catch (e) {}
   const { empresa, t, tipo, slug, proyecto, campo, valor, email, nombre } = b;
-  if (!panelKey() || !empresa || !t || t !== tokenEmpresa(empresa)) return Response.json({ ok: false, error: "token" }, { status: 403 });
+  if (!empresa || !validarToken(empresa, t).ok) return Response.json({ ok: false, error: "token" }, { status: 403 });
   const k = empresa + ":" + tipo + ":" + (slug || "");
   if (Date.now() - (ultimos.get(k) || 0) < 30e3) return Response.json({ ok: true, repetido: true });
   ultimos.set(k, Date.now());

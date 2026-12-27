@@ -26,19 +26,23 @@ function Card({ d }) {
   const cobertura = coberturaLabel(d.zonaKey);
   const online = esOnline(d);
   return (
-    <li className={`rounded-xl p-4 bg-surface border ${d.destacada ? "border-link-gold/40" : "border-outline-variant"} flex flex-col`}>
+    <li className={`rounded-xl p-4 bg-surface border ${d.destacado ? "border-secondary ring-1 ring-link-gold/40" : d.destacada ? "border-link-gold/40" : "border-outline-variant"} flex flex-col`}>
       <div className="flex items-start gap-3">
         <LogoAvatar web={d.web} iniciales={d.iniciales} />
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <h3 className="font-headline-sm text-[16px] leading-tight text-primary">{d.nombre}</h3>
-            {d.badge ? (
+            {d.destacado ? (
+              // Slot pago (data: destacado:true). Siempre etiquetado: la regla es "nunca se paga para aparecer, solo para destacar".
+              <span className="shrink-0 text-[10px] font-label-caps uppercase tracking-wider bg-secondary text-on-primary px-2 py-0.5 rounded-full" title="Espacio patrocinado">Destacado</span>
+            ) : d.badge ? (
               <span className="shrink-0 text-[11px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2.5 py-1 rounded-lg">{d.badge}</span>
             ) : d.destacada ? (
-              <span className="shrink-0 text-[10px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2 py-0.5 rounded-full">Destacado</span>
+              <span className="shrink-0 text-[10px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2 py-0.5 rounded-full">Recomendado</span>
             ) : null}
           </div>
           {d.tipo ? <p className="text-[13px] font-medium text-on-surface-variant mt-1">{d.tipo}</p> : null}
+          {d.destacado ? <p className="text-[11px] text-on-surface-variant/80 mt-0.5">Espacio patrocinado</p> : null}
         </div>
       </div>
 
@@ -85,7 +89,10 @@ export default function DirectorioCorralones({ items = [] }) {
 
   const filtered = useMemo(() => {
     const nq = deaccent(q.trim());
-    return items.filter((d) => {
+    // Hasta 3 slots "Destacado" (pagos) arriba; el resto mantiene el orden por criterios comprobables.
+    const pagos = items.filter((d) => d.destacado).slice(0, 3);
+    const ordenados = [...pagos, ...items.filter((d) => !pagos.includes(d))];
+    return ordenados.filter((d) => {
       if (tipo && d.tipoKey !== tipo) return false;
       if (zona && coberturaLabel(d.zonaKey) !== zona) return false;
       if (!nq) return true;
@@ -134,6 +141,14 @@ export default function DirectorioCorralones({ items = [] }) {
       </ul>
 
       {filtered.length === 0 && <p className="text-center text-on-surface-variant py-10">No encontramos proveedores con ese criterio.</p>}
+
+      <div className="mt-8 rounded-xl border border-dashed border-link-gold/60 bg-surface p-5 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+        <div>
+          <p className="font-headline-sm text-[16px] text-primary">¿Sos corralón, fabricante o proveedor de obra?</p>
+          <p className="text-[13px] text-on-surface-variant mt-1">Sumá tu empresa gratis o pedí un espacio Destacado frente a desarrolladoras y compradores de pozo.</p>
+        </div>
+        <a href="mailto:contacto@departamentosenpozo.com.ar?subject=Proveedor%20-%20quiero%20aparecer%20en%20el%20directorio" className="shrink-0 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary text-[13px] font-label-caps uppercase tracking-wider text-center">Quiero aparecer</a>
+      </div>
     </section>
   );
 }

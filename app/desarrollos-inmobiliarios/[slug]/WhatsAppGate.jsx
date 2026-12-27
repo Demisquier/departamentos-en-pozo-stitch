@@ -8,6 +8,16 @@ import AlertaPostLead from "../../_ui/AlertaPostLead";
 // abrir la conversación. Así el lead queda registrado (Sheet + mail a la desarrolladora vía
 // /api/lead) aunque el usuario después no escriba. Prellenamos con el perfil guardado.
 // Destino: el WhatsApp de la desarrolladora si lo tenemos; si no, la línea del sitio.
+// Métrica propia "wa" (panel de desarrolladoras): el MetricsTracker solo cuenta clics en <a wa.me>,
+// y acá abrimos WhatsApp con window.open → sin esto el panel subcontaba los clics de WhatsApp.
+function medirWa(slug) {
+  try {
+    const body = JSON.stringify({ e: [{ s: slug, t: "wa" }] });
+    if (navigator.sendBeacon) navigator.sendBeacon("/api/track", new Blob([body], { type: "text/plain" }));
+    else fetch("/api/track", { method: "POST", body, keepalive: true });
+  } catch {}
+}
+
 export default function WhatsAppGate({ phone, esDelDev, nombre, slug, barrio, dev, precio = null, variant = "full" }) {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ nombre: "", whatsapp: "", email: "" });
@@ -81,6 +91,7 @@ export default function WhatsAppGate({ phone, esDelDev, nombre, slug, barrio, de
     if (esDelDev && phone) {
       const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(mensaje);
       window.open(url, "_blank", "noopener");
+      medirWa(slug);
       // El modal queda abierto en estado de éxito (con la oferta de alerta post-lead).
       setEnviado(true);
     } else {
@@ -146,6 +157,13 @@ export default function WhatsAppGate({ phone, esDelDev, nombre, slug, barrio, de
                 {sending ? "ENVIANDO…" : (esDelDev ? "ABRIR WHATSAPP" : "ENVIAR CONSULTA")}
                 <span className="material-symbols-outlined text-[18px]">send</span>
               </button>
+              {esDelDev && phone ? (
+                <a href={"https://wa.me/" + phone + "?text=" + encodeURIComponent("Hola! Me interesa " + nombre + (barrio ? " en " + barrio : "") + ". Lo vi en Departamentos en Pozo — ¿me pasás precio, disponibilidad y forma de pago?")}
+                  target="_blank" rel="noopener" onClick={() => track("wa_directo", { proyecto: nombre, slug })}
+                  className="block text-center text-[13px] underline text-on-surface-variant hover:text-secondary">
+                  Prefiero escribir directo por WhatsApp, sin dejar mis datos
+                </a>
+              ) : null}
               <p className="text-[11px] text-on-surface-variant text-center">Al enviar, aceptás que compartamos tus datos con la inmobiliaria o desarrolladora de {nombre} para que te contacte por tu consulta. Ver <a href="/politica-de-privacidad/" target="_blank" rel="noopener" className="underline hover:text-secondary">política de privacidad</a>.</p>
             </form>
             </>
