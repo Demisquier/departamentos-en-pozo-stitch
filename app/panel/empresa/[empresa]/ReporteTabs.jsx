@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Acciones from "./Acciones";
 
 const NAVY = "#0C1A36", GOLD = "#C9A04A";
-const TABS = [["resumen", "Resumen"], ["proyectos", "Proyectos"], ["calidad", "Calidad de contenido"], ["actualizar", "Actualizar datos"], ["amplifica", "Amplificá"]];
+const TODAS = [["resumen", "Resumen"], ["proyectos", "Proyectos"], ["calidad", "Calidad de contenido"], ["actualizar", "Actualizar datos"], ["amplifica", "Amplificá"]];
 const n = (v) => Number(v || 0).toLocaleString("es-AR");
 const fp = (v) => (v == null ? "—" : v < 10 ? v.toFixed(1).replace(".", ",") + "%" : Math.round(v) + "%");
 const pct = (a, b) => (b > 0 ? (100 * a) / b : null);
 
-function Delta({ cur, prev, inv }) {
+function Delta({ cur, prev, inv, ok = true }) {
+  if (!ok) return <span className="text-[11px] text-slate-400" title="Todavía no hay datos guardados de un período anterior completo">— vs período anterior</span>;
   if (!prev && !cur) return <span className="text-[11px] text-slate-400">sin datos previos</span>;
   if (!prev) return <span className="text-[11px] font-semibold text-emerald-700">nuevo</span>;
   const d = ((cur - prev) / prev) * 100;
@@ -37,7 +38,7 @@ const Card = ({ children, className = "" }) => <div className={`rounded-xl borde
 const H = ({ children, sub }) => <div className="mb-3"><h2 className="font-semibold text-[17px]" style={{ color: NAVY }}>{children}</h2>{sub && <p className="text-[12px] text-slate-500">{sub}</p>}</div>;
 const scoreColor = (s) => (s >= 80 ? "#047857" : s >= 60 ? GOLD : "#be123c");
 
-function Kpis({ t, p }) {
+function Kpis({ t, p, ok }) {
   const items = [
     ["Impresiones", n(t.imp), t.imp, p.imp, "veces que tu tarjeta se vio en un listado"],
     ["Visitas a ficha", n(t.vis), t.vis, p.vis, "aperturas de tus fichas"],
@@ -52,7 +53,7 @@ function Kpis({ t, p }) {
         <div key={k} className="rounded-xl border border-slate-200 bg-white p-3.5">
           <p className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">{k}</p>
           <p className="text-[24px] font-semibold leading-tight mt-0.5" style={{ color: NAVY }}>{v}</p>
-          <Delta cur={c} prev={pr} />
+          <Delta cur={c} prev={pr} ok={ok} />
           <p className="text-[11px] text-slate-400 mt-0.5">{h}</p>
         </div>
       ))}
@@ -96,7 +97,7 @@ function Resumen({ d, ir }) {
         </button>
       )}
       {!d.metricasOk && <p className="rounded-lg bg-amber-50 border border-amber-200 px-4 py-2 text-[13px] text-amber-900">Las métricas no están disponibles en este momento. La calidad de contenido y la actualización de datos funcionan igual.</p>}
-      <Kpis t={d.total} p={d.totalPrev} />
+      <Kpis t={d.total} p={d.totalPrev} ok={d.prevOk} />
       <div className="grid md:grid-cols-2 gap-4">
         <Card><H sub="Cuántos de los que te ven terminan contactándote">Embudo</H><Embudo t={d.total} /></Card>
         <Card>
@@ -137,18 +138,19 @@ function Resumen({ d, ir }) {
   );
 }
 
-function DetalleProyecto({ p, ir }) {
+function DetalleProyecto({ p, ir, prevOk }) {
   const items = [["Impresiones", p.imp, p.prev.imp], ["Visitas", p.vis, p.prev.vis], ["WhatsApp", p.wa, p.prev.wa], ["Leads", p.leads, p.prev.leads]];
   return (
     <div className="bg-slate-50 border-t border-slate-200 p-4 space-y-4">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-        {items.map(([k, v, pr]) => <div key={k} className="rounded-lg bg-white border border-slate-200 p-2.5"><p className="text-[11px] uppercase tracking-wide text-slate-500">{k}</p><p className="text-[18px] font-semibold" style={{ color: NAVY }}>{n(v)}</p><Delta cur={v} prev={pr} /></div>)}
+        {items.map(([k, v, pr]) => <div key={k} className="rounded-lg bg-white border border-slate-200 p-2.5"><p className="text-[11px] uppercase tracking-wide text-slate-500">{k}</p><p className="text-[18px] font-semibold" style={{ color: NAVY }}>{n(v)}</p><Delta cur={v} prev={pr} ok={prevOk} /></div>)}
       </div>
       <div className="grid md:grid-cols-2 gap-4">
         <div><p className="text-[12px] font-semibold text-slate-600 mb-1">Visitas por día</p><Barras serie={p.serie} alto="h-20" /></div>
         <div className="text-[13px]">
+          {p.bench.insuficiente ? <p className="py-2 border-b border-slate-100 text-[12px] text-slate-500">Comparación con {p.barrioTop || "el barrio"}: todavía hay pocos proyectos con datos ({p.bench.n}) para que sea confiable.</p> : <>
           <Comparado label={`CTR vs mediana de ${p.barrioTop || "el barrio"}`} tuyo={p.ctr} mediana={p.bench.ctr} />
-          <Comparado label="Conversión vs promedio del barrio" tuyo={p.cr} mediana={p.bench.cr} />
+          <Comparado label="Conversión vs promedio del barrio" tuyo={p.cr} mediana={p.bench.cr} /></>}
           <div className="flex justify-between py-2 border-b border-slate-100"><span className="text-slate-600">Posición por visitas en {p.barrioTop || "el barrio"}</span><b style={{ color: NAVY }}>{p.ranking ? `#${p.ranking.pos} de ${p.ranking.de}` : "—"}</b></div>
           <div className="flex justify-between py-2"><span className="text-slate-600">Calidad del contenido</span><button type="button" onClick={() => ir("calidad", p.slug)} className="font-semibold underline" style={{ color: scoreColor(p.calidad.score) }}>{p.calidad.score}/100</button></div>
           <a href={`/desarrollos-inmobiliarios/${p.slug}/`} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-[13px] underline" style={{ color: NAVY }}>Ver la ficha pública ↗</a>
@@ -180,7 +182,7 @@ function Proyectos({ d, abierto, setAbierto, ir }) {
                 <span className="md:hidden text-[12px] text-slate-600 text-right">{n(p.vis)} vis · {n(p.leads + p.wa)} cont.</span>
                 <span aria-hidden="true" className="text-slate-400">{open ? "▴" : "▾"}</span>
               </button>
-              {open && <div id={`d-${p.slug}`}><DetalleProyecto p={p} ir={ir} /></div>}
+              {open && <div id={`d-${p.slug}`}><DetalleProyecto p={p} ir={ir} prevOk={d.prevOk} /></div>}
             </li>
           );
         })}
@@ -228,6 +230,7 @@ function Calidad({ d, foco, ir }) {
 }
 
 export default function ReporteTabs({ data: d, slug, t, vence }) {
+  const TABS = d.amplifica ? TODAS : TODAS.filter(([k]) => k !== "amplifica");
   const [tab, setTab] = useState("resumen");
   const [abierto, setAbierto] = useState(null);
   const [foco, setFoco] = useState(null);
@@ -269,7 +272,7 @@ export default function ReporteTabs({ data: d, slug, t, vence }) {
         {tab === "proyectos" && <Proyectos d={d} abierto={abierto} setAbierto={setAbierto} ir={ir} />}
         {tab === "calidad" && <Calidad d={d} foco={foco} ir={ir} />}
         {tab === "actualizar" && <Acciones empresa={slug} t={t} nombre={d.nombre} fichas={d.proyectos.map((p) => ({ slug: p.slug, nombre: p.nombre, barrio: p.barrio }))} verificada={d.verificada} />}
-        {tab === "amplifica" && (
+        {tab === "amplifica" && d.amplifica && (
           <Card className="text-white" >
             <div className="rounded-xl p-5 md:p-7 -m-4 md:-m-5" style={{ background: NAVY }}>
               <p className="text-[11px] uppercase tracking-[0.2em] font-semibold" style={{ color: "#E6C77E" }}>Amplificá tus leads</p>
@@ -280,7 +283,8 @@ export default function ReporteTabs({ data: d, slug, t, vence }) {
           </Card>
         )}
       </section>
-      <p className="text-[12px] text-slate-500 mt-8">Impresiones: veces que la tarjeta del proyecto se vio en un listado. Visitas: aperturas de la ficha. Leads: consultas por formulario o chat que te llegaron directo por mail. Excluye robots. Este link es privado y personal{vence ? `, vence el ${vence}` : ""}: no lo compartas. ¿Dudas? contacto@departamentosenpozo.com.ar</p>
+      <p className="text-[12px] font-semibold text-slate-600 mt-8">Datos propios del sitio, sin bots. Actualizado: {d.actualizado}.</p>
+      <p className="text-[12px] text-slate-500 mt-1">Impresiones: veces que la tarjeta del proyecto se vio en un listado. Visitas: aperturas de la ficha. Leads: consultas por formulario o chat que te llegaron directo por mail. Excluye robots. Este link es privado y personal{vence ? `, vence el ${vence}` : ""}: no lo compartas. ¿Dudas? contacto@departamentosenpozo.com.ar</p>
     </div>
   );
 }
