@@ -38,13 +38,13 @@ export default function AccionesFicha({
     <>
       <div className="lg:sticky lg:top-24 space-y-4">
         {/* Card precio + CTAs */}
-        <div className="border border-outline-variant rounded-xl p-6 bg-surface shadow-sm">
-          <p className="font-label-caps text-label-caps text-on-surface-variant">PRECIO</p>
-          <p className="font-headline-md text-headline-md text-primary mb-1">{precioHeroLabel}</p>
+        <div className="border border-outline-variant rounded-md p-6 md:p-7 bg-white shadow-soft">
+          <p className="ds-stat__label">Precio</p>
+          <p className="font-headline-md text-[28px] leading-tight text-primary mt-2 mb-1">{precioHeroLabel}</p>
           {cuotaEstim ? <p className="text-body-md text-secondary font-medium mb-1">≈ {cuotaEstim}</p> : null}
           {refM2Label ? <p className="text-[13px] text-on-surface-variant mb-1">Referencia: {refM2Label}</p> : null}
 
-          <dl className="space-y-2 py-4 my-4 border-y border-outline-variant text-[14px]">
+          <dl className="space-y-3 py-5 my-5 border-y border-outline-variant text-[14px]">
             {anticipoLabel && (
               <div className="flex justify-between gap-4"><dt className="text-on-surface-variant">Anticipo</dt><dd className="text-primary font-medium">{anticipoLabel}</dd></div>
             )}
@@ -128,7 +128,7 @@ export function Calculadora({ precioNum, comparableNum }) {
   );
 
   return (
-    <div className="border border-outline-variant rounded-xl p-6 bg-surface shadow-sm">
+    <div className="border border-outline-variant rounded-md p-6 md:p-7 bg-white shadow-soft">
       <h3 className="font-headline-sm text-headline-sm text-primary mb-1 flex items-center gap-2">
         <span className="material-symbols-outlined text-link-gold">calculate</span> Calculadora de inversión
       </h3>

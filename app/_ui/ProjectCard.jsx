@@ -1,12 +1,14 @@
 // app/_ui/ProjectCard.jsx — Card de proyecto / desarrollo en pozo (Server Component).
+// dic-2026: renderiza sobre ListingCard (design system «lujo silencioso»); API de props sin cambios.
 // UNA sola versión de la card que estaba reescrita a mano en la home (destacados) y en el
 // catálogo (CatalogoFiltros). Render byte-idéntico a ambas; los campos opcionales (ambientes,
 // entrega, desarrolladora) sólo aparecen si vienen — igual que en el markup original.
 //   Props: { slug, nombre, barrio, direccion?, precio?(number), img?, etapa?, ambientes?, entrega?, desarrolladora? }
 // Nota: las cards de /desarrolladoras/[slug] y de la página de barrio NO usan este componente
 // (tienen estructura/estilos propios: bg-white, h-56, formato de precio distinto) → siguen inline.
-import Link from "next/link";
 import GuardarBtn from "../_auth/GuardarBtn";
+import ListingCard from "./ds/ListingCard";
+import Badge from "./ds/Badge";
 
 function devLine(desarrolladora) {
   const d = String(desarrolladora || "").trim();
@@ -50,70 +52,50 @@ export default function ProjectCard({
   const m2 = precioM2 ?? precio;  // compat con llamadas viejas
   // Dato denormalizado que guarda el botón favorito (lo consume /mi-seleccion sin releer catálogo).
   const card = { slug, nombre, barrio, direccion, precio, precioDesde, precioM2, img, etapa, ambientes, entrega, desarrolladora };
+  // Precio: héroe = total "desde"; si no hay, referencia /m²; si no, "Consultar".
+  const kicker = precioDesde ? "Desde" : m2 ? "Referencia" : "Precio";
+  const value = precioDesde
+    ? `USD ${precioDesde.toLocaleString("es-AR")}`
+    : m2 ? <>USD {m2.toLocaleString("es-AR")}<span className="text-[13px] text-on-surface-variant font-sans"> /m²</span></>
+    : <span className="text-on-surface-variant">Consultar</span>;
   return (
-    <Link
+    <ListingCard
       href={href || `/desarrollos-inmobiliarios/${slug}/`}
-      data-imp-slug={impSlug || slug}
-      {...(nuevaPestana ? { target: "_blank", rel: "noopener" } : {})}
-      className={`group relative flex flex-col bg-surface rounded-xl overflow-hidden transition-all duration-300 ${destacado ? 'border-2 border-link-gold ring-1 ring-link-gold/40 shadow-lg hover:shadow-xl' : 'border border-outline-variant hover:shadow-lg'}`}
-    >
-      <div className="relative aspect-[4/3] overflow-hidden bg-surface-container-high">
-        {img ? (
-          <img src={img} alt={`${nombre} — ${barrio}`} loading="lazy" referrerPolicy="no-referrer" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-        ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-primary-container to-primary text-on-primary">
-            <span className="material-symbols-outlined text-3xl opacity-80">apartment</span>
-            <span className="font-label-caps text-[10px] tracking-widest opacity-80">{barrio || "En pozo"}</span>
-            <span className="text-[10px] opacity-60">Render en preparación</span>
-          </div>
-        )}
-        <span className="absolute top-3 left-3 bg-primary/90 text-white px-2.5 py-1 rounded font-label-caps text-[10px] tracking-widest">EN POZO</span>
-        {destacado && <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 bg-link-gold text-white px-3 py-1.5 rounded-md font-label-caps text-[11px] tracking-widest shadow-md">★ DESTACADO</span>}
-        {badgeExtra && <span className="absolute top-3 right-3 bg-link-gold text-primary px-2.5 py-1 rounded font-label-caps text-[10px] tracking-widest">{badgeExtra}</span>}
-        {!sinGuardar && <GuardarBtn card={card} />}
-      </div>
-      <div className="p-5 flex flex-col flex-1">
-        <h3 className="serif text-headline-sm text-primary leading-tight">{nombre}</h3>
-        <p className="text-on-surface-variant text-[13px] flex items-center gap-1 mt-1">
-          <span className="material-symbols-outlined text-[15px] text-link-gold">location_on</span>{barrio || direccion}
-        </p>
-        {(ambientes || entrega) && (
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-[12.5px] text-on-surface-variant">
-            {ambientes && (<span className="flex items-center gap-1"><span className="material-symbols-outlined text-[15px]">apartment</span>{ambientes}</span>)}
-            {entrega && (<span className="flex items-center gap-1"><span className="material-symbols-outlined text-[15px]">event_available</span>Entrega {entrega}</span>)}
-          </div>
-        )}
-        <div className="mt-4 pt-4 border-t border-outline-variant flex items-end justify-between">
-          <div>
-            {precioDesde ? (
-              <>
-                <span className="font-label-caps text-[10px] tracking-widest text-on-surface-variant block">DESDE</span>
-                <span className="text-primary font-headline-sm text-headline-sm">USD {precioDesde.toLocaleString("es-AR")}</span>
-              </>
-            ) : m2 ? (
-              <>
-                <span className="font-label-caps text-[10px] tracking-widest text-on-surface-variant block">REFERENCIA</span>
-                <span className="text-primary font-headline-sm text-headline-sm">USD {m2.toLocaleString("es-AR")}<span className="text-[13px] text-on-surface-variant"> /m²</span></span>
-              </>
-            ) : (
-              <>
-                <span className="font-label-caps text-[10px] tracking-widest text-on-surface-variant block">PRECIO</span>
-                <span className="text-on-surface-variant font-headline-sm text-headline-sm">Consultar</span>
-              </>
-            )}
-          </div>
-          <span className="text-secondary font-label-caps text-[11px] tracking-widest flex items-center gap-1 group-hover:gap-2 transition-all">VER <span className="material-symbols-outlined text-[16px]">arrow_forward</span></span>
+      newTab={nuevaPestana}
+      dataAttrs={{ "data-imp-slug": impSlug || slug }}
+      featured={destacado}
+      media={img ? { src: img, alt: `${nombre} — ${barrio}` } : null}
+      mediaFallback={
+        <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-primary to-[#1A2647] text-on-primary">
+          <span className="material-symbols-outlined text-3xl text-gold-light" aria-hidden="true">apartment</span>
+          <span className="font-label-caps text-[10px] tracking-[0.18em] opacity-90">{barrio || "En pozo"}</span>
+          <span className="text-[11px] opacity-70">Render en preparación</span>
         </div>
-        {devLine(desarrolladora) && (<p className="text-[11px] text-on-surface-variant mt-2 truncate">{devLine(desarrolladora)}</p>)}
-        {sellos && sellos.length > 0 && (
-          <p className="relative group/sello mt-1.5 inline-flex items-center gap-1 text-[10px] font-label-caps uppercase tracking-widest text-primary border border-link-gold/50 bg-link-gold/10 rounded px-2 py-0.5 cursor-help">
-            <span className="material-symbols-outlined icon-fill text-[13px] text-link-gold" aria-hidden="true">verified</span>Sello de confianza
-            <span role="tooltip" className="pointer-events-none absolute left-0 bottom-full mb-2 z-20 w-64 normal-case tracking-normal font-body-md text-[12px] leading-snug text-white bg-primary rounded-lg px-3 py-2 shadow-xl opacity-0 group-hover/sello:opacity-100 transition-opacity">
-              Verificamos con fuentes públicas a quien desarrolla o comercializa este proyecto: obras entregadas, premios, situación en el BCRA o matrícula. Entrá a la ficha para ver el detalle y las fuentes.
-            </span>
-          </p>
-        )}
-      </div>
-    </Link>
+      }
+      badges={<>
+        <Badge tone="dark">En pozo</Badge>
+        {destacado && <Badge tone="gold">Destacado</Badge>}
+        {badgeExtra && <Badge>{badgeExtra}</Badge>}
+      </>}
+      overlay={!sinGuardar ? <GuardarBtn card={card} /> : null}
+      title={nombre}
+      subtitle={barrio || direccion}
+      meta={[
+        ambientes && { icon: "apartment", label: ambientes },
+        entrega && { icon: "event_available", label: `Entrega ${entrega}` },
+      ]}
+      kicker={kicker}
+      value={value}
+      cta="Ver"
+      fine={devLine(desarrolladora)}
+      extra={sellos && sellos.length > 0 ? (
+        <p className="relative group/sello mt-3 inline-flex self-start items-center gap-1.5 text-[10.5px] font-label-caps uppercase tracking-[0.14em] text-primary cursor-help">
+          <span className="material-symbols-outlined icon-fill text-[15px] text-gold" aria-hidden="true">verified</span>Sello de confianza
+          <span role="tooltip" className="pointer-events-none absolute left-0 bottom-full mb-2 z-20 w-64 normal-case tracking-normal font-body-md text-[12px] leading-snug text-white bg-primary rounded px-3 py-2 shadow-soft opacity-0 group-hover/sello:opacity-100 transition-opacity">
+            Verificamos con fuentes públicas a quien desarrolla o comercializa este proyecto: obras entregadas, premios, situación en el BCRA o matrícula. Entrá a la ficha para ver el detalle y las fuentes.
+          </span>
+        </p>
+      ) : null}
+    />
   );
 }

@@ -1,6 +1,7 @@
 // /terrenos/ — "Ofrecé tu terreno a desarrolladoras". Lead magnet B2B (propietarios de lotes en CABA/GBA).
 // El pedido llega a contacto@ y lo presentamos a desarrolladoras activas en la zona solo con OK del titular.
 import Container from "../_ui/Container";
+import { PageHeader } from "../_ui/ds";
 import Faq from "../_ui/Faq";
 import JsonLd from "../_ui/JsonLd";
 import { SITE } from "../../lib/constants";
@@ -37,58 +38,59 @@ export default function TerrenosPage() {
   return (
     <main>
       <JsonLd data={[schema, itemList].filter(Boolean)} />
-      <section className="bg-[#0C1A36] text-white">
-        <Container className="py-12 md:py-16 max-w-4xl">
-          <p className="text-[12px] font-label-caps uppercase tracking-[0.18em] text-[#C9A04A]">Terrenos para desarrollar</p>
-          <h1 className="font-headline-md text-headline-md md:text-display-lg leading-tight mt-2">Terrenos para desarrollar en CABA y GBA</h1>
-          <p className="text-[17px] text-white/80 mt-4 max-w-2xl">Lotes aptos para proyectos residenciales, con superficie, zonificación y unidades estimadas. Si sos propietario, publicá el tuyo gratis: lo mostramos a desarrolladoras activas en tu zona sin compartir tus datos sin tu OK.</p>
-          <div className="flex flex-wrap gap-3 mt-6">
-            <a href="#form" className="inline-block rounded-lg bg-[#C9A04A] text-[#0C1A36] px-6 py-3 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Ofrecer mi terreno</a>
-            <a href="#aviso" className="inline-block rounded-lg border border-white/40 text-white px-6 py-3 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Busco terrenos (desarrolladora)</a>
-          </div>
-        </Container>
-      </section>
-      <Container className="pt-10">
+      <PageHeader
+        breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Terrenos" }]}
+        eyebrow="Terrenos para desarrollar"
+        title="Terrenos para desarrollar en CABA y GBA"
+        lead="Lotes aptos para proyectos residenciales, con superficie, zonificación y unidades estimadas. Si sos propietario, publicá el tuyo gratis: lo mostramos a desarrolladoras activas en tu zona sin compartir tus datos sin tu OK."
+      >
+        <div className="flex flex-wrap gap-3 mt-8">
+          <a href="#form" className="ds-btn ds-btn--primary">Ofrecer mi terreno</a>
+          <a href="#aviso" className="ds-btn ds-btn--secondary">Busco terrenos</a>
+        </div>
+      </PageHeader>
+      <Container className="pt-12 md:pt-16">
         {items.length > 0 ? (
           <Suspense fallback={null}><ListadoTerrenos items={items} zonas={ZONAS_TERRENO} /></Suspense>
         ) : (
-          <div className="rounded-2xl border border-dashed border-outline-variant bg-surface p-8 md:p-10 grid md:grid-cols-[1fr_1fr] gap-8 items-start">
+          <div className="ds-empty !text-left p-8 md:p-12 grid md:grid-cols-[1fr_1fr] gap-10 items-start">
             <div>
-              <span className="material-symbols-outlined text-[40px] text-link-gold" aria-hidden="true">landscape</span>
-              <h2 className="font-headline-sm text-headline-sm text-primary mt-2">Estamos sumando los primeros terrenos</h2>
+              <span className="material-symbols-outlined text-[36px] text-gold" aria-hidden="true">landscape</span>
+              <h2 className="ds-h2 mt-3">Estamos sumando los primeros terrenos</h2>
               <p className="text-on-surface-variant mt-2">Publicamos solo lotes con OK del titular y datos revisados (superficie, zonificación y ubicación aproximada). Todavía no hay terrenos publicados.</p>
               <ul className="mt-4 space-y-2 text-[14px] text-on-surface-variant">
-                <li><b className="text-primary">¿Tenés un lote?</b> Publicalo gratis y sin exclusividad: <a href="#form" className="underline text-secondary">ofrecer mi terreno</a>.</li>
+                <li><b className="text-primary">¿Tenés un lote?</b> Publicalo gratis y sin exclusividad: <a href="#form" className="ds-link">ofrecer mi terreno</a>.</li>
                 <li><b className="text-primary">¿Sos desarrolladora?</b> Dejanos qué zona y superficie buscás y te avisamos apenas entre uno.</li>
               </ul>
             </div>
-            <div id="aviso" className="scroll-mt-24 rounded-xl border border-outline-variant bg-white p-5">
+            <div id="aviso" className="scroll-mt-24 rounded-md border border-outline-variant bg-ivory p-6">
               <h3 className="font-semibold text-primary text-[17px] mb-3">Avisame cuando haya terrenos</h3>
               <FormAvisoTerreno tipo="aviso" />
             </div>
           </div>
         )}
         {items.length > 0 && (
-          <section id="aviso" className="scroll-mt-24 mt-10 rounded-2xl border border-outline-variant p-6 bg-surface max-w-3xl">
-            <h2 className="font-headline-sm text-headline-sm text-primary mb-1">¿No encontrás lo que buscás?</h2>
+          <section id="aviso" className="scroll-mt-24 mt-16 rounded-md border border-outline-variant p-6 md:p-10 bg-white max-w-3xl">
+            <h2 className="ds-h2 mb-2">¿No encontrás lo que buscás?</h2>
             <p className="text-on-surface-variant text-[15px] mb-4">Dejanos zona y superficie y te avisamos cuando entre un terreno que coincida.</p>
             <FormAvisoTerreno tipo="aviso" />
           </section>
         )}
       </Container>
-      <Container className="py-12 max-w-4xl">
-        <h2 className="font-headline-sm text-headline-sm text-primary mb-4">Cómo funciona para propietarios</h2>
-        <ol className="grid sm:grid-cols-3 gap-4">
+      <Container className="py-16 md:py-24 max-w-4xl">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Propietarios</p>
+        <h2 className="ds-h2 mt-3 mb-8">Cómo funciona</h2>
+        <ol className="grid sm:grid-cols-3 gap-6">
           {PASOS.map(([ic, t, d], i) => (
-            <li key={t} className="rounded-xl border border-outline-variant p-5 bg-surface">
-              <span className="material-symbols-outlined text-[#C9A04A]" aria-hidden="true">{ic}</span>
-              <p className="font-semibold text-primary mt-2">{i + 1}. {t}</p>
-              <p className="text-[14px] text-on-surface-variant mt-1">{d}</p>
+            <li key={t} className="ds-card p-6">
+              <span className="material-symbols-outlined text-gold" aria-hidden="true">{ic}</span>
+              <p className="ds-card__title !text-[18px] mt-4">{i + 1}. {t}</p>
+              <p className="text-[14px] leading-relaxed text-on-surface-variant mt-2">{d}</p>
             </li>
           ))}
         </ol>
-        <section id="form" className="scroll-mt-24 mt-12 rounded-2xl border border-outline-variant p-6 bg-surface">
-          <h2 className="font-headline-sm text-headline-sm text-primary mb-4">Ofrecé tu terreno: datos del lote</h2>
+        <section id="form" className="scroll-mt-24 mt-16 rounded-md border border-outline-variant p-6 md:p-10 bg-white">
+          <h2 className="ds-h2 mb-6">Ofrecé tu terreno: datos del lote</h2>
           <FormTerreno />
         </section>
         <Faq items={FAQ} title="Preguntas frecuentes" />

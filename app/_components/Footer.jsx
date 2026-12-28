@@ -6,20 +6,21 @@ import Container from "../_ui/Container";
 /* Footer: navy (primary-container), wordmark Caslon, columnas con labels bronce */
 export default function Footer() {
   return (
-    <footer className="bg-primary-container text-primary-fixed-dim">
-      <Container className="py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-10">
-          <div className="md:col-span-1">
-            <h3 className="font-headline-md text-white text-2xl mb-3">Departamentos en Pozo</h3>
-            <p className="text-on-primary-fixed-variant text-sm leading-relaxed max-w-xs mb-4">
+    <footer className="bg-primary text-[#C9CEDA]">
+      <Container className="pt-20 pb-12 md:pt-24">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-10 gap-y-12">
+          <div className="col-span-2 md:col-span-1">
+            <p className="font-headline-md text-white text-[24px] leading-tight mb-4">Departamentos en Pozo</p>
+            <span className="ds-rule mb-5" aria-hidden="true" />
+            <p className="text-[#C9CEDA] text-[13.5px] leading-relaxed max-w-xs mb-5">
               Portal de análisis independiente sobre inversión en departamentos en pozo (preventa) en CABA y GBA.
               No somos inmobiliaria ni desarrolladora.
             </p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="inline-flex items-center gap-2 text-sm text-white hover:text-link-gold transition-colors"
+              className="inline-flex items-center gap-2 text-[13.5px] text-white hover:text-gold-light transition-colors"
             >
-              <span className="material-symbols-outlined text-[18px] text-link-gold">mail</span>
+              <span className="material-symbols-outlined text-[18px] text-gold" aria-hidden="true">mail</span>
               {CONTACT_EMAIL}
             </a>
           </div>
@@ -39,6 +40,7 @@ export default function Footer() {
             ["Departamentos en pozo en Uruguay", "/uruguay/"],
             ["Publicá tu proyecto", "/publica-tu-proyecto/"],
             ["Terrenos para desarrollar", "/terrenos/"],
+            ["Anunciantes y media kit", "/anunciantes/"],
             ["Directorio del sector", "/directorio/"],
           ]} />
 
@@ -67,7 +69,7 @@ export default function Footer() {
           ]} />
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/10 text-on-primary-fixed-variant text-xs flex flex-col md:flex-row justify-between gap-2">
+        <div className="mt-16 pt-8 border-t border-white/10 text-[#9AA3B8] text-[12px] flex flex-col md:flex-row justify-between gap-3">
           <span>© {new Date().getFullYear()} Departamentos en Pozo. Todos los derechos reservados.</span>
           <span className="flex flex-wrap gap-x-3 gap-y-1">
             <Link href="/politica-de-privacidad/" className="hover:text-white transition-colors">Privacidad</Link>{" · "}<Link href="/terminos-y-condiciones/" className="hover:text-white transition-colors">Términos</Link>
@@ -83,14 +85,14 @@ export default function Footer() {
 function FootCol({ title, links }) {
   return (
     <div>
-      <h4 className="text-label-caps font-label-caps uppercase text-link-gold mb-4">{title}</h4>
-      <ul className="space-y-2.5">
+      <h2 className="text-label-caps font-label-caps uppercase text-gold-light mb-5">{title}</h2>
+      <ul className="space-y-3">
         {links.map(([label, href]) => (
           <li key={href}>
             {href.startsWith("mailto:") ? (
-              <a href={href} className="text-sm hover:text-white transition-colors break-all">{label}</a>
+              <a href={href} className="text-[13.5px] hover:text-white transition-colors break-all">{label}</a>
             ) : (
-              <Link href={href} className="text-sm hover:text-white transition-colors">{label}</Link>
+              <Link href={href} className="text-[13.5px] hover:text-white transition-colors">{label}</Link>
             )}
           </li>
         ))}

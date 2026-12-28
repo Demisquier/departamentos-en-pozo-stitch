@@ -6,7 +6,11 @@ import { resendReady } from "../../../lib/resend";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+import { safeEqual } from "../../../lib/seguridad";
+
+export async function GET(req) {
+  // Diagnóstico interno: requiere el header x-health-key = MAIL_SECRET (antes era público y exponía nombres de pestañas).
+  if (!process.env.MAIL_SECRET || !safeEqual(req.headers.get("x-health-key"), process.env.MAIL_SECRET)) return Response.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
   const out = {
     modo: process.env.LEADS_PIPELINE === "vercel" ? (sheetsReady() ? "vercel (planilla directa)" : "vercel híbrido (planilla vía Apps Script)") : "apps-script",
     envSheets: sheetsReady(),

@@ -42,7 +42,7 @@ export default function Galeria({ images = [], nombre = "Proyecto" }) {
 
   return (
     <>
-      <section className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-2 mb-6 rounded-xl overflow-hidden relative min-h-[340px]">
+      <section className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-1.5 mb-6 rounded-md overflow-hidden relative min-h-[300px] md:min-h-[520px]">
         <div className="md:col-span-2 md:row-span-2 aspect-[4/3] md:aspect-auto relative"><Tile src={imgs[0]} alt={nombre} i={0} /></div>
         <div className="hidden md:block relative"><Tile src={imgs[1]} alt={`${nombre} 2`} i={1} /></div>
         <div className="hidden md:block relative"><Tile src={imgs[2]} alt={`${nombre} 3`} i={2} /></div>

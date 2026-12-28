@@ -5,6 +5,7 @@ import { sendMail, resendReady } from "../../../lib/resend";
 import { sheetsReady, ensureTab, appendRow } from "../../../lib/googleSheets";
 import { TAB_CONTACTOS, HEAD_CONTACTOS, CONTACTO } from "../../../lib/leadRouting";
 import { linkCargarContacto } from "../../../lib/leadPipeline";
+import { rateLimit, limitado, cleanHeader } from "../../../lib/seguridad";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,6 +16,7 @@ const isEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || "").trim())
 export async function POST(req) {
   let b; try { b = await req.json(); } catch { return Response.json({ ok: false }, { status: 400 }); }
   if (b._gotcha) return Response.json({ ok: true });
+  if (await rateLimit(req, "soy-inmo", { limit: 3, windowMs: 600000 })) return limitado();
   const firma = String(b.firma || "").trim().slice(0, 120);
   const email = String(b.email || "").trim().slice(0, 160);
   const wa = String(b.whatsapp || "").trim().slice(0, 40);
@@ -36,6 +38,6 @@ export async function POST(req) {
     "<p>Proyectos que dice comercializar:<br>" + esc(proyectos || "—").replace(/\n/g, "<br>") + "</p>" +
     '<p style="background:#fff7e0;border:1px solid #e8c766;padding:10px;border-radius:8px">Verificá la matrícula en el padrón de CUCICBA y que el dominio del mail sea de la firma. ' +
     'Si está OK: <a href="' + aprobar + '"><b>Aprobar y activar el ruteo</b></a>.</p></div>';
-  await sendMail({ to: CONTACTO, subject: "[Alta inmobiliaria] " + firma, html, replyTo: email }).catch(() => {});
+  await sendMail({ to: CONTACTO, subject: "[Alta inmobiliaria] " + cleanHeader(firma, 120), html, replyTo: email }).catch(() => {});
   return Response.json({ ok: true });
 }

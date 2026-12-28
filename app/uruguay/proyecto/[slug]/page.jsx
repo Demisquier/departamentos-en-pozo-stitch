@@ -103,24 +103,29 @@ export default function FichaUY({ params }) {
   return (
     <>
       <JsonLd data={[schema, breadcrumbSchema]} />
-      <Container as="main" className="py-6 md:py-8 pb-28">
+      <Container as="main" className="pt-8 md:pt-10 pb-28">
         <Breadcrumb tone="light" sep="/" sepAriaHidden={false} className="mb-4"
           items={[{ name: "Inicio", href: "/" }, { name: "Uruguay", href: "/uruguay/" }, { name: ciudadLabel, href: `/uruguay/${p.ciudadSlug}/` }, { name: p.nombre }]} />
 
         <Galeria images={p.fotos || []} nombre={p.nombre} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16 mt-10 md:mt-12">
           <div className="lg:col-span-2">
-            <div className="border-b border-outline-variant pb-6 mb-6">
-              <div className="flex items-baseline gap-3 flex-wrap">
-                <span id="precio-hero" className="font-display-lg text-display-lg text-primary leading-none">{precioHeroLabel}</span>
-                {vp && <span className="inline-flex items-center gap-1 rounded bg-link-gold/15 text-primary px-2.5 py-1 font-label-caps text-[11px] tracking-widest">VIVIENDA PROMOVIDA</span>}
-              </div>
-              <h1 className="font-headline-sm text-headline-sm text-primary mt-2">{p.nombre}</h1>
-              <p className="text-body-md text-on-surface-variant flex items-center gap-1.5 mt-1">
-                <span className="material-symbols-outlined text-[18px] text-link-gold" aria-hidden="true">location_on</span>{direccion}
+            <div className="border-b border-outline-variant pb-10 mb-10">
+              {/* Jerarquía (dic-2026): nombre + ubicación primero, después precio — igual que la ficha AR. */}
+              <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Proyecto en pozo · {ciudadLabel}</p>
+              <h1 className="ds-title mt-4">{p.nombre}</h1>
+              <p className="text-body-md text-on-surface-variant flex items-center gap-1.5 mt-3">
+                <span className="material-symbols-outlined text-[18px] text-gold" aria-hidden="true">location_on</span>{direccion}
               </p>
-              <p id="resumen-ia" className="mt-3 text-[14.5px] leading-relaxed text-on-surface-variant max-w-[68ch]">{resumenIA}</p>
+              <div className="mt-8 flex flex-wrap items-end gap-x-8 gap-y-3">
+                <div>
+                  <span className="ds-stat__label">Precio</span>
+                  <span id="precio-hero" className="block mt-1.5 font-headline-md text-[30px] md:text-[34px] leading-none text-primary">{precioHeroLabel}</span>
+                </div>
+                {vp && <span className="ds-badge ds-badge--gold">Vivienda Promovida</span>}
+              </div>
+              <p id="resumen-ia" className="mt-6 text-[15px] leading-relaxed text-on-surface-variant max-w-[68ch]">{resumenIA}</p>
               {resumen.length > 0 && (
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4">
                   {resumen.map((r, i) => (
@@ -148,14 +153,14 @@ export default function FichaUY({ params }) {
             </div>
 
             {p.descripcion && (
-              <div className="mb-8">
-                <h2 className="font-headline-sm text-headline-sm text-primary mb-3">Sobre el proyecto</h2>
+              <div className="mb-14">
+                <h2 className="ds-h2 mb-3">Sobre el proyecto</h2>
                 <div className="border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl leading-relaxed text-on-surface">{p.descripcion}</div>
               </div>
             )}
 
-            <div className="mb-8">
-              <h2 className="font-headline-sm text-headline-sm text-primary mb-4">Datos y características</h2>
+            <div className="mb-14">
+              <h2 className="ds-h2 mb-4">Datos y características</h2>
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-outline-variant">
                 {datos.map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-4 py-3 border-b border-outline-variant text-[14px]">
@@ -169,8 +174,8 @@ export default function FichaUY({ params }) {
             </div>
 
             {p.amenities && (
-              <div className="mb-8">
-                <h2 className="font-headline-sm text-headline-sm text-primary mb-3">Amenities</h2>
+              <div className="mb-14">
+                <h2 className="ds-h2 mb-3">Amenities</h2>
                 <ul className="flex flex-wrap gap-2">
                   {String(p.amenities).split(/,\s*|\s·\s/).filter(Boolean).map((a) => (
                     <li key={a} className="text-[13px] px-3 py-1.5 rounded-full border border-outline-variant text-primary bg-surface">{a}</li>
@@ -180,8 +185,8 @@ export default function FichaUY({ params }) {
             )}
 
             {p.esquemaPago && (
-              <div className="mb-8">
-                <h2 className="font-headline-sm text-headline-sm text-primary mb-3">Forma de pago</h2>
+              <div className="mb-14">
+                <h2 className="ds-h2 mb-3">Forma de pago</h2>
                 <p className="text-on-surface-variant leading-relaxed">{p.esquemaPago}</p>
                 <div className="mt-3">
                   <CTAContextual nombre={p.nombre} slug={slugLead} barrio={p.barrio} precio={p.precioDesde || null} pedido={`el plan de pagos y la financiación de ${p.nombre}`} label="Consultar financiación" icon="payments" />
@@ -189,8 +194,8 @@ export default function FichaUY({ params }) {
               </div>
             )}
 
-            <div className="mb-8 rounded-xl border border-outline-variant p-5 bg-surface">
-              <h2 className="font-semibold text-primary text-[17px] mb-2">Comprar en Uruguay siendo argentino</h2>
+            <div className="mb-14 rounded-md border border-outline-variant p-6 md:p-8 bg-white">
+              <h2 className="ds-h2 !text-[21px] mb-2">Comprar en Uruguay siendo argentino</h2>
               <p className="text-[14px] text-on-surface-variant">
                 {vp ? <>Este proyecto está declarado de Vivienda Promovida: mirá <Link className="underline text-secondary" href="/uruguay/vivienda-promovida/">qué beneficios tiene y con qué condiciones</Link>. </> : null}
                 Cómo se escritura, qué impuestos se pagan y cómo se gira el dinero: <Link className="underline text-secondary" href="/uruguay/como-comprar-siendo-argentino/">guía paso a paso</Link>.

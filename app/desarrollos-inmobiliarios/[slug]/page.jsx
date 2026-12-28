@@ -518,29 +518,40 @@ export default async function FichaProyecto({ params }) {
         <Galeria images={gallery} nombre={nombre} />
 
         {/* Layout 2 columnas */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16 mt-10 md:mt-12">
           {/* Columna principal */}
           <div className="lg:col-span-2">
             {/* Precio + resumen. Héroe = precio TOTAL "desde"; el /m² baja a referencia. */}
-            <div className="border-b border-outline-variant pb-6 mb-6">
-              <div className="flex items-baseline gap-3 flex-wrap">
-                <span id="precio-hero" className="font-display-lg text-display-lg text-primary leading-none">{precioHeroLabel}</span>
-                {cuotaEstim && <span className="text-body-lg text-secondary font-medium">≈ {String(cuotaEstim)}</span>}
-              </div>
-              {refM2Label && (
-                <p className="text-body-md text-on-surface-variant mt-1.5">
-                  Valor de referencia: <span className="text-primary font-medium">{refM2Label}</span>
-                </p>
-              )}
-              <h1 className="font-headline-sm text-headline-sm text-primary mt-2">{nombre}</h1>
-              <p className="text-body-md text-on-surface-variant flex items-center gap-1.5 mt-1">
-                <span className="material-symbols-outlined text-[18px] text-link-gold">location_on</span>
+            <div className="border-b border-outline-variant pb-10 mb-10">
+              {/* Jerarquía (dic-2026, lujo silencioso): primero QUÉ es (nombre + ubicación), después cuánto cuesta. */}
+              <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Proyecto en pozo{barrio ? ` · ${barrio}` : ""}</p>
+              <h1 className="ds-title mt-4">{nombre}</h1>
+              <p className="text-body-md text-on-surface-variant flex items-center gap-1.5 mt-3">
+                <span className="material-symbols-outlined text-[18px] text-gold" aria-hidden="true">location_on</span>
                 {direccion}
               </p>
+              <div className="mt-8 flex flex-wrap items-end gap-x-10 gap-y-4">
+                <div>
+                  <span className="ds-stat__label">Precio</span>
+                  <span id="precio-hero" className="block mt-1.5 font-headline-md text-[30px] md:text-[34px] leading-none text-primary">{precioHeroLabel}</span>
+                </div>
+                {cuotaEstim && (
+                  <div>
+                    <span className="ds-stat__label">Cuota estimada</span>
+                    <span className="block mt-1.5 font-headline-sm text-[20px] leading-none text-primary">≈ {String(cuotaEstim)}</span>
+                  </div>
+                )}
+                {refM2Label && (
+                  <div>
+                    <span className="ds-stat__label">Valor de referencia</span>
+                    <span className="block mt-1.5 font-headline-sm text-[20px] leading-none text-primary">{refM2Label}</span>
+                  </div>
+                )}
+              </div>
               {/* GEO (nov-2026): resumen "answer-first" en una frase con los datos duros. Es lo que los
                   asistentes de IA (ChatGPT, Gemini) extraen y citan; desde ChatGPT las fichas son el 79% de
                   las conversiones. Solo usa datos cargados: si falta un dato, la frase lo omite. */}
-              <p id="resumen-ia" className="mt-3 text-[14.5px] leading-relaxed text-on-surface-variant max-w-[68ch]">{resumenIA}</p>
+              <p id="resumen-ia" className="mt-6 text-[15px] leading-relaxed text-on-surface-variant max-w-[68ch]">{resumenIA}</p>
               {sellosHero.length > 0 && (
                 <div className="mt-5 border-y border-outline-variant py-4">
                   <p className="flex items-center gap-1.5 font-label-caps text-[11px] tracking-widest uppercase text-link-gold">
@@ -596,8 +607,8 @@ export default async function FichaProyecto({ params }) {
 
             {/* BLOQUE 7 — Veredicto del analista (síntesis honesta, E-E-A-T). Cierra la narrativa
                 de independencia: para quién es, su punto fuerte y su punto a verificar. */}
-            <div className="mb-8 rounded-xl border-l-4 border-link-gold bg-surface-container-low p-6">
-              <h2 className="font-headline-sm text-headline-sm text-primary mb-3 flex items-center gap-2">
+            <div className="mb-12 rounded-md border border-outline-variant border-l-2 border-l-gold bg-white p-6 md:p-8">
+              <h2 className="ds-h2 mb-3 flex items-center gap-2">
                 <span className="material-symbols-outlined text-link-gold">rate_review</span> Veredicto del analista
               </h2>
               <p className="text-body-md text-on-surface-variant leading-relaxed">
@@ -617,7 +628,7 @@ export default async function FichaProyecto({ params }) {
                 y no como herramienta. Se lee sin tocar nada. Solo se muestra si ambos
                 valores existen; nunca se estima. */}
             {precioM2Num && comparableNum && comparableNum > precioM2Num ? (
-              <div className="mb-8 rounded-xl border border-link-gold/40 bg-link-gold/[0.06] p-6">
+              <div className="mb-14 rounded-md border border-outline-variant bg-white p-6 md:p-8">
                 <p className="font-label-caps text-label-caps text-on-surface-variant mb-2">
                   COMPRANDO EN POZO
                 </p>
@@ -638,9 +649,9 @@ export default async function FichaProyecto({ params }) {
             {/* BLOQUE 2 — Contexto de precio vs. el barrio (dato propio, honesto).
                 El portal da un número aislado; nosotros lo ubicamos en el rango de la zona (sin hablar mal del proyecto). */}
             {precioCtx ? (
-              <div className="mb-8 rounded-xl border border-outline-variant p-6">
+              <div className="mb-14 rounded-md border border-outline-variant bg-white p-6 md:p-8">
                 <div className="flex items-center justify-between gap-3 mb-3">
-                  <h2 className="font-headline-sm text-headline-sm text-primary">Este precio, en contexto</h2>
+                  <h2 className="ds-h2">Este precio, en contexto</h2>
                   <span className={`text-[12px] font-label-caps uppercase tracking-wider px-2.5 py-1 rounded-md ${precioCtx.diffPct <= -3 ? 'bg-green-700/10 text-green-800' : precioCtx.diffPct >= 8 ? 'bg-link-gold/15 text-secondary' : 'bg-surface-container text-on-surface-variant'}`}>
                     {precioCtx.diffPct <= -3 ? `${Math.abs(precioCtx.diffPct)}% bajo promedio` : precioCtx.diffPct >= 3 ? 'Segmento premium de la zona' : 'En línea con la zona'}
                   </span>
@@ -679,8 +690,8 @@ export default async function FichaProyecto({ params }) {
             ) : null}
 
             {/* Datos y características (Facts & features estilo Zillow) */}
-            <div className="mb-8">
-              <h2 className="font-headline-sm text-headline-sm text-primary mb-4">Datos y características</h2>
+            <div className="mb-14">
+              <h2 className="ds-h2 mb-4">Datos y características</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {grupoDesarrollo.length > 0 && (
                   <div className="border border-outline-variant rounded-xl p-5">
@@ -740,7 +751,7 @@ export default async function FichaProyecto({ params }) {
                     </h3>
                     <div className="flex justify-between items-baseline mb-2">
                       <span className="text-[14px] text-on-surface-variant">Progreso</span>
-                      <span className="font-headline-sm text-headline-sm text-primary">{obraPct}%</span>
+                      <span className="ds-h2">{obraPct}%</span>
                     </div>
                     <div className="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
                       <div className="h-full bg-link-gold" style={{ width: `${obraPct}%` }} />
@@ -752,7 +763,7 @@ export default async function FichaProyecto({ params }) {
 
             {/* Mapa */}
             <div className="mb-4">
-              <h2 className="font-headline-sm text-headline-sm text-primary mb-4">Ubicación</h2>
+              <h2 className="ds-h2 mb-4">Ubicación</h2>
               <div className="h-[380px] rounded-xl overflow-hidden border border-outline-variant">
                 <iframe title={`Mapa de ${nombre}`} src={mapSrc} className="w-full h-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
               </div>
@@ -766,8 +777,8 @@ export default async function FichaProyecto({ params }) {
 
             {/* Lo destacado (amenities) */}
             {amenities.length > 0 && (
-              <div className="mb-8">
-                <h2 className="font-headline-sm text-headline-sm text-primary mb-4">Lo destacado</h2>
+              <div className="mb-14">
+                <h2 className="ds-h2 mb-4">Lo destacado</h2>
                 <div className="flex flex-wrap gap-2.5">
                   {amenities.map((a, idx) => (
                     <span key={idx} className="px-3.5 py-2 bg-surface-container border border-outline-variant rounded-full text-[13px] flex items-center gap-1.5 text-primary">
@@ -779,8 +790,8 @@ export default async function FichaProyecto({ params }) {
             )}
 
             {/* Descripción (texto, después de los datos rápidos; colapsable para no saturar) */}
-            <div className="mb-8">
-              <h2 className="font-headline-sm text-headline-sm text-primary mb-4">Sobre este desarrollo</h2>
+            <div className="mb-14">
+              <h2 className="ds-h2 mb-4">Sobre este desarrollo</h2>
               {contenido ? (
                 <Descripcion html={contenido} />
               ) : (
@@ -792,8 +803,8 @@ export default async function FichaProyecto({ params }) {
 
             {/* Legal / Rentabilidad (prose, solo si hay dato) */}
             {legal && (
-              <div className="mb-8">
-                <h2 className="font-headline-sm text-headline-sm text-primary mb-4 flex items-center gap-2">
+              <div className="mb-14">
+                <h2 className="ds-h2 mb-4 flex items-center gap-2">
                   <span className="material-symbols-outlined text-link-gold">verified_user</span> Estructura legal y seguridad
                 </h2>
                 {looksLikeHtml(legal) ? (
@@ -804,8 +815,8 @@ export default async function FichaProyecto({ params }) {
               </div>
             )}
             {rentabilidad && (
-              <div className="mb-8">
-                <h2 className="font-headline-sm text-headline-sm text-primary mb-4 flex items-center gap-2">
+              <div className="mb-14">
+                <h2 className="ds-h2 mb-4 flex items-center gap-2">
                   <span className="material-symbols-outlined text-link-gold">trending_up</span> Proyección de rentabilidad
                 </h2>
                 {looksLikeHtml(rentabilidad) ? (
@@ -818,9 +829,9 @@ export default async function FichaProyecto({ params }) {
 
             {/* BLOQUE 1 — Panel de confianza de la desarrolladora (la pregunta #1 en pozo). */}
             {devStats ? (
-              <div id="quien-construye" className="scroll-mt-24 mb-8 rounded-xl border border-outline-variant p-6">
+              <div id="quien-construye" className="scroll-mt-24 mb-14 rounded-md border border-outline-variant bg-white p-6 md:p-8">
                 <div className="flex items-center justify-between gap-3 mb-3">
-                  <h2 className="font-headline-sm text-headline-sm text-primary flex items-center gap-2">
+                  <h2 className="ds-h2 flex items-center gap-2">
                     <span className="material-symbols-outlined text-link-gold">verified</span> ¿Es confiable {constructora}?
                   </h2>
 
@@ -855,7 +866,7 @@ export default async function FichaProyecto({ params }) {
                 el titular ya lo dio el bloque de brecha más arriba. */}
             {precioM2Num && comparableNum ? (
               <div className="mb-4">
-                <h2 className="font-headline-sm text-headline-sm text-primary mb-4">Simulá tu inversión</h2>
+                <h2 className="ds-h2 mb-4">Simulá tu inversión</h2>
                 <Calculadora precioNum={precioM2Num} comparableNum={comparableNum} />
               </div>
             ) : null}
@@ -876,9 +887,9 @@ export default async function FichaProyecto({ params }) {
             {/* BLOQUE 3 — Checklist de due diligence del proyecto. El bloque más anti-portal:
                 mostramos qué verificar antes de comprar en pozo y qué dato tenemos de ESTE proyecto.
                 Los "—" (faltantes) son motivos concretos para pedirle al asesor. */}
-            <details className="mb-8 rounded-xl border border-link-gold/40 bg-link-gold/[0.04] p-6 group/dd">
+            <details className="mb-14 rounded-md border border-outline-variant bg-white p-6 md:p-8 group/dd">
               <summary className="flex items-center justify-between gap-3 cursor-pointer list-none">
-                <h2 className="font-headline-sm text-headline-sm text-primary flex items-center gap-2">
+                <h2 className="ds-h2 flex items-center gap-2">
                   <span className="material-symbols-outlined text-link-gold">fact_check</span> Qué verificar antes de comprar
                 </h2>
                 <span className="flex items-center gap-2 text-[12px] text-on-surface-variant">{dueOk}/{dueItems.length} con dato <span className="material-symbols-outlined text-[20px] transition-transform group-open/dd:rotate-180">expand_more</span></span>
@@ -913,8 +924,8 @@ export default async function FichaProyecto({ params }) {
             {/* BLOQUE 8 — Preguntas frecuentes (contenido visible que matchea el schema FAQPage;
                 captura long-tail "{proyecto} precio/quién desarrolla/cuándo entrega" + AEO). */}
             {faqs.length ? (
-              <section className="mb-8">
-                <h2 className="font-headline-sm text-headline-sm text-primary mb-4 flex items-center gap-2">
+              <section className="mb-14">
+                <h2 className="ds-h2 mb-4 flex items-center gap-2">
                   <span className="material-symbols-outlined text-link-gold">quiz</span> Preguntas frecuentes sobre {nombre}
                 </h2>
                 <div className="border-y border-outline-variant divide-y divide-outline-variant">

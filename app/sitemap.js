@@ -4,60 +4,108 @@ import { SITE as BASE } from "../lib/constants";
 import { ZONA_INMO_LABEL, BARRIO_CATALOGO, matchBarrioCatalogo } from "../lib/barrios";
 import { mapDesarrollos } from "../lib/catalogo";
 import { proyectosUY, CIUDADES } from "../lib/uruguay";
+import UY from "../data/uruguay.json";
 
-/* Sitemap dinámico: mantiene TODAS las URLs indexadas (preservación SEO).
- * Resiliente: si WP no responde, al menos devuelve las rutas fijas. */
-export default async function sitemap() {
-  const fixed = ["/", "/desarrollos-inmobiliarios/", "/buscar/", "/contacto/", "/sobre-nosotros/", "/novedades/", "/simulador-cuota-cac-pozo/", "/alertas-de-lanzamientos-en-pozo/", "/invertir-desde-el-exterior/", "/corralones-y-materiales-de-construccion-en-caba/", "/videos-de-emprendimientos-en-pozo/", "/desarrolladoras-inmobiliarias-mas-grandes-de-argentina/", "/ranking-desarrolladoras-confiables/", "/desarrolladoras-con-obras-entregadas/", "/desarrolladoras-premiadas/", "/metodologia-sellos-desarrolladoras/", "/ranking-inmobiliarias-confiables/", "/proyectos-en-pozo-de-desarrolladoras-confiables/", "/politica-de-privacidad/", "/terminos-y-condiciones/", "/creditos-y-fuentes/", "/soy-inmobiliaria/", "/precio-departamentos-en-pozo-caba/", "/departamentos-en-pozo-en-cuotas/", "/inmobiliarias-que-venden-proyectos-en-pozo/", "/departamentos-en-pozo-zona-norte/", "/monoambientes-en-pozo/", "/fideicomiso-al-costo/", "/invertir-en-ladrillo/", "/rentabilidad-alquiler-caba-por-barrio/", "/departamentos-en-construccion/", "/credito-hipotecario-para-comprar-en-pozo/", "/prensa/", "/ranking-desarrolladoras-2026/", "/desarrolladoras/amplifica/", "/terrenos/", "/directorio/", ...terrenosSitemap().map((t) => `/terrenos/${t.slug}/`)].map((u) => ({
-    url: BASE + u,
-  }));
+/* Sitemap dividido por sección (auditoría 28/12/2026 → crawl budget):
+ *   /sitemap.xml            → índice (app/sitemap.xml/route.js)
+ *   /sitemap/paginas.xml    → home, hubs, herramientas, rankings, legales
+ *   /sitemap/fichas.xml     → fichas de proyecto (lastmod real de cada ficha)
+ *   /sitemap/barrios.xml    → landings por barrio (catálogo, desarrolladoras, inmobiliarias)
+ *   /sitemap/guias.xml      → guías / notas
+ *   /sitemap/empresas.xml   → perfiles de desarrolladoras e inmobiliarias
+ *   /sitemap/uruguay.xml    → sub-sitio Uruguay
+ * Reglas: sólo URLs 200 + indexables + canonical a sí mismas. Nada con noindex, nada que redirija.
+ * Si cambiás qué es noindex en una plantilla, reflejalo acá. */
 
-  const out = [...fixed];
-  try {
-    const [pages, posts, desa, cats, devs, inmo, inmoExtra] = await Promise.all([getAllPages(), getPosts(5000), getDesarrollos(5000), getCategories(), getDesarrolladoras(), getInmobiliarias(), getInmobiliariasExtra()]);
-    // Páginas de inmobiliarias por barrio (sintéticas, no son páginas WP): zonas con ≥3 inmobiliarias.
-    const zonaCount = {};
-    for (const d of inmo || []) for (const k of String(d.zonasKey || "").split(/\s+/).filter(Boolean)) zonaCount[k] = (zonaCount[k] || 0) + 1;
-    for (const k of Object.keys(zonaCount)) if (zonaCount[k] >= 3 && ZONA_INMO_LABEL[k]) out.push({ url: BASE + `/mejores-inmobiliarias-en-${k}/` });
-    // Landings de catálogo por barrio (/desarrollos-inmobiliarios-en-{barrio}/): ≥3 proyectos.
-    const mappedCat = mapDesarrollos(desa || []);
-    // lastmod real del hub = la ficha más reciente del barrio (no la fecha del build: Google deja de confiar).
-    const _modSlug = {};
-    for (const d of desa || []) _modSlug[d.slug] = d.modified ? new Date(d.modified) : null;
-    for (const k of Object.keys(BARRIO_CATALOGO)) {
-      const enB = mappedCat.filter((i) => matchBarrioCatalogo(i.barrio, k));
-      if (enB.length < 3) continue;
-      const fechas = enB.map((i) => _modSlug[i.slug]).filter((x) => x && !isNaN(x));
-      const entry = { url: BASE + `/desarrollos-inmobiliarios-en-${k}/` };
-      if (fechas.length) entry.lastModified = new Date(Math.max(...fechas.map((x) => x.getTime())));
-      out.push(entry);
-    }
-    for (const p of pages || []) out.push({ url: BASE + rel(p.link) });
-    // Guías fusionadas con 301 (next.config.js): no van al sitemap.
-    const REDIR = new Set(["contrato-de-pozo-en-argentina-clausulas-clave-que-deberias-entender-antes-de-firmar", "precios-de-departamentos-en-pozo-por-barrio-en-caba-2026", "indice-precios-pozo-caba-por-barrio", "8-desarrolladoras-de-departamentos-en-pozo-en-caba-con-proyectos-entregados", "desarrolladoras-de-departamentos-en-pozo-como-evaluarlas-y-reducir-riesgos-al-invertir", "como-elegir-escribano-para-comprar-en-pozo", "mejores-barrios-para-invertir-en-pozo-en-caba-como-elegir-zona-sin-equivocarte", "tendencias-en-departamentos-en-pozo-tipologias-amenities-y-que-se-vende-mas-facil", "estrategia-alquiler-en-pozo-que-tipologia-comprar-y-como-asegurar-demanda", "estrategia-reventa-en-pozo-cuando-entrar-cuando-salir-y-como-maximizar-ganancia", "como-elegir-un-emprendimiento-en-pozo-guia-completa-para-reducir-riesgo"]);
-    for (const p of (posts || []).filter((x) => !REDIR.has(x.slug))) out.push({ url: BASE + `/${p.slug}/`, ...(p.modified ? { lastModified: new Date(p.modified) } : {}) });
-    for (const d of desa || []) out.push({ url: BASE + `/desarrollos-inmobiliarios/${d.slug}/`, ...(d.modified ? { lastModified: new Date(d.modified) } : {}) });
-    for (const c of cats || []) if (c.slug && c.slug !== "uncategorized" && (c.count || 0) > 0) out.push({ url: BASE + `/category/${c.slug}/` });
-    // Landings de desarrolladora: TODAS (cada dev tiene su perfil, con o sin proyectos cargados).
-    for (const d of devs || []) if (d.slug) out.push({ url: BASE + `/desarrolladoras/${d.slug}/` });
-    // Landings de inmobiliaria: solo las que tienen proyectos comercializados cargados (evita thin content).
-    // Se valida con la misma función que usa la página: si sus proyectos quedaron ocultos (bajas, <6 fotos)
-    // la landing da 404 y no debe ir al sitemap (QA nov-2026: 6 URLs 404 en el sitemap).
-    const candInmo = [...(inmo || []).filter((d) => d.slug && d.landeable), ...(inmoExtra || []).filter((d) => d.slug && d.landeable && (d.proyectosSlug || []).length >= 2)];
-    const vistos = new Set();
-    const publicados = new Set((desa || []).map((x) => x.slug));
-    for (const d of candInmo) {
-      if (vistos.has(d.slug)) continue; vistos.add(d.slug);
-      const ok = (d.proyectosSlug || []).some((s) => publicados.has(s));
-      if (ok) out.push({ url: BASE + `/inmobiliaria/${d.slug}/` });
-    }
-  } catch (e) {
-    // WP no disponible en build: devolvemos al menos las rutas fijas
+export const SECCIONES = ["paginas", "fichas", "barrios", "guias", "empresas", "uruguay"];
+
+export async function generateSitemaps() {
+  return SECCIONES.map((id) => ({ id }));
+}
+
+const d = (x) => { const t = x ? new Date(x) : null; return t && !isNaN(t) ? t : undefined; };
+const e = (u, lastModified) => (lastModified ? { url: BASE + u, lastModified } : { url: BASE + u });
+
+// Guías fusionadas con 301 (next.config.js): no van al sitemap.
+const REDIR = new Set(["contrato-de-pozo-en-argentina-clausulas-clave-que-deberias-entender-antes-de-firmar", "precios-de-departamentos-en-pozo-por-barrio-en-caba-2026", "indice-precios-pozo-caba-por-barrio", "8-desarrolladoras-de-departamentos-en-pozo-en-caba-con-proyectos-entregados", "desarrolladoras-de-departamentos-en-pozo-como-evaluarlas-y-reducir-riesgos-al-invertir", "como-elegir-escribano-para-comprar-en-pozo", "mejores-barrios-para-invertir-en-pozo-en-caba-como-elegir-zona-sin-equivocarte", "tendencias-en-departamentos-en-pozo-tipologias-amenities-y-que-se-vende-mas-facil", "estrategia-alquiler-en-pozo-que-tipologia-comprar-y-como-asegurar-demanda", "estrategia-reventa-en-pozo-cuando-entrar-cuando-salir-y-como-maximizar-ganancia", "como-elegir-un-emprendimiento-en-pozo-guia-completa-para-reducir-riesgo"]);
+
+const FIJAS = ["/", "/desarrollos-inmobiliarios/", "/buscar/", "/contacto/", "/sobre-nosotros/", "/novedades/", "/simulador-cuota-cac-pozo/", "/alertas-de-lanzamientos-en-pozo/", "/invertir-desde-el-exterior/", "/corralones-y-materiales-de-construccion-en-caba/", "/videos-de-emprendimientos-en-pozo/", "/desarrolladoras-inmobiliarias-mas-grandes-de-argentina/", "/ranking-desarrolladoras-confiables/", "/desarrolladoras-con-obras-entregadas/", "/desarrolladoras-premiadas/", "/metodologia-sellos-desarrolladoras/", "/ranking-inmobiliarias-confiables/", "/proyectos-en-pozo-de-desarrolladoras-confiables/", "/politica-de-privacidad/", "/terminos-y-condiciones/", "/creditos-y-fuentes/", "/soy-inmobiliaria/", "/soy-desarrolladora/", "/publica-tu-proyecto/", "/precio-departamentos-en-pozo-caba/", "/departamentos-en-pozo-en-cuotas/", "/inmobiliarias-que-venden-proyectos-en-pozo/", "/departamentos-en-pozo-zona-norte/", "/monoambientes-en-pozo/", "/fideicomiso-al-costo/", "/invertir-en-ladrillo/", "/rentabilidad-alquiler-caba-por-barrio/", "/departamentos-en-construccion/", "/credito-hipotecario-para-comprar-en-pozo/", "/prensa/", "/ranking-desarrolladoras-2026/", "/desarrolladoras/amplifica/", "/terrenos/", "/directorio/", "/anunciantes/"];
+
+async function seccion(id) {
+  const out = [];
+  if (id === "paginas") {
+    for (const u of FIJAS) out.push(e(u));
+    for (const t of terrenosSitemap()) out.push(e(`/terrenos/${t.slug}/`));
+    try {
+      for (const p of (await getAllPages()) || []) out.push(e(rel(p.link)));
+      for (const c of (await getCategories()) || []) if (c.slug && c.slug !== "uncategorized" && (c.count || 0) > 0) out.push(e(`/category/${c.slug}/`));
+    } catch {}
+    return out;
   }
-  // Sección Uruguay (catálogo propio, data/uruguay.json).
-  for (const u of ["/uruguay/", "/uruguay/vivienda-promovida/", "/uruguay/como-comprar-siendo-argentino/", ...Object.keys(CIUDADES).map((c) => `/uruguay/${c}/`)]) out.push({ url: BASE + u });
-  for (const p of proyectosUY()) out.push({ url: BASE + `/uruguay/proyecto/${p.slug}/` });
-  // dedupe por url
+  if (id === "fichas") {
+    try { for (const x of (await getDesarrollos(5000)) || []) out.push(e(`/desarrollos-inmobiliarios/${x.slug}/`, d(x.modified))); } catch {}
+    return out;
+  }
+  if (id === "guias") {
+    try { for (const p of ((await getPosts(5000)) || []).filter((x) => !REDIR.has(x.slug))) out.push(e(`/${p.slug}/`, d(p.modified))); } catch {}
+    return out;
+  }
+  if (id === "barrios") {
+    try {
+      const [desa, inmo] = await Promise.all([getDesarrollos(5000), getInmobiliarias()]);
+      const mapped = mapDesarrollos(desa || []);
+      const mod = {};
+      for (const x of desa || []) mod[x.slug] = d(x.modified);
+      // Catálogo por barrio: ≥3 proyectos (misma regla que generateStaticParams de app/[slug]).
+      for (const k of Object.keys(BARRIO_CATALOGO)) {
+        const enB = mapped.filter((i) => matchBarrioCatalogo(i.barrio, k));
+        if (enB.length < 3) continue;
+        const f = enB.map((i) => mod[i.slug]).filter(Boolean);
+        out.push(e(`/desarrollos-inmobiliarios-en-${k}/`, f.length ? new Date(Math.max(...f.map((x) => x.getTime()))) : undefined));
+      }
+      // Inmobiliarias por barrio: zonas con ≥3 inmobiliarias.
+      const zc = {};
+      for (const x of inmo || []) for (const k of String(x.zonasKey || "").split(/\s+/).filter(Boolean)) zc[k] = (zc[k] || 0) + 1;
+      for (const k of Object.keys(zc)) if (zc[k] >= 3 && ZONA_INMO_LABEL[k]) out.push(e(`/mejores-inmobiliarias-en-${k}/`));
+    } catch {}
+    return out;
+  }
+  if (id === "empresas") {
+    try {
+      const [desa, devs, inmo, inmoExtra] = await Promise.all([getDesarrollos(5000), getDesarrolladoras(), getInmobiliarias(), getInmobiliariasExtra()]);
+      const pub = new Set((desa || []).map((x) => x.slug));
+      const mod = {};
+      for (const x of desa || []) mod[x.slug] = d(x.modified);
+      const ultimo = (slugs) => { const f = (slugs || []).map((s) => mod[s]).filter(Boolean); return f.length ? new Date(Math.max(...f.map((x) => x.getTime()))) : undefined; };
+      for (const x of devs || []) if (x.slug) out.push(e(`/desarrolladoras/${x.slug}/`, ultimo(x.proyectosSlug)));
+      // Inmobiliarias: la landing es noindex si es "sintética" (extra) con <2 proyectos publicados
+      // (app/inmobiliaria/[slug]/page.jsx). Antes se contaban proyectos cargados, no publicados → 5 noindex en el sitemap.
+      const vistos = new Set();
+      const cands = [
+        ...(inmo || []).filter((x) => x.slug && x.landeable).map((x) => ({ x, min: 1 })),
+        ...(inmoExtra || []).filter((x) => x.slug && x.landeable).map((x) => ({ x, min: 2 })),
+      ];
+      for (const { x, min } of cands) {
+        if (vistos.has(x.slug)) continue;
+        const n = (x.proyectosSlug || []).filter((s) => pub.has(s)).length;
+        if (n < min) continue;
+        vistos.add(x.slug);
+        out.push(e(`/inmobiliaria/${x.slug}/`, ultimo(x.proyectosSlug)));
+      }
+    } catch {}
+    return out;
+  }
+  if (id === "uruguay") {
+    const act = d(UY && UY.actualizado);
+    for (const u of ["/uruguay/", "/uruguay/vivienda-promovida/", "/uruguay/como-comprar-siendo-argentino/", ...Object.keys(CIUDADES).map((c) => `/uruguay/${c}/`)]) out.push(e(u, act));
+    for (const p of proyectosUY()) out.push(e(`/uruguay/proyecto/${p.slug}/`, act));
+    return out;
+  }
+  return out;
+}
+
+export default async function sitemap({ id }) {
+  const out = await seccion(id);
   const seen = new Set();
   return out.filter((x) => (seen.has(x.url) ? false : seen.add(x.url)));
 }

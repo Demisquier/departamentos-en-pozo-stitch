@@ -21,7 +21,7 @@ export default async function ProyectosDestacados({ titulo = "Proyectos en pozo 
         <h2 className="font-headline-sm text-headline-sm text-primary">{titulo}</h2>
         <Link href={verMas} className="text-secondary text-[14px] font-medium hover:underline whitespace-nowrap">Ver todos →</Link>
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 not-prose">
+      <div className="ds-grid not-prose">
         {top.map((i) => (
           <ProjectCard key={i.slug} slug={i.slug} nombre={i.nombre} barrio={i.barrio} direccion={i.direccion} precioDesde={i.precioDesde} precioM2={i.precioM2} img={i.imagen} etapa={i.etapa} ambientes={i.ambientes} entrega={i.entrega} desarrolladora={i.desarrolladora} sellos={i.sellos} destacado={!!(i.sellos && i.sellos.length)} />
         ))}

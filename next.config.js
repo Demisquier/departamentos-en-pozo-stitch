@@ -5,9 +5,29 @@
  *    así que el array está listo para sumar redirects 301 si algo se renombra.
  *  - images.remotePatterns: permite servir las imágenes que hoy viven en tu WordPress.
  */
+// CSP en modo REPORT-ONLY: no bloquea nada, sólo reporta a /api/csp-report/ lo que quedaría afuera.
+// Después de ~2 semanas sin reportes legítimos se pasa a "Content-Security-Policy" (enforce).
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://unpkg.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://va.vercel-scripts.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https:",
+  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://formsubmit.co https://script.google.com https://script.googleusercontent.com https://googleads.g.doubleclick.net https://www.google.com https://vitals.vercel-insights.com",
+  "frame-src 'self' https://maps.google.com https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com https://td.doubleclick.net https://www.googletagmanager.com",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "form-action 'self' https://formsubmit.co",
+  "object-src 'none'",
+  "upgrade-insecure-requests",
+  "report-uri /api/csp-report/",
+].join("; ");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
+  poweredByHeader: false, // no anunciar "X-Powered-By: Next.js"
   // output:'export' => genera HTML estático abrible sin servidor (para preview local).
   // En Vercel se puede quitar para usar ISR/SSR. Controlado por env EXPORT=1.
   ...(process.env.EXPORT ? { output: "export" } : {}),
@@ -32,6 +52,9 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+          { key: "Content-Security-Policy-Report-Only", value: CSP },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+          { key: "X-DNS-Prefetch-Control", value: "on" },
         ],
       },
       // Reportes y panel privados: nunca indexar, no cachear, no filtrar el token por Referer.

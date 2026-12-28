@@ -42,10 +42,10 @@ function Kpis({ t, p, ok }) {
   const items = [
     ["Impresiones", n(t.imp), t.imp, p.imp, "veces que tu tarjeta se vio en un listado"],
     ["Visitas a ficha", n(t.vis), t.vis, p.vis, "aperturas de tus fichas"],
-    ["CTR", fp(t.ctr), t.ctr || 0, p.ctr || 0, "visitas ÷ impresiones"],
+    ["Entran a la ficha", fp(t.ctr), t.ctr || 0, p.ctr || 0, "de cada 100 que la vieron en un listado"],
     ["WhatsApp", n(t.wa), t.wa, p.wa, "clics al WhatsApp"],
     ["Leads", n(t.leads), t.leads, p.leads, "formularios y chat"],
-    ["Conversión", fp(t.cr), t.cr || 0, p.cr || 0, "(leads + WhatsApp) ÷ visitas"],
+    ["Te contactan", fp(t.cr), t.cr || 0, p.cr || 0, "de cada 100 visitas a tus fichas"],
   ];
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -87,6 +87,33 @@ function Comparado({ label, tuyo, mediana }) {
   );
 }
 
+
+const MAIL = "contacto@departamentosenpozo.com.ar";
+const mailMaterial = (nombre) => `mailto:${MAIL}?subject=${encodeURIComponent("Material para " + nombre)}&body=${encodeURIComponent(`Hola, para mejorar la ficha de ${nombre} les comparto:\n\nLink a carpeta (Drive / WeTransfer) con fotos, renders, video o brochure: `)}`;
+function Oportunidades({ items, ir, titulo = "Oportunidades de mejora", conProyecto = true }) {
+  if (!items || !items.length) return null;
+  return (
+    <Card className="border-amber-200">
+      <H sub="Con tus datos reales. Si nos mandás lo que falta, lo cargamos en 48 h hábiles.">{titulo}</H>
+      <ol className="space-y-3">
+        {items.map((o, i) => (
+          <li key={(o.slug || "") + o.k} className="flex gap-3">
+            <span className="shrink-0 w-6 h-6 rounded-full text-[12px] font-bold flex items-center justify-center text-white" style={{ background: GOLD }} aria-hidden="true">{i + 1}</span>
+            <div className="min-w-0">
+              <p className="text-[14px] font-semibold" style={{ color: NAVY }}>{conProyecto && o.nombre ? <span>{o.nombre}: </span> : null}{o.t}</p>
+              <p className="text-[13px] text-slate-600">{o.d}{" "}
+                {o.cta === "material"
+                  ? <a href={mailMaterial(o.nombre || "mi proyecto")} className="font-semibold underline whitespace-nowrap" style={{ color: NAVY }}>Enviar material →</a>
+                  : <button type="button" onClick={() => ir("actualizar")} className="font-semibold underline whitespace-nowrap" style={{ color: NAVY }}>Corregir dato →</button>}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Card>
+  );
+}
+
 function Resumen({ d, ir }) {
   const top = [...d.proyectos].sort((a, b) => (b.leads + b.wa) - (a.leads + a.wa) || b.vis - a.vis).filter((p) => p.vis > 0).slice(0, 3);
   return (
@@ -96,31 +123,19 @@ function Resumen({ d, ir }) {
           <b>Activá la insignia “Datos verificados”.</b> Confirmá que tus datos están correctos y tus fichas la muestran 6 meses. <span className="underline">Ir a Actualizar datos →</span>
         </button>
       )}
+      <Oportunidades items={d.oportunidades} ir={ir} />
       {!d.metricasOk && <p className="rounded-lg bg-amber-50 border border-amber-200 px-4 py-2 text-[13px] text-amber-900">Las métricas no están disponibles en este momento. La calidad de contenido y la actualización de datos funcionan igual.</p>}
       <Kpis t={d.total} p={d.totalPrev} ok={d.prevOk} />
       <div className="grid md:grid-cols-2 gap-4">
         <Card><H sub="Cuántos de los que te ven terminan contactándote">Embudo</H><Embudo t={d.total} /></Card>
         <Card>
-          <H sub="Referencia: todos los proyectos en pozo del sitio en el mismo período (CTR mediano, conversión promedio)">Cómo estás vs el mercado</H>
-          <Comparado label="CTR (abren tu ficha)" tuyo={d.total.ctr} mediana={d.sitioBench.ctr} />
-          <Comparado label="Conversión (te contactan)" tuyo={d.total.cr} mediana={d.sitioBench.cr} />
+          <H sub="Comparado con todos los proyectos en pozo del sitio, en el mismo período">Cómo estás vs el mercado</H>
+          <Comparado label="De cada 100 que te ven, entran" tuyo={d.total.ctr} mediana={d.sitioBench.ctr} />
+          <Comparado label="De cada 100 visitas, te contactan" tuyo={d.total.cr} mediana={d.sitioBench.cr} />
           <div className="flex items-center justify-between pt-2 text-[13px]"><span className="text-slate-600">Calidad promedio de tus fichas</span><button type="button" onClick={() => ir("calidad")} className="font-semibold underline" style={{ color: scoreColor(d.calidadEmpresa) }}>{d.calidadEmpresa}/100</button></div>
         </Card>
       </div>
       <Card><H sub="Barras azules: días con al menos un contacto">Visitas por día</H><Barras serie={d.serie} /></Card>
-      {d.recs.length > 0 && (
-        <Card>
-          <H sub="Generadas automáticamente con tus datos">Qué mejorar esta semana</H>
-          <ol className="space-y-3">
-            {d.recs.map((r, i) => (
-              <li key={i} className="flex gap-3">
-                <span className="shrink-0 w-6 h-6 rounded-full text-[12px] font-bold flex items-center justify-center text-white" style={{ background: GOLD }}>{i + 1}</span>
-                <div><p className="text-[14px] font-semibold" style={{ color: NAVY }}>{r.t}</p><p className="text-[13px] text-slate-600">{r.d} <button type="button" onClick={() => ir(r.tab)} className="underline" style={{ color: NAVY }}>Ver →</button></p></div>
-              </li>
-            ))}
-          </ol>
-        </Card>
-      )}
       {top.length > 0 && (
         <div>
           <H>Tus proyectos con más tracción</H>
@@ -142,6 +157,7 @@ function DetalleProyecto({ p, ir, prevOk }) {
   const items = [["Impresiones", p.imp, p.prev.imp], ["Visitas", p.vis, p.prev.vis], ["WhatsApp", p.wa, p.prev.wa], ["Leads", p.leads, p.prev.leads]];
   return (
     <div className="bg-slate-50 border-t border-slate-200 p-4 space-y-4">
+      {p.oportunidades && p.oportunidades.length > 0 && <Oportunidades items={p.oportunidades.map((o) => ({ ...o, nombre: p.nombre }))} ir={ir} titulo="Qué mejorar en este proyecto" conProyecto={false} />}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
         {items.map(([k, v, pr]) => <div key={k} className="rounded-lg bg-white border border-slate-200 p-2.5"><p className="text-[11px] uppercase tracking-wide text-slate-500">{k}</p><p className="text-[18px] font-semibold" style={{ color: NAVY }}>{n(v)}</p><Delta cur={v} prev={pr} ok={prevOk} /></div>)}
       </div>
@@ -149,8 +165,8 @@ function DetalleProyecto({ p, ir, prevOk }) {
         <div><p className="text-[12px] font-semibold text-slate-600 mb-1">Visitas por día</p><Barras serie={p.serie} alto="h-20" /></div>
         <div className="text-[13px]">
           {p.bench.insuficiente ? <p className="py-2 border-b border-slate-100 text-[12px] text-slate-500">Comparación con {p.barrioTop || "el barrio"}: todavía hay pocos proyectos con datos ({p.bench.n}) para que sea confiable.</p> : <>
-          <Comparado label={`CTR vs mediana de ${p.barrioTop || "el barrio"}`} tuyo={p.ctr} mediana={p.bench.ctr} />
-          <Comparado label="Conversión vs promedio del barrio" tuyo={p.cr} mediana={p.bench.cr} /></>}
+          <Comparado label={`Entran a la ficha (vs ${p.barrioTop || "el barrio"})`} tuyo={p.ctr} mediana={p.bench.ctr} />
+          <Comparado label="Te contactan (vs el barrio)" tuyo={p.cr} mediana={p.bench.cr} /></>}
           <div className="flex justify-between py-2 border-b border-slate-100"><span className="text-slate-600">Posición por visitas en {p.barrioTop || "el barrio"}</span><b style={{ color: NAVY }}>{p.ranking ? `#${p.ranking.pos} de ${p.ranking.de}` : "—"}</b></div>
           <div className="flex justify-between py-2"><span className="text-slate-600">Calidad del contenido</span><button type="button" onClick={() => ir("calidad", p.slug)} className="font-semibold underline" style={{ color: scoreColor(p.calidad.score) }}>{p.calidad.score}/100</button></div>
           <a href={`/desarrollos-inmobiliarios/${p.slug}/`} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-[13px] underline" style={{ color: NAVY }}>Ver la ficha pública ↗</a>
@@ -167,7 +183,7 @@ function Proyectos({ d, abierto, setAbierto, ir }) {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-2 mb-3 text-[13px]"><span className="text-slate-500">Ordenar por:</span>
-        {[["contactos", "Contactos"], ["vis", "Visitas"], ["imp", "Impresiones"], ["ctr", "CTR"], ["calidad", "Calidad"]].map(([k, l]) => <button key={k} type="button" aria-pressed={orden === k} onClick={() => setOrden(k)} className={`px-3 py-1 rounded-full border ${orden === k ? "text-white" : "border-slate-300"}`} style={orden === k ? { background: NAVY, borderColor: NAVY } : { color: NAVY }}>{l}</button>)}
+        {[["contactos", "Contactos"], ["vis", "Visitas"], ["imp", "Impresiones"], ["ctr", "% que entra"], ["calidad", "Calidad"]].map(([k, l]) => <button key={k} type="button" aria-pressed={orden === k} onClick={() => setOrden(k)} className={`px-3 py-1 rounded-full border ${orden === k ? "text-white" : "border-slate-300"}`} style={orden === k ? { background: NAVY, borderColor: NAVY } : { color: NAVY }}>{l}</button>)}
       </div>
       <ul className="rounded-xl border border-slate-200 bg-white divide-y divide-slate-200 overflow-hidden">
         {rows.map((p) => {
@@ -177,7 +193,7 @@ function Proyectos({ d, abierto, setAbierto, ir }) {
               <button type="button" aria-expanded={open} aria-controls={`d-${p.slug}`} onClick={() => setAbierto(open ? null : p.slug)} className="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset">
                 <span className="flex-1 min-w-0"><span className="block font-semibold text-[14px] truncate" style={{ color: NAVY }}>{p.nombre}</span><span className="block text-[12px] text-slate-500">{p.barrio}{p.precioLabel ? ` · ${p.precioLabel}` : ""}</span></span>
                 <span className="hidden md:grid grid-cols-5 gap-4 text-[12px] text-right text-slate-600 w-[380px]">
-                  <span><b className="block text-[14px]" style={{ color: NAVY }}>{n(p.imp)}</b>impr.</span><span><b className="block text-[14px]" style={{ color: NAVY }}>{n(p.vis)}</b>visitas</span><span><b className="block text-[14px]" style={{ color: NAVY }}>{fp(p.ctr)}</b>CTR</span><span><b className="block text-[14px]" style={{ color: NAVY }}>{n(p.leads + p.wa)}</b>contactos</span><span><b className="block text-[14px]" style={{ color: scoreColor(p.calidad.score) }}>{p.calidad.score}</b>calidad</span>
+                  <span><b className="block text-[14px]" style={{ color: NAVY }}>{n(p.imp)}</b>impr.</span><span><b className="block text-[14px]" style={{ color: NAVY }}>{n(p.vis)}</b>visitas</span><span><b className="block text-[14px]" style={{ color: NAVY }}>{fp(p.ctr)}</b>entra</span><span><b className="block text-[14px]" style={{ color: NAVY }}>{n(p.leads + p.wa)}</b>contactos</span><span><b className="block text-[14px]" style={{ color: scoreColor(p.calidad.score) }}>{p.calidad.score}</b>calidad</span>
                 </span>
                 <span className="md:hidden text-[12px] text-slate-600 text-right">{n(p.vis)} vis · {n(p.leads + p.wa)} cont.</span>
                 <span aria-hidden="true" className="text-slate-400">{open ? "▴" : "▾"}</span>
@@ -187,7 +203,7 @@ function Proyectos({ d, abierto, setAbierto, ir }) {
           );
         })}
       </ul>
-      <p className="text-[12px] text-slate-500 mt-3">Referencias por barrio sobre todos los proyectos en pozo del sitio: CTR mediano (fichas con ≥20 impresiones) y conversión promedio (barrios con ≥30 visitas).</p>
+      <p className="text-[12px] text-slate-500 mt-3">“% que entra”: de cada 100 personas que vieron el proyecto en un listado, cuántas abrieron la ficha. La comparación con el barrio se muestra sólo si hay al menos 5 proyectos con datos.</p>
     </div>
   );
 }
@@ -277,7 +293,7 @@ export default function ReporteTabs({ data: d, slug, t, vence }) {
             <div className="rounded-xl p-5 md:p-7 -m-4 md:-m-5" style={{ background: NAVY }}>
               <p className="text-[11px] uppercase tracking-[0.2em] font-semibold" style={{ color: "#E6C77E" }}>Amplificá tus leads</p>
               <h2 className="text-[24px] font-semibold mt-1">Multiplicá los {n(contactos)} contactos de este período con campañas en Meta y Google</h2>
-              <p className="text-[14px] text-white/80 mt-2 max-w-2xl">Armamos audiencias, keywords por barrio y tipología, copies y creatividades desde tus fichas. Los leads te llegan directo con el origen marcado y te mandamos un reporte mensual con costo por lead y calidad. La pauta la pagás en tu propia cuenta publicitaria.</p>
+              <p className="text-[14px] text-white/80 mt-2 max-w-2xl">Armamos audiencias, keywords por barrio y tipología, copies y creatividades desde tus fichas. Los leads te llegan directo con el origen marcado y te mandamos un reporte mensual con costo por lead y calidad. Corre desde nuestra cuenta: no tenés que configurar nada.</p>
               <a href={`/desarrolladoras/amplifica/?e=${slug}&utm_source=panel&utm_medium=web&utm_campaign=reporte`} className="inline-block mt-4 rounded-lg px-5 py-2.5 text-[14px] font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-white" style={{ background: GOLD, color: NAVY }}>Ver cómo funciona y pedir propuesta →</a>
             </div>
           </Card>

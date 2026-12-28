@@ -10,6 +10,7 @@ import { hasKey, loadCatalogo, prefiltrarHits, lineaProyecto, cardFrom, dedupeBy
 import { guardarAlertaServer } from "../../../lib/alertaServer";
 import { landingDeBarrio, BARRIO_CATALOGO } from "../../../lib/barrios";
 import { SITE } from "../../../lib/wp";
+import { rateLimit } from "../../../lib/seguridad";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -34,9 +35,13 @@ export async function GET() {
 }
 
 export async function POST(req) {
+  // Protección de costo OpenAI: 12 mensajes/min y 80/hora por IP.
+  if ((await rateLimit(req, "chat-m", { limit: 12, windowMs: 60000 })) || (await rateLimit(req, "chat-h", { limit: 80, windowMs: 3600000 }))) {
+    return Response.json({ reply: "Estás enviando muchos mensajes seguidos. Esperá un minuto y seguimos.", sugeridos: [] }, { status: 429 });
+  }
   let body;
   try { body = await req.json(); } catch { body = {}; }
-  const messages = Array.isArray(body?.messages) ? body.messages : [];
+  const messages = (Array.isArray(body?.messages) ? body.messages : []).slice(-20).map((m) => ({ role: m?.role === "assistant" ? "assistant" : "user", content: String(m?.content || "").slice(0, 2000) }));
   const proyecto = (body?.proyecto || "").toString().slice(0, 120);
 
   if (!hasKey()) {

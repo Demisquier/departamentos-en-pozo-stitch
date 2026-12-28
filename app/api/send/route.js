@@ -12,12 +12,14 @@ import { urlBaja } from "../../../lib/emailBaja";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+import { safeEqual, cleanHeader, isEmail } from "../../../lib/seguridad";
+
 export async function POST(req) {
   let b;
   try { b = await req.json(); } catch { return Response.json({ ok: false, error: "bad_request" }, { status: 400 }); }
 
   // Auth: solo quien tenga el secreto (el Apps Script) puede disparar envíos.
-  if (!process.env.MAIL_SECRET || b.secret !== process.env.MAIL_SECRET) {
+  if (!process.env.MAIL_SECRET || !safeEqual(b.secret, process.env.MAIL_SECRET)) {
     return Response.json({ ok: false, error: "unauthorized" }, { status: 401 });
   }
 
@@ -31,7 +33,7 @@ export async function POST(req) {
   try {
     const r = await sendMail({
       to,
-      subject: b.subject || "",
+      subject: cleanHeader(b.subject || "", 250),
       html: b.html || "",
       text: b.text || "",
       replyTo: b.replyTo,
@@ -41,6 +43,6 @@ export async function POST(req) {
     });
     return Response.json({ ok: true, id: r.id || null, unsubscribe: unsubscribe || null });
   } catch (e) {
-    return Response.json({ ok: false, error: "send_failed", detail: String((e && e.message) || e) }, { status: 502 });
+    return Response.json({ ok: false, error: "send_failed" }, { status: 502 });
   }
 }

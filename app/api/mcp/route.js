@@ -6,6 +6,7 @@
 //  - widget de tarjetas (MCP Apps: resource ui:// con mimeType text/html;profile=mcp-app);
 //  - request_contact (lead) con datos mínimos, side effect explícito y dedupe.
 import { getDesarrollos } from "../../../lib/wp";
+import { rateLimit, isEmail } from "../../../lib/seguridad";
 import { mapDesarrollos } from "../../../lib/catalogo";
 
 export const runtime = "nodejs";
@@ -380,13 +381,16 @@ async function callTool(rawName, args, req) {
     return { structuredContent: out, content: [{ type: "text", text: projects.length ? `Mostrando ${projects.length} proyecto(s): ${projects.map((p) => p.nombre).join(", ")}.` : "No se encontraron esos proyectos." }] };
   }
   if (name === "request_contact") {
+    // Única tool con efecto (envía un lead). Tope por IP de origen: las llamadas de ChatGPT salen de IPs
+    // compartidas de OpenAI, por eso el límite es holgado; el dedupe 24 h por contacto+proyecto sigue abajo.
+    if (await rateLimit(req, "mcp-contact", { limit: 30, windowMs: 3600000 })) return fail({ ok: false, mensaje: "Demasiadas solicitudes de contacto en poco tiempo. Probá más tarde desde la ficha del proyecto." });
     const a = args || {};
     const slug = String(a.project_id || a.proyecto_slug || "").trim();
     const email = String(a.email || "").trim().slice(0, 120);
     const whatsapp = String(a.whatsapp || "").replace(/[^\d+ ]/g, "").trim().slice(0, 25);
     const nombre = String(a.name || a.nombre || "").trim().slice(0, 60);
     if (!email && !whatsapp) return fail({ ok: false, mensaje: "Falta un email o WhatsApp para que te contacten." });
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail({ ok: false, mensaje: "El email no parece válido." });
+    if (email && !isEmail(email)) return fail({ ok: false, mensaje: "El email no parece válido." });
     const m = mapped.find((x) => x.slug === slug);
     if (!m) return fail({ ok: false, mensaje: "No encontré ese proyecto en el catálogo." });
     const key = `${(email || whatsapp).toLowerCase()}|${slug}`;
@@ -453,12 +457,14 @@ export async function GET() {
 }
 
 export async function POST(req) {
+  // Tope general (lectura del catálogo): 240 req/min por IP; evita scraping masivo y costo de cómputo.
+  if (await rateLimit(req, "mcp", { limit: 240, windowMs: 60000 })) return new Response(JSON.stringify(rpcError(null, -32000, "Rate limited")), { status: 429, headers: { "Content-Type": "application/json", "Retry-After": "60", ...CORS } });
   let body;
   try { body = await req.json(); } catch { return new Response(JSON.stringify(rpcError(null, -32700, "Parse error")), { status: 400, headers: { "Content-Type": "application/json", ...CORS } }); }
   try {
     if (Array.isArray(body)) {
       const out = [];
-      for (const m of body) { const r = await handleRpc(m, req); if (r) out.push(r); }
+      for (const m of body.slice(0, 10)) { const r = await handleRpc(m, req); if (r) out.push(r); }
       return new Response(JSON.stringify(out), { status: 200, headers: { "Content-Type": "application/json", ...CORS } });
     }
     const r = await handleRpc(body, req);

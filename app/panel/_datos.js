@@ -5,6 +5,7 @@ import { leerMetricas, leerSerie, leerFilas, empresaDe, empresaSlug, hoyAR } fro
 import { tokenNuevo, esElegible } from "../../lib/panelAcceso";
 import { calidadFicha } from "../../lib/calidadFicha";
 import { verificacionDeEmpresa } from "../../lib/verificados";
+import { oportunidadesProyecto, oportunidadesEmpresa } from "../../lib/oportunidades";
 
 // Amplificá oculto en reportes y mails hasta validar el flujo completo (env AMPLIFICA_EN_MAIL=true lo muestra).
 export const amplificaVisible = () => process.env.AMPLIFICA_EN_MAIL === "true";
@@ -115,6 +116,7 @@ export async function cargarEmpresa(slugEmp, dias) {
       bench: barrioOk ? { ctr: medCTR(enBarrio), cr: medCR(enBarrio), n: enBarrio.length } : { ctr: null, cr: null, n: enBarrio.length, insuficiente: true },
       ranking: barrioOk && pos >= 0 && cur.vis > 0 ? { pos: pos + 1, de: ord.length } : null,
       calidad: q, serie: seriePorSlug.has(it.slug) ? aSerie(seriePorSlug.get(it.slug)) : null };
+    try { r.oportunidades = oportunidadesProyecto(r, node, it); } catch (e) { r.oportunidades = []; }
     return r;
   });
   const total = sumar(proyectos), totalPrev = sumar(proyectos.map((p) => ({ ...p.prev })));
@@ -136,5 +138,5 @@ export async function cargarEmpresa(slugEmp, dias) {
   const prevOk = metricasOk && previo.size > 0 && !!primerDia && primerDia <= hoyAR(-(2 * dias - 3));
   const actualizado = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 16).replace("T", " ") + " (hora AR)";
   return { nombre, desde, hasta, pDesde, pHasta, dias, metricasOk, prevOk, actualizado, amplifica: amplificaVisible(), total, totalPrev, serie: aSerie(serie), proyectos, sitioBench,
-    calidadEmpresa, verificada: verif ? verif.fecha : "", recs: recs.slice(0, 3) };
+    calidadEmpresa, verificada: verif ? verif.fecha : "", recs: recs.slice(0, 3), oportunidades: oportunidadesEmpresa(proyectos) };
 }

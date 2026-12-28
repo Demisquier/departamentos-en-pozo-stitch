@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import BuscadorUY from "./BuscadorUY";
 import Container from "../_ui/Container";
+import { PageHeader } from "../_ui/ds";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import { GridUY, NavUY, AvisoUY } from "./_ui";
@@ -30,41 +31,41 @@ export default function UruguayHub() {
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
   return (
-    <Container as="main" className="py-10 md:py-14">
+    <main>
       <JsonLd data={schema} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">Invertir en Uruguay</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Departamentos en pozo en Uruguay</h1>
-      <div className="mt-5 border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl max-w-3xl leading-relaxed">
-        Relevamos <b>{s.n} proyectos en pozo y en construcción</b> en Montevideo, Punta del Este y Ciudad de la Costa, {s.vp} de ellos bajo <Link className="underline" href="/uruguay/vivienda-promovida/">Vivienda Promovida</Link>. {s.min ? <>El precio de entrada más bajo publicado es <b>{usd(s.min)}</b>. </> : null}Datos tomados de la web de cada desarrolladora, con contacto directo y sin intermediarios.
-      </div>
-      
-
-      <h2 className="font-headline-sm text-headline-sm text-primary mt-8 mb-3">Buscá tu proyecto en Uruguay</h2>
+      <PageHeader
+        breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Uruguay" }]}
+        eyebrow="Invertir en Uruguay"
+        title="Departamentos en pozo en Uruguay"
+        lead={<>Relevamos <strong className="text-primary font-medium">{s.n} proyectos en pozo y en construcción</strong> en Montevideo, Punta del Este y Ciudad de la Costa, {s.vp} de ellos bajo <Link className="ds-link" href="/uruguay/vivienda-promovida/">Vivienda Promovida</Link>. {s.min ? <>El precio de entrada más bajo publicado es <strong className="text-primary font-medium">{usd(s.min)}</strong>. </> : null}Datos tomados de la web de cada desarrolladora, con contacto directo y sin intermediarios.</>}
+      />
+    <Container className="py-12 md:py-16">
+      <h2 className="ds-h2 mb-6">Buscá tu proyecto en Uruguay</h2>
       <Suspense fallback={<GridUY items={todos} />}>
         <BuscadorUY items={paraBuscador(todos)} />
       </Suspense>
 
-      <h2 className="font-headline-sm text-headline-sm text-primary mt-12 mb-4">Explorá por ciudad</h2>
-      <div className="grid md:grid-cols-3 gap-4 mb-4">
+      <h2 className="ds-h2 mt-24 mb-8">Explorá por ciudad</h2>
+      <div className="grid md:grid-cols-3 gap-6 mb-4">
         {Object.entries(CIUDADES).map(([k, c]) => {
           const st = stats(porCiudad(k));
           return (
-            <Link key={k} href={`/uruguay/${k}/`} className="rounded-xl border border-outline-variant p-5 hover:border-primary">
-              <h2 className="font-semibold text-primary text-[18px]">{c.label}</h2>
-              <p className="text-on-surface-variant text-[14px] mt-1">{st.n} proyectos{st.min ? " · desde " + usd(st.min) : ""}</p>
+            <Link key={k} href={`/uruguay/${k}/`} className="ds-card p-6 md:p-7">
+              <h3 className="ds-card__title">{c.label}</h3>
+              <p className="text-on-surface-variant text-[14px] mt-2">{st.n} proyectos{st.min ? " · desde " + usd(st.min) : ""}</p>
             </Link>
           );
         })}
       </div>
 
 
-      <div className="grid md:grid-cols-2 gap-5 mt-12">
-        <Link href="/uruguay/como-comprar-siendo-argentino/" className="rounded-xl bg-primary text-on-primary p-6 hover:opacity-95">
-          <h2 className="font-semibold text-[18px]">Cómo comprar en Uruguay siendo argentino</h2>
+      <div className="grid md:grid-cols-2 gap-6 mt-16">
+        <Link href="/uruguay/como-comprar-siendo-argentino/" className="rounded-md bg-primary text-on-primary p-8 hover:bg-[#1A2647] transition-colors">
+          <h3 className="font-headline-sm text-[21px]">Cómo comprar en Uruguay siendo argentino</h3>
           <p className="text-[14px] opacity-80 mt-1">Escribano, ITP, gastos, impuestos en Argentina y doble imposición.</p>
         </Link>
-        <Link href="/uruguay/vivienda-promovida/" className="rounded-xl bg-surface-container-low p-6 border border-outline-variant hover:border-primary">
-          <h2 className="font-semibold text-primary text-[18px]">Vivienda Promovida: beneficios reales</h2>
+        <Link href="/uruguay/vivienda-promovida/" className="ds-card p-8">
+          <h3 className="ds-card__title">Vivienda Promovida: beneficios reales</h3>
           <p className="text-[14px] text-on-surface-variant mt-1">Qué exonera la Ley 18.795, con qué condiciones y qué cambia en 2026.</p>
         </Link>
       </div>
@@ -72,5 +73,6 @@ export default function UruguayHub() {
       <Faq items={faq} title="Preguntas frecuentes" />
       <AvisoUY />
     </Container>
+    </main>
   );
 }

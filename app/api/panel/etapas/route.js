@@ -1,10 +1,10 @@
-// /api/panel/etapas/ — Mails por etapa a desarrolladoras/inmobiliarias. SEGURO por defecto: nunca escribe a una empresa sin aprobación.
+// /api/panel/etapas/ — Mails por etapa a desarrolladoras/inmobiliarias. AUTOMÁTICO por defecto (una vez por etapa, tope 20/corrida, bcc contacto@),
+//  sólo si hay estado persistente en Google Sheets; si no, no envía y alerta a contacto@. ETAPAS_AUTO_SEND=false vuelve al modo con aprobación.
 //  GET ?k=PANEL_KEY                      → resumen a contacto@ con quién cruzó una etapa, vista previa y link "Aprobar" por empresa.
 //  GET ?k=PANEL_KEY&aprobar=SLUG&t=FIRMA → manda ESE mail (a los mails de ruteo de la empresa, bcc contacto@) y registra la etapa.
 //  GET ?k=PANEL_KEY&registrar=1          → registra el estado actual de todas sin mandar nada (punto de partida limpio).
 //  GET ?k=PANEL_KEY&ver=SLUG             → muestra en el navegador el mail que recibiría esa empresa (no envía).
-//  Cron de Vercel (lunes 13:00 UTC = 10:00 AR) → sólo el resumen a contacto@.
-//  ETAPAS_AUTO_SEND=true → el resumen pasa a enviar directo (no recomendado hasta validar el flujo).
+//  Cron de Vercel (lunes 13:00 UTC = 10:00 AR) → envío automático + resumen de lo enviado a contacto@.
 import { sendMail } from "../../../../lib/resend";
 import { panelKey, empresaDe } from "../../../../lib/metricas";
 import { getDesarrollos } from "../../../../lib/wp";
@@ -55,7 +55,7 @@ export async function GET(req) {
   const quien = autorizado(req, u);
   if (!quien) return Response.json({ ok: false }, { status: 403 });
   const { data, filas } = await armar();
-  const estado = await leerEstado();
+  const estado = await leerEstado().catch(() => ({ m: new Map(), backend: "error" }));
   const fechas = { desde: data.desde, hasta: data.hasta };
 
   // Vista previa en el navegador (no envía).
@@ -86,17 +86,42 @@ export async function GET(req) {
     return html(`<p>✅ Enviado a <b>${esc(f.e.nombre)}</b> (${esc(f.mails.join(", "))}).</p>` + (g.json ? `<p>Sin Google Sheets: actualizá <code>data/etapas-notificadas.json</code> con esto y deployá, para no repetir el aviso:</p><pre style="background:#f4f4f4;padding:12px;white-space:pre-wrap">${esc(snippetJson(estado))}</pre>` : ""));
   }
 
-  // Resumen (default y cron).
+  // Envío automático (default y cron). Seguro: sólo con estado persistente (Sheets), una vez por etapa, tope por corrida.
+  const auto = process.env.ETAPAS_AUTO_SEND !== "false";
+  const MAX = Math.max(1, Number(process.env.ETAPAS_MAX_POR_CORRIDA) || 20);
   const pend = filas.map((f) => ({ ...f, p: pendiente(f.e, estado.m.get(f.e.slug)) })).filter((x) => x.p);
-  const auto = process.env.ETAPAS_AUTO_SEND === "true";
   if (auto) {
-    let ok = 0;
+    // Sin persistencia no hay forma de saber qué ya se avisó: no se envía nada y se alerta a contacto@.
+    if (estado.backend !== "sheets") {
+      await sendMail({ to: CONTACTO, subject: "⚠️ Mails por etapa: no se envió nada (falta Google Sheets)", fromName: "Panel Departamentos en Pozo",
+        html: `<div style="font-family:Arial;font-size:13px"><p>El envío automático de mails por etapa necesita guardar qué empresa ya recibió cada aviso, y no hay Google Sheets configurado (GOOGLE_SA_EMAIL, GOOGLE_SA_KEY, LEADS_SHEET_ID en Vercel).</p><p>Para no repetir mails, <b>no se envió ninguno</b>. Hay ${pend.length} empresa(s) pendientes.</p></div>` }).catch(() => {});
+      return Response.json({ ok: false, motivo: "sin_persistencia", pendientes: pend.length });
+    }
+    // Primera corrida (estado vacío): sólo E2/E3 a quien hoy tiene ≥3 contactos; el resto se registra en silencio.
+    const primera = estado.m.size === 0;
+    const enviados = [], silenciosos = [], errores = [];
     for (const x of pend) {
-      try { await sendMail({ to: x.mails.join(","), bcc: CONTACTO, subject: asuntoEtapa(x.e, x.p), html: htmlEtapa(x.e, x.p, { top: x.top, ...fechas }), fromName: "Departamentos en Pozo" }); await guardarEstado(estado, x.e.slug, { etapa: Math.max(x.p.etapa, ((estado.m.get(x.e.slug) || {}).etapa) || 0), calidad: x.e.calidad, verificada: x.e.verificada }); ok++; } catch (err) {}
+      const st = estado.m.get(x.e.slug) || {};
+      const registrar = () => guardarEstado(estado, x.e.slug, { etapa: Math.max(x.p.etapa, st.etapa || 0), calidad: x.e.calidad, verificada: x.e.verificada });
+      const mailsOk = x.mails.filter((m) => /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(m));
+      if ((primera && !(x.p.tipo === "etapa" && x.p.etapa >= 2)) || !mailsOk.length) { await registrar(); silenciosos.push(x); continue; }
+      if (enviados.length >= MAX) continue; // queda para la próxima corrida
+      try {
+        await sendMail({ to: mailsOk.join(","), bcc: CONTACTO, subject: asuntoEtapa(x.e, x.p), html: htmlEtapa(x.e, x.p, { top: x.top, ...fechas }), fromName: "Departamentos en Pozo" });
+        await registrar(); enviados.push(x);
+      } catch (err) { errores.push(x); }
       await new Promise((r) => setTimeout(r, 400));
     }
-    return Response.json({ ok: true, auto: true, enviados: ok, pendientes: pend.length });
+    // Resumen semanal a contacto@ de lo que salió (sólo si pasó algo).
+    if (enviados.length || errores.length) {
+      const fila = (x) => `<tr><td style="padding:5px;border-top:1px solid #eee"><b>${esc(x.e.nombre)}</b></td><td style="padding:5px;border-top:1px solid #eee">${x.p.tipo === "etapa" ? `E${x.p.etapa} · ${ETAPAS[x.p.etapa].nombre}` : "Actualización"}</td><td style="padding:5px;border-top:1px solid #eee;text-align:right">${contactosDe(x.e)} contactos · ${x.e.vis} visitas</td></tr>`;
+      await sendMail({ to: CONTACTO, subject: `Mails por etapa: ${enviados.length} enviado${enviados.length === 1 ? "" : "s"} esta semana`, fromName: "Panel Departamentos en Pozo",
+        html: `<div style="font-family:Arial;font-size:13px"><p>Datos de los últimos 30 días (${data.desde} → ${data.hasta}). Cada empresa recibió copia oculta a contacto@.${primera ? " Primera corrida: sólo se avisó a empresas con 3 o más contactos; el resto quedó registrado sin mail." : ""}</p><table style="border-collapse:collapse;width:100%">${enviados.map(fila).join("")}</table>${errores.length ? `<p style="color:#b00">No se pudo enviar a: ${errores.map((x) => esc(x.e.nombre)).join(", ")} (se reintenta la próxima semana).</p>` : ""}${pend.length - enviados.length - silenciosos.length - errores.length > 0 ? `<p>Quedaron ${pend.length - enviados.length - silenciosos.length - errores.length} para la próxima corrida (tope ${MAX} por semana).</p>` : ""}</div>` }).catch(() => {});
+    }
+    return Response.json({ ok: true, auto: true, enviados: enviados.length, registradosSinMail: silenciosos.length, errores: errores.length, pendientes: pend.length, primera });
   }
+
+  // Modo manual (ETAPAS_AUTO_SEND=false): resumen a contacto@ con links de aprobación.
   if (!pend.length) return Response.json({ ok: true, pendientes: 0 });
   const k = panelKey();
   const filasHtml = pend.map((x) => {

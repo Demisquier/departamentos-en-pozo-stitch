@@ -58,13 +58,13 @@ export default function BuscadorUY({ items, ciudadFija = "" }) {
 
   const activos = ["barrio", "precio", "amb", "etapa"].filter((k) => f[k]).length + (f.vp ? 1 : 0) + (f.ciudad && !ciudadFija ? 1 : 0);
   const limpiar = () => setF({ ciudad: ciudadFija, barrio: "", precio: "", amb: "", vp: false, etapa: "", orden: "precio" });
-  const sel = "w-full rounded-lg border border-outline-variant bg-white px-3 py-2.5 text-[15px] text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-link-gold";
-  const lab = "block text-[12px] font-semibold uppercase tracking-wide text-on-surface-variant mb-1";
+  const sel = "ds-field"; // design system: mismo campo que directorio/terrenos/catálogo
+  const lab = "ds-label";
 
   return (
     <section aria-labelledby="buscador-uy-titulo" className="mt-2">
       <h2 id="buscador-uy-titulo" className="sr-only">Buscador de proyectos en pozo en Uruguay</h2>
-      <form role="search" aria-label="Filtrar proyectos en Uruguay" onSubmit={(e) => e.preventDefault()} className="rounded-2xl border border-outline-variant bg-surface-container-low p-4 md:p-5">
+      <form role="search" aria-label="Filtrar proyectos en Uruguay" onSubmit={(e) => e.preventDefault()} className="ds-filterbar !block">
         <div className={`grid grid-cols-2 gap-3 ${ciudadFija ? "md:grid-cols-5" : "md:grid-cols-6"}`}>
           {!ciudadFija && (
             <div className="col-span-2 md:col-span-1">
@@ -103,19 +103,19 @@ export default function BuscadorUY({ items, ciudadFija = "" }) {
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <label htmlFor={ids.vp} className="inline-flex items-center gap-2 text-[15px] text-primary cursor-pointer">
-            <input id={ids.vp} type="checkbox" checked={f.vp} onChange={(e) => set("vp", e.target.checked)} className="h-5 w-5 accent-[#c19a3e]" />
+            <input id={ids.vp} type="checkbox" checked={f.vp} onChange={(e) => set("vp", e.target.checked)} className="h-5 w-5 accent-[#0B1530]" />
             Solo Vivienda Promovida <span className="text-on-surface-variant text-[13px]">(beneficios impositivos)</span>
           </label>
           {activos > 0 && <button type="button" onClick={limpiar} className="text-[14px] underline text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-link-gold rounded">Limpiar filtros ({activos})</button>}
         </div>
       </form>
 
-      <p className="mt-5 text-[15px] text-on-surface-variant" aria-live="polite" role="status">
+      <p className="mt-8 ds-count" aria-live="polite" role="status">
         <b className="text-primary">{res.length}</b> {res.length === 1 ? "proyecto" : "proyectos"}{res.filter((p) => p.precio).length ? <> · desde <b className="text-primary">{usd(Math.min(...res.filter((p) => p.precio).map((p) => p.precio)))}</b></> : null}
       </p>
 
       {res.length ? (
-        <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-label="Resultados">
+        <ul className="mt-6 ds-grid" aria-label="Resultados">
           {res.map((p) => (
             <li key={p.slug}>
               <ProjectCard slug={p.slug} nombre={p.nombre} barrio={`${p.barrio} · ${String(p.ciudad || "").replace(/ \(.*\)/, "")}`}

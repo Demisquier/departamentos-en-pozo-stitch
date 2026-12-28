@@ -7,7 +7,12 @@
    inputs (directorio, filtros, formularios). Se fuerza herencia. */
 body {
   font-family: var(--font-sans), system-ui, sans-serif;
+  background-color: #FAF8F3; /* marfil cálido: base del lujo silencioso */
+  color: #1A1D24;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+::selection { background: #E8DCC4; color: #0B1530; }
 button,
 input,
 select,
@@ -29,7 +34,7 @@ select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #735a3a;
+  outline: 2px solid #8C6A32;
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -43,12 +48,12 @@ summary:focus-visible,
    ══════════════════════════════════════════════════════════════════════ */
 .barrio-guide {
   --font-stack: var(--font-sans), system-ui, sans-serif !important; /* fin del leak de Inter */
-  --c-primary: #0c1b35 !important;   /* navy del sistema (era #0a2540) */
-  --c-accent: #a68966 !important;    /* bronce del sistema (era #f5b800 amarillo) */
-  --c-text: #191c1d !important;
-  --c-muted: #45474d !important;
-  --c-border: #e1e3e4 !important;
-  --c-surface-alt: #f3f4f5 !important;
+  --c-primary: #0B1530 !important;   /* navy del sistema (era #0a2540) */
+  --c-accent: #8C6A32 !important;    /* bronce del sistema (era #f5b800 amarillo) */
+  --c-text: #1A1D24 !important;
+  --c-muted: #4A4F5A !important;
+  --c-border: #E5E0D5 !important;
+  --c-surface-alt: #F4F1EA !important;
   --r-sm: 4px !important;            /* radios más sobrios, alineados al sistema */
   --r-md: 8px !important;
   --r-lg: 12px !important;
@@ -245,4 +250,116 @@ main h1 {
   .wp-content h1 { font-size: 28px; }
   .wp-content h2 { font-size: 24px; margin: 2rem 0 0.75rem; }
   .wp-content h3 { font-size: 20px; }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   DESIGN SYSTEM «LUJO SILENCIOSO» (dic-2026) — clases compartidas por los
+   primitivos de app/_ui/ds/. Una sola fuente de verdad para listados,
+   directorios, terrenos, Uruguay y fichas. Ver Design-System-Lujo-Silencioso.md
+   Reglas: aire generoso, filetes de 1px, oro solo decorativo, radios chicos,
+   sombras mínimas, máx. 68ch por línea, máx. 3 metadatos por card.
+   ══════════════════════════════════════════════════════════════════════ */
+main h1, main h2 { letter-spacing: -0.012em; }
+.wp-content p, .wp-content li { max-width: 68ch; }
+
+@layer components {
+  /* Ritmo vertical de secciones: 96/64 desktop, 56/40 mobile */
+  .ds-section { padding-top: 56px; padding-bottom: 56px; }
+  .ds-section--tight { padding-top: 40px; padding-bottom: 40px; }
+  @media (min-width: 768px) {
+    .ds-section { padding-top: 96px; padding-bottom: 96px; }
+    .ds-section--tight { padding-top: 64px; padding-bottom: 64px; }
+  }
+  .ds-rule { display: block; width: 40px; height: 1px; background: #B8955A; }
+  .ds-eyebrow {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 11.5px; line-height: 1; letter-spacing: 0.16em; font-weight: 600;
+    text-transform: uppercase; color: #8C6A32;
+  }
+  .ds-eyebrow--on-dark { color: #D9BF8C; }
+  .ds-title {
+    font-family: var(--font-serif), Georgia, serif; font-weight: 400; color: #0B1530;
+    font-size: 34px; line-height: 1.12; letter-spacing: -0.018em;
+  }
+  @media (min-width: 768px) { .ds-title { font-size: 46px; } }
+  .ds-h2 {
+    font-family: var(--font-serif), Georgia, serif; font-weight: 400; color: #0B1530;
+    font-size: 24px; line-height: 1.25; letter-spacing: -0.01em;
+  }
+  @media (min-width: 768px) { .ds-h2 { font-size: 28px; } }
+  .ds-lead { font-size: 17px; line-height: 1.65; color: #4A4F5A; max-width: 62ch; }
+  @media (min-width: 768px) { .ds-lead { font-size: 18px; } }
+
+  /* Card base (proyectos, empresas, terrenos): filete + hover sutil */
+  .ds-card {
+    position: relative; display: flex; flex-direction: column; height: 100%;
+    background: #FFFFFF; border: 1px solid #E5E0D5; border-radius: 6px; overflow: hidden;
+    transition: box-shadow .3s ease, border-color .3s ease, transform .3s ease;
+  }
+  .ds-card:hover { border-color: #D6CFBF; box-shadow: 0 1px 2px rgba(11,21,48,.04), 0 10px 28px -16px rgba(11,21,48,.18); }
+  .ds-card--featured { border-color: #CDB384; }
+  .ds-card--featured::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: #B8955A; z-index: 2; }
+  .ds-card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #EEEAE1; }
+  .ds-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+  .ds-card:hover .ds-card__media img { transform: scale(1.03); }
+  .ds-card__body { display: flex; flex-direction: column; flex: 1; padding: 22px 22px 20px; }
+  @media (min-width: 768px) { .ds-card__body { padding: 24px 24px 22px; } }
+  .ds-card__title {
+    font-family: var(--font-serif), Georgia, serif; font-weight: 400; color: #0B1530;
+    font-size: 21px; line-height: 1.22; letter-spacing: -0.01em;
+  }
+  .ds-card__sub { margin-top: 6px; font-size: 13.5px; color: #4A4F5A; }
+  .ds-card__meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: #4A4F5A; }
+  .ds-card__foot { margin-top: auto; padding-top: 18px; border-top: 1px solid #EEEAE1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .ds-card__foot-gap { height: 18px; }
+  .ds-card__kicker { display: block; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #6E6A60; font-weight: 600; }
+  .ds-card__price { font-family: var(--font-serif), Georgia, serif; font-size: 22px; line-height: 1.2; color: #0B1530; }
+  .ds-card__cta { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: #8C6A32; white-space: nowrap; border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .ds-card:hover .ds-card__cta { border-bottom-color: #B8955A; }
+  .ds-card__fine { margin-top: 10px; font-size: 12px; color: #6E6A60; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Badges: marfil con texto navy (AA), nunca bloques dorados llenos */
+  .ds-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10.5px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
+    padding: 6px 9px; border-radius: 3px; background: rgba(250,248,243,.94); color: #0B1530;
+    border: 1px solid rgba(11,21,48,.08);
+  }
+  .ds-badge--dark { background: rgba(11,21,48,.86); color: #FFFFFF; border-color: transparent; }
+  .ds-badge--gold { background: #FAF8F3; color: #6E5525; border-color: #CDB384; }
+  .ds-badge--outline { background: transparent; color: #4A4F5A; border-color: #E5E0D5; }
+
+  /* Barra de filtros unificada */
+  .ds-filterbar { display: grid; gap: 16px; background: #FFFFFF; border: 1px solid #E5E0D5; border-radius: 6px; padding: 20px; }
+  @media (min-width: 768px) { .ds-filterbar { padding: 22px 24px; } }
+  .ds-label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6E6A60; margin-bottom: 8px; }
+  .ds-field {
+    width: 100%; border-radius: 4px; border: 1px solid #E5E0D5; background: #FAF8F3;
+    padding: 11px 12px; font-size: 15px; color: #0B1530; transition: border-color .2s, background-color .2s;
+  }
+  .ds-field:hover { border-color: #D6CFBF; }
+  .ds-field:focus { outline: none; border-color: #0B1530; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(184,149,90,.22); }
+  .ds-count { font-size: 14px; color: #4A4F5A; }
+  .ds-count b { color: #0B1530; font-weight: 600; }
+  .ds-grid { display: grid; gap: 28px; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  @media (min-width: 640px) { .ds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .ds-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }
+  .ds-empty { border: 1px dashed #D6CFBF; border-radius: 6px; padding: 48px 24px; text-align: center; background: #FFFFFF; }
+
+  /* Botones del sistema */
+  .ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 4px; padding: 13px 22px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; transition: background-color .2s, color .2s, border-color .2s; }
+  .ds-btn--primary { background: #0B1530; color: #FFFFFF; }
+  .ds-btn--primary:hover { background: #1A2647; }
+  .ds-btn--secondary { border: 1px solid #0B1530; color: #0B1530; background: transparent; }
+  .ds-btn--secondary:hover { background: #0B1530; color: #FFFFFF; }
+  .ds-link { color: #8C6A32; text-decoration: underline; text-decoration-color: #CDB384; text-underline-offset: 3px; }
+  .ds-link:hover { text-decoration-color: #8C6A32; }
+
+  /* Stat (dato clave) */
+  .ds-stat__label { display: block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #6E6A60; font-weight: 600; }
+  .ds-stat__value { display: block; margin-top: 6px; font-family: var(--font-serif), Georgia, serif; font-size: 20px; color: #0B1530; line-height: 1.2; }
+
+  /* Encabezado de página claro (editorial) */
+  .ds-pageheader { border-bottom: 1px solid #E5E0D5; background: #FAF8F3; }
 }

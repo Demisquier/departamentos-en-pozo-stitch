@@ -19,7 +19,7 @@ export function CardUY({ p }) {
 }
 
 export function GridUY({ items }) {
-  return <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{items.map((p) => <CardUY key={p.slug} p={p} />)}</div>;
+  return <div className="ds-grid">{items.map((p) => <CardUY key={p.slug} p={p} />)}</div>;
 }
 
 export function NavUY() {

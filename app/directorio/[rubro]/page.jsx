@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Container from "../../_ui/Container";
 import JsonLd from "../../_ui/JsonLd";
-import Breadcrumb from "../../_ui/Breadcrumb";
+import { PageHeader } from "../../_ui/ds";
 import Faq from "../../_ui/Faq";
 import { SITE } from "../../../lib/constants";
 import { RUBROS, rubroPorSlug, entradasRubro, zonasDe } from "../../../lib/directorio";
@@ -51,36 +51,36 @@ export default async function RubroPage({ params }) {
   return (
     <main>
       <JsonLd data={[itemList, faqSchema].filter(Boolean)} />
-      <section className="bg-[#0C1A36] text-white">
-        <Container className="py-10 md:py-12">
-          <Breadcrumb tone="dark" className="mb-4" items={[{ name: "Inicio", href: "/" }, { name: "Directorio", href: "/directorio/" }, { name: r.nombre }]} />
-          <p className="text-[12px] font-label-caps uppercase tracking-[0.18em] text-[#C9A04A] flex items-center gap-2"><span className="material-symbols-outlined text-[18px]" aria-hidden="true">{r.icon}</span>Directorio</p>
-          <h1 className="font-headline-md text-headline-md md:text-display-lg leading-tight mt-2">{r.nombre}</h1>
-          <p className="text-[16px] text-white/80 mt-3 max-w-2xl">{r.corto}{entradas.length ? ` ${entradas.length} empresas.` : ""}</p>
-          {r.legacy && <p className="text-[13px] text-white/60 mt-2">También podés ver la <Link href={r.legacy} className="underline text-white">guía completa de {r.nombre.toLowerCase()}</Link>.</p>}
-        </Container>
-      </section>
-      <Container className="py-8">
+      <PageHeader
+        breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Directorio", href: "/directorio/" }, { name: r.nombre }]}
+        eyebrow="Directorio"
+        title={r.nombre}
+        lead={`${r.corto}${entradas.length ? ` ${entradas.length} empresas.` : ""}`}
+      >
+        {r.legacy && <p className="text-[14px] text-on-surface-variant mt-3">También podés ver la <Link href={r.legacy} className="ds-link">guía completa de {r.nombre.toLowerCase()}</Link>.</p>}
+      </PageHeader>
+      <Container className="py-12 md:py-16">
         {entradas.length ? (
           <ListadoDirectorio entradas={entradas} zonas={zonas} rubroNombre={r.nombre} />
         ) : (
-          <div className="rounded-2xl border border-dashed border-outline-variant p-8 text-center bg-surface">
-            <span className="material-symbols-outlined text-[40px] text-link-gold" aria-hidden="true">{r.icon}</span>
-            <h2 className="font-headline-sm text-headline-sm text-primary mt-2">Estamos armando este rubro</h2>
+          <div className="ds-empty">
+            <span className="material-symbols-outlined text-[36px] text-gold" aria-hidden="true">{r.icon}</span>
+            <h2 className="ds-h2 mt-3">Estamos armando este rubro</h2>
             <p className="text-on-surface-variant mt-2 max-w-xl mx-auto">Todavía no publicamos {r.nombre.toLowerCase()} porque solo sumamos empresas verificadas. Si la tuya trabaja con desarrolladoras de CABA o GBA, sumala gratis.</p>
-            <a href="#sumate" className="inline-block mt-5 rounded-lg bg-[#C9A04A] text-[#0C1A36] px-6 py-3 font-semibold">Sumá tu empresa</a>
+            <a href="#sumate" className="ds-btn ds-btn--primary mt-6">Sumá tu empresa</a>
           </div>
         )}
-        <section id="sumate" className="scroll-mt-24 mt-12 rounded-2xl border border-outline-variant p-6 bg-surface">
-          <h2 className="font-headline-sm text-headline-sm text-primary">Quiero aparecer o destacar mi empresa</h2>
-          <p className="text-on-surface-variant text-[15px] mt-1 mb-5">Aparecer es gratis. Hay hasta 3 espacios destacados por rubro, siempre etiquetados como patrocinados.</p>
+        <section id="sumate" className="scroll-mt-24 mt-20 md:mt-24 rounded-md border border-outline-variant p-6 md:p-10 bg-white">
+          <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Para empresas</p>
+          <h2 className="ds-h2 mt-3">Quiero aparecer o destacar mi empresa</h2>
+          <p className="text-on-surface-variant text-[15px] mt-2 mb-8 max-w-measure">Aparecer es gratis. Hay hasta 3 espacios destacados por rubro, siempre etiquetados como patrocinados.</p>
           <FormDirectorio rubro={r.slug} rubros={RUBROS} />
         </section>
         <Faq items={faq} title="Preguntas frecuentes" />
-        <nav aria-label="Otros rubros del directorio" className="mt-12">
-          <h2 className="font-semibold text-primary text-[17px] mb-3">Otros rubros</h2>
+        <nav aria-label="Otros rubros del directorio" className="mt-20 pt-10 border-t border-outline-variant">
+          <h2 className="ds-eyebrow mb-5">Otros rubros</h2>
           <ul className="flex flex-wrap gap-2">
-            {otros.map((x) => <li key={x.slug}><Link href={`/directorio/${x.slug}/`} className="inline-block text-[13px] px-3 py-1.5 rounded-full border border-outline-variant text-primary hover:border-primary">{x.nombre}</Link></li>)}
+            {otros.map((x) => <li key={x.slug}><Link href={`/directorio/${x.slug}/`} className="inline-block text-[13.5px] px-4 py-2 rounded border border-outline-variant bg-white text-primary hover:border-primary transition-colors">{x.nombre}</Link></li>)}
           </ul>
         </nav>
       </Container>

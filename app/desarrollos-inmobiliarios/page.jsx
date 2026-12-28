@@ -5,6 +5,7 @@ import { conSellos } from '../../lib/sellos';
 import { BARRIO_CATALOGO, matchBarrioCatalogo } from '../../lib/barrios';
 import BuscadorModo from '../_ui/BuscadorModo';
 import Container from '../_ui/Container';
+import { PageHeader } from '../_ui/ds';
 import JsonLd from '../_ui/JsonLd';
 import Faq from '../_ui/Faq';
 import AlertaCTA from '../_ui/AlertaCTA';
@@ -56,22 +57,21 @@ export default async function CatalogoPage() {
   ];
 
   return (
-    <Container as="main" className="py-10 md:py-14">
+    <main>
       <JsonLd data={schema} />
-
-      <div className="mb-4 md:mb-5">
-        <h1 className="font-headline-md text-headline-md md:text-[30px] serif text-primary leading-tight">
-          {mapped.length} desarrollos inmobiliarios en pozo en CABA
-        </h1>
-        <p id="catalogo-bajada" className="mt-1.5 text-on-surface-variant text-body-md md:text-body-lg leading-snug line-clamp-2">
-          Catálogo independiente de <strong>desarrollos inmobiliarios en pozo</strong> (preventa): hay <strong>{mapped.length} proyectos</strong> relevados en CABA y GBA{nBarrios ? <> en <strong>{nBarrios} barrios</strong></> : null}{minM2 ? <>, desde <strong>USD {minM2.toLocaleString('es-AR')}/m²</strong></> : null}.{conFin > 0 ? <> <strong>{conFin}</strong> con financiación en cuotas durante la obra.</> : null}{aMin ? <> Entregas estimadas entre {aMin} y {aMax}.</> : null}        </p>
-      </div>
-
+      <PageHeader
+        breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Proyectos en pozo" }]}
+        eyebrow="Catálogo independiente"
+        title={`${mapped.length} desarrollos inmobiliarios en pozo en CABA`}
+        leadId="catalogo-bajada"
+        lead={<>Catálogo independiente de <strong className="text-primary font-medium">desarrollos inmobiliarios en pozo</strong> (preventa): hay <strong className="text-primary font-medium">{mapped.length} proyectos</strong> relevados en CABA y GBA{nBarrios ? <> en <strong className="text-primary font-medium">{nBarrios} barrios</strong></> : null}{minM2 ? <>, desde <strong className="text-primary font-medium">USD {minM2.toLocaleString('es-AR')}/m²</strong></> : null}.{conFin > 0 ? <> <strong className="text-primary font-medium">{conFin}</strong> con financiación en cuotas durante la obra.</> : null}{aMin ? <> Entregas estimadas entre {aMin} y {aMax}.</> : null}</>}
+      />
+    <Container className="py-10 md:py-14">
       <BuscadorModo items={mapped} />
 
       {/* Bloque semántico: DEBAJO del directorio (H1 → bajada → grid → contexto). */}
-      <section className="mt-12 pt-8 border-t border-outline-variant max-w-3xl text-on-surface-variant font-body-lg text-body-lg space-y-3">
-        <h2 className="font-headline-sm text-headline-sm text-primary mb-1">Qué es un desarrollo inmobiliario en pozo</h2>
+      <section className="mt-24 pt-12 border-t border-outline-variant max-w-3xl text-on-surface-variant font-body-lg text-body-lg space-y-4">
+        <h2 className="ds-h2 mb-2">Qué es un desarrollo inmobiliario en pozo</h2>
         <p>
           Un desarrollo inmobiliario es el emprendimiento completo —en general un edificio de departamentos— que una desarrolladora concibe, financia y construye. El <strong>departamento en pozo</strong> es una unidad de ese desarrollo comprada antes de que esté terminado: es la parte, no el todo.
         </p>
@@ -81,13 +81,13 @@ export default async function CatalogoPage() {
       </section>
 
       {barrios.length > 0 && (
-        <section className="mt-12 pt-8 border-t border-outline-variant">
-          <h2 className="font-headline-sm text-headline-sm text-primary mb-2">Desarrollos inmobiliarios por barrio</h2>
+        <section className="mt-20 pt-12 border-t border-outline-variant">
+          <h2 className="ds-h2 mb-3">Desarrollos inmobiliarios por barrio</h2>
           <p className="text-on-surface-variant mb-4 text-[15px]">Explorá los desarrollos en pozo por barrio de CABA, con precio y desarrolladora:</p>
           <div className="flex flex-wrap gap-2.5">
             {barrios.map((b) => (
               <Link key={b.k} href={`/desarrollos-inmobiliarios-en-${b.k}/`}
-                className="px-4 py-2 rounded-full border border-outline-variant text-primary text-[14px] hover:border-secondary hover:text-secondary transition-colors">
+                className="px-4 py-2 rounded border border-outline-variant bg-white text-primary text-[13.5px] hover:border-primary transition-colors">
                 Desarrollos inmobiliarios en {b.label} ({b.n})
               </Link>
             ))}
@@ -105,5 +105,6 @@ export default async function CatalogoPage() {
       {/* Interlinking a las guías de decisión de compra. */}
       <GuiasRelacionadas />
     </Container>
+    </main>
   );
 }
