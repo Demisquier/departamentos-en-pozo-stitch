@@ -3,6 +3,7 @@
 // etapa y entrega. Estado en la URL (compartible), resultados con aria-live, accesible por teclado.
 import { useMemo, useState, useEffect, useId } from "react";
 import Link from "next/link";
+import ProjectCard from "../_ui/ProjectCard";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 const CIUDADES = [["", "Todas las ciudades"], ["montevideo", "Montevideo"], ["punta-del-este", "Punta del Este"], ["ciudad-de-la-costa", "Ciudad de la Costa"]];
@@ -117,21 +118,10 @@ export default function BuscadorUY({ items, ciudadFija = "" }) {
         <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-label="Resultados">
           {res.map((p) => (
             <li key={p.slug}>
-              <Link href={`/uruguay/proyecto/${p.slug}/`} className="group block h-full rounded-xl overflow-hidden border border-outline-variant bg-white hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-link-gold transition-shadow">
-                <div className="aspect-[4/3] bg-surface-container-low overflow-hidden">
-                  {p.foto ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={p.foto} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform" /> : null}
-                </div>
-                <div className="p-4">
-                  <div className="flex flex-wrap gap-2 mb-2">
-                    {p.vp && <span className="text-[11px] font-semibold uppercase tracking-wide bg-link-gold/15 text-primary px-2 py-0.5 rounded">Vivienda Promovida</span>}
-                    {p.estado && <span className="text-[11px] uppercase tracking-wide bg-surface-container-low text-on-surface-variant px-2 py-0.5 rounded">{p.estado}</span>}
-                  </div>
-                  <h3 className="font-semibold text-primary text-[17px] leading-snug">{p.nombre}</h3>
-                  <p className="text-on-surface-variant text-[14px]">{p.barrio} · {p.ciudad}</p>
-                  <p className="mt-2 text-[15px] font-semibold text-primary">{p.precio ? "Desde " + usd(p.precio) : "Precio: consultar"}</p>
-                  <p className="text-[13px] text-on-surface-variant">{[ambLabel(p.amb), p.entrega ? "Entrega " + ent(p.entrega) : "", p.dev].filter(Boolean).join(" · ")}</p>
-                </div>
-              </Link>
+              <ProjectCard slug={p.slug} nombre={p.nombre} barrio={`${p.barrio} · ${String(p.ciudad || "").replace(/ \(.*\)/, "")}`}
+                precioDesde={p.precio || null} img={p.foto || null} etapa={p.estado} ambientes={ambLabel(p.amb)}
+                entrega={p.entrega ? ent(p.entrega) : ""} desarrolladora={p.dev} href={`/uruguay/proyecto/${p.slug}/`}
+                badgeExtra={p.vp ? "VIVIENDA PROMOVIDA" : ""} sinGuardar impSlug={"uy-" + p.slug} />
             </li>
           ))}
         </ul>

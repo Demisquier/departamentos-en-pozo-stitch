@@ -42,14 +42,18 @@ export default function ProjectCard({
   destacado,     // slot destacado (monetizable) → badge + prioridad de orden
   sellos,        // tipos de sello verificados de la desarrolladora/inmobiliaria (opcional)
   nuevaPestana,  // abrir en pestaña nueva (se usa desde el catálogo filtrado para no perder los filtros)
+  href,          // URL de la ficha (default: /desarrollos-inmobiliarios/{slug}/). Uruguay: /uruguay/proyecto/{slug}/
+  badgeExtra,    // chip adicional sobre la foto (ej. "VIVIENDA PROMOVIDA")
+  sinGuardar,    // oculta el botón favorito (Mi selección solo soporta fichas AR)
+  impSlug,       // slug para métricas de impresión (default: slug)
 }) {
   const m2 = precioM2 ?? precio;  // compat con llamadas viejas
   // Dato denormalizado que guarda el botón favorito (lo consume /mi-seleccion sin releer catálogo).
   const card = { slug, nombre, barrio, direccion, precio, precioDesde, precioM2, img, etapa, ambientes, entrega, desarrolladora };
   return (
     <Link
-      href={`/desarrollos-inmobiliarios/${slug}/`}
-      data-imp-slug={slug}
+      href={href || `/desarrollos-inmobiliarios/${slug}/`}
+      data-imp-slug={impSlug || slug}
       {...(nuevaPestana ? { target: "_blank", rel: "noopener" } : {})}
       className={`group relative flex flex-col bg-surface rounded-xl overflow-hidden transition-all duration-300 ${destacado ? 'border-2 border-link-gold ring-1 ring-link-gold/40 shadow-lg hover:shadow-xl' : 'border border-outline-variant hover:shadow-lg'}`}
     >
@@ -65,7 +69,8 @@ export default function ProjectCard({
         )}
         <span className="absolute top-3 left-3 bg-primary/90 text-white px-2.5 py-1 rounded font-label-caps text-[10px] tracking-widest">EN POZO</span>
         {destacado && <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 bg-link-gold text-white px-3 py-1.5 rounded-md font-label-caps text-[11px] tracking-widest shadow-md">★ DESTACADO</span>}
-        <GuardarBtn card={card} />
+        {badgeExtra && <span className="absolute top-3 right-3 bg-link-gold text-primary px-2.5 py-1 rounded font-label-caps text-[10px] tracking-widest">{badgeExtra}</span>}
+        {!sinGuardar && <GuardarBtn card={card} />}
       </div>
       <div className="p-5 flex flex-col flex-1">
         <h3 className="serif text-headline-sm text-primary leading-tight">{nombre}</h3>

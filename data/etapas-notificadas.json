@@ -1,0 +1,4 @@
+{
+  "_doc": "Estado de mails por etapa ya avisados (lo usa lib/etapas.js cuando no hay Google Sheets). No editar a mano salvo para pegar el JSON que devuelve /api/panel/etapas.",
+  "empresas": {}
+}

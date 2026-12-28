@@ -15,6 +15,21 @@ export async function POST(req) {
   if (Date.now() - (ultimos.get(ip) || 0) < 30e3) return Response.json({ ok: false, error: "espera" }, { status: 429 });
   const { direccion, barrio, m2, zonificacion, precio, nombre, email, whatsapp, rol, comentarios, origen } = b;
   const mailOk = email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+  const fila0 = (k, v) => `<tr><td style="padding:6px 10px;color:#6b7480;vertical-align:top">${k}</td><td style="padding:6px 10px">${esc(v) || "—"}</td></tr>`;
+  // Desarrolladoras: "Avisame cuando haya terrenos" o consulta por un terreno publicado.
+  if (b.tipo === "aviso" || b.tipo === "consulta") {
+    if (!nombre || (!mailOk && !whatsapp)) return Response.json({ ok: false, error: "datos" }, { status: 400 });
+    ultimos.set(ip, Date.now());
+    const esConsulta = b.tipo === "consulta";
+    const html = `<p><b>${esc(nombre)}</b>${b.empresa ? ` (${esc(b.empresa)})` : ""} ${esConsulta ? `consulta por el terreno <b>${esc(b.titulo || b.slug)}</b>` : "quiere que le avisemos cuando haya terrenos"}.</p>
+      <table style="font-family:Arial;font-size:14px;border-collapse:collapse">${esConsulta ? fila0("Terreno", `${b.titulo || ""} — https://departamentosenpozo.com.ar/terrenos/${b.slug || ""}/`) : fila0("Zona buscada", b.zonaBuscada) + fila0("Superficie buscada", b.m2Buscados)}
+      ${fila0("Empresa", b.empresa)}${fila0("Nombre", nombre)}${fila0("Mail", email)}${fila0("WhatsApp", whatsapp)}${fila0("Comentarios", comentarios)}</table>
+      <p style="color:#666">${esConsulta ? "Siguiente paso: pedir OK al titular antes de compartir sus datos." : "Guardar en la lista de desarrolladoras que buscan tierra y avisar cuando entre un terreno que coincida."}</p>`;
+    try {
+      await sendMail({ to: CONTACTO, subject: esConsulta ? `Consulta por terreno — ${String(b.titulo || b.slug).slice(0, 60)}` : `Busca terreno — ${String(b.zonaBuscada || "sin zona").slice(0, 60)}`, html, replyTo: mailOk ? email : undefined });
+    } catch (e) { return Response.json({ ok: false, error: "mail" }, { status: 500 }); }
+    return Response.json({ ok: true });
+  }
   if (!direccion || !barrio || !nombre || (!mailOk && !whatsapp)) return Response.json({ ok: false, error: "datos" }, { status: 400 });
   ultimos.set(ip, Date.now());
   const fila = (k, v) => `<tr><td style="padding:6px 10px;color:#6b7480;vertical-align:top">${k}</td><td style="padding:6px 10px">${esc(v) || "—"}</td></tr>`;
@@ -22,7 +37,8 @@ export async function POST(req) {
     <table style="font-family:Arial;font-size:14px;border-collapse:collapse">${fila("Dirección", direccion)}${fila("Barrio / localidad", barrio)}${fila("Superficie (m²)", m2)}
     ${fila("Zonificación / FOT", zonificacion)}${fila("Precio pretendido", precio)}${fila("Rol", rol)}${fila("Nombre", nombre)}${fila("Mail", email)}${fila("WhatsApp", whatsapp)}
     ${fila("Comentarios", comentarios)}${fila("Origen", origen)}</table>
-    <p style="color:#666">Siguiente paso: validar datos catastrales y presentar a desarrolladoras activas en la zona (solo con OK del titular).</p>`;
+    <p style="color:#666">Siguiente paso: validar datos catastrales y presentar a desarrolladoras activas en la zona (solo con OK del titular).</p>
+    <p style="color:#666"><b>Para publicarlo en /terrenos/</b> (solo con OK del titular): agregar un item en data/terrenos.json → items[] con { slug, titulo, barrio, zona, direccionAprox, m2, frente, fondo, zonificacion, fot, m2Construibles, unidadesEstimadas, precioUsd, aceptaCanje, descripcion, fotos, lat, lng, estado: "disponible", publicado }. Nunca cargar el contacto del titular ni la dirección exacta sin su OK.</p>`;
   try {
     await sendMail({ to: CONTACTO, subject: `Terreno ofrecido — ${String(barrio).slice(0, 60)} (${String(m2 || "?").slice(0, 12)} m²)`, html, replyTo: mailOk ? email : undefined });
   } catch (e) { return Response.json({ ok: false, error: "mail" }, { status: 500 }); }

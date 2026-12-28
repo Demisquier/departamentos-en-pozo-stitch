@@ -1,26 +1,21 @@
 // app/uruguay/_ui.jsx — Piezas compartidas de la sección Uruguay (Server Components).
 import Link from "next/link";
+import ProjectCard from "../_ui/ProjectCard";
 import { usd, entregaTxt, ambTxt } from "../../lib/uruguay";
 
+// Misma card que el catálogo argentino (ProjectCard), adaptada: link a la ficha UY, chip de
+// Vivienda Promovida, sin favorito (Mi selección es solo AR) y métricas con slug "uy-<slug>".
+export function propsCardUY(p) {
+  return {
+    slug: p.slug, nombre: p.nombre, barrio: `${p.barrio} · ${String(p.ciudad || "").replace(/ \(.*\)/, "")}`, direccion: p.direccion,
+    precioDesde: p.precioDesde || null, img: (p.fotos || [])[0] || null, etapa: p.estado || "",
+    ambientes: ambTxt(p.tipologias) || "", entrega: p.entrega ? entregaTxt(p.entrega) : "", desarrolladora: p.desarrolladora || "",
+    href: `/uruguay/proyecto/${p.slug}/`, badgeExtra: p.viviendaPromovida === true ? "VIVIENDA PROMOVIDA" : "", sinGuardar: true, impSlug: "uy-" + p.slug,
+  };
+}
+
 export function CardUY({ p }) {
-  return (
-    <Link href={`/uruguay/proyecto/${p.slug}/`} className="group block rounded-xl overflow-hidden border border-outline-variant bg-white hover:shadow-lg transition-shadow">
-      <div className="aspect-[4/3] bg-surface-container-low overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.fotos[0]} alt={`${p.nombre}, proyecto en pozo en ${p.barrio}, ${p.ciudad}`} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-      </div>
-      <div className="p-4">
-        <div className="flex flex-wrap gap-2 mb-2">
-          {p.viviendaPromovida === true && <span className="text-[11px] font-semibold uppercase tracking-wide bg-link-gold/15 text-primary px-2 py-0.5 rounded">Vivienda Promovida</span>}
-          {p.estado && <span className="text-[11px] uppercase tracking-wide bg-surface-container-low text-on-surface-variant px-2 py-0.5 rounded">{p.estado}</span>}
-        </div>
-        <h3 className="font-semibold text-primary text-[17px] leading-snug">{p.nombre}</h3>
-        <p className="text-on-surface-variant text-[14px]">{p.barrio} · {p.ciudad}</p>
-        <p className="mt-2 text-[15px] font-semibold text-primary">{p.precioDesde ? "Desde " + usd(p.precioDesde) : "Precio: consultar"}</p>
-        <p className="text-[13px] text-on-surface-variant">{[ambTxt(p.tipologias), p.entrega ? "Entrega " + entregaTxt(p.entrega) : "", p.desarrolladora].filter(Boolean).join(" · ")}</p>
-      </div>
-    </Link>
-  );
+  return <ProjectCard {...propsCardUY(p)} />;
 }
 
 export function GridUY({ items }) {

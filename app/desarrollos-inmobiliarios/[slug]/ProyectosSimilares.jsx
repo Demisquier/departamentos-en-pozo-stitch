@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 // Carrusel horizontal de proyectos similares (mismo barrio / precio cercano).
 // Scroll con snap + botones prev/next en desktop. Los items ya vienen puntuados/ordenados.
-export default function ProyectosSimilares({ items = [], barrio }) {
+export default function ProyectosSimilares({ items = [], barrio, sinExplorar = false, titulo = 'Proyectos similares' }) {
   const ref = useRef(null);
   if (!items.length) return null;
 
@@ -19,11 +19,11 @@ export default function ProyectosSimilares({ items = [], barrio }) {
     <section className="mt-12 pt-8 border-t border-outline-variant">
       <div className="flex items-end justify-between mb-5 gap-4">
         <div>
-          <h2 className="font-headline-sm text-headline-sm text-primary">Proyectos similares</h2>
+          <h2 className="font-headline-sm text-headline-sm text-primary">{titulo}</h2>
           {barrio && (
             <p className="text-on-surface-variant text-[14px] mt-1">Otros desarrollos en pozo parecidos por zona y precio.</p>
           )}
-          {barrio && (
+          {barrio && !sinExplorar && (
             <Link href={`/explorar/#q=${encodeURIComponent('departamentos en pozo en ' + barrio)}`} className="inline-flex items-center gap-1 text-[13px] text-secondary hover:text-primary font-medium mt-1.5">
               <span className="material-symbols-outlined text-[16px]">forum</span> Explorá similares conversando
             </Link>
@@ -56,6 +56,10 @@ export default function ProyectosSimilares({ items = [], barrio }) {
               ambientes={i.ambientes}
               entrega={i.entrega}
               desarrolladora={i.desarrolladora}
+              href={i.href}
+              badgeExtra={i.badgeExtra}
+              sinGuardar={i.sinGuardar}
+              impSlug={i.impSlug}
             />
           </div>
         ))}

@@ -1,0 +1,4 @@
+{
+  "_doc": "Terrenos publicados en /terrenos/ (solo con OK del titular; NO inventar). Cada item: { slug, titulo, barrio, barrioSlug, zona ('CABA'|'GBA Norte'|'GBA Oeste'|'GBA Sur'), direccionAprox (nunca la exacta sin OK), m2 (número), frente (m), fondo (m), zonificacion (ej. 'USAM'), fot, m2Construibles (estimado), unidadesEstimadas (número), precioUsd (número o null = 'a consultar'), aceptaCanje (bool), descripcion, fotos [urls], lat, lng (aprox), estado ('disponible'|'reservado'), publicado ('AAAA-MM-DD') }. El contacto del titular NUNCA va acá: las consultas llegan a contacto@.",
+  "items": []
+}
