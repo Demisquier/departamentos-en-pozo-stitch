@@ -1,18 +1,12 @@
 // /api/cron/alertas — corre las alertas a suscriptores (lo llama /api/cron/diario).
 //   ?modo=dry → solo calcula (no envía ni manda resumen). Auth: CRON_SECRET / ?secret=MAIL_SECRET / vercel-cron.
 import { correrAlertas } from "../../../../lib/alertasEnvio";
+import { cronAutorizado } from "../../../../lib/cronAuth";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
 
-function autorizado(req) {
-  const url = new URL(req.url);
-  const auth = req.headers.get("authorization") || "";
-  if (process.env.CRON_SECRET && auth === `Bearer ${process.env.CRON_SECRET}`) return true;
-  if (process.env.MAIL_SECRET && url.searchParams.get("secret") === process.env.MAIL_SECRET) return true;
-  if (!process.env.CRON_SECRET && /vercel-cron/i.test(req.headers.get("user-agent") || "")) return true;
-  return false;
-}
+function autorizado(req) { return cronAutorizado(req, "alertas"); }
 
 export async function GET(req) {
   const modo = new URL(req.url).searchParams.get("modo") === "dry" ? "dry" : "auto";

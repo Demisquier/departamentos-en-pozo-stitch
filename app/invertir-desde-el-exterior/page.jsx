@@ -12,9 +12,9 @@ import AlertaCTA from "../_ui/AlertaCTA";
 import { SITE } from "../../lib/constants";
 
 export const metadata = {
-  title: "Invertir en pozo en Buenos Aires desde el exterior | Departamentos en Pozo",
+  title: "Invertir en pozo en Buenos Aires desde el exterior",
   description:
-    "Guía para argentinos en el exterior e inversores extranjeros que quieren comprar un departamento en pozo en CABA a distancia: cómo funciona, formas de pago, seguimiento de obra y análisis independiente del proyecto.",
+    "Guía para argentinos en el exterior e inversores extranjeros que quieren comprar un departamento en pozo en CABA a distancia: cómo funciona, formas de…",
   alternates: { canonical: "/invertir-desde-el-exterior/" },
   keywords: [
     "invertir en pozo desde el exterior",

@@ -39,10 +39,13 @@ export default function AccionesFicha({
       <div className="lg:sticky lg:top-24 space-y-4">
         {/* Card precio + CTAs */}
         <div className="border border-outline-variant rounded-md p-6 md:p-7 bg-white shadow-soft">
-          <p className="ds-stat__label">Precio</p>
-          <p className="font-headline-md text-[28px] leading-tight text-primary mt-2 mb-1">{precioHeroLabel}</p>
-          {cuotaEstim ? <p className="text-body-md text-secondary font-medium mb-1">≈ {cuotaEstim}</p> : null}
-          {refM2Label ? <p className="text-[13px] text-on-surface-variant mb-1">Referencia: {refM2Label}</p> : null}
+          {/* En mobile el precio ya está en el encabezado de la ficha: acá solo desktop (sin duplicar). */}
+          <div className="hidden lg:block">
+            <p className="ds-stat__label">Precio</p>
+            <p className="font-headline-md text-[26px] leading-tight text-primary mt-2 mb-1">{precioHeroLabel}</p>
+            {cuotaEstim ? <p className="text-body-md text-secondary font-medium mb-1">≈ {cuotaEstim}</p> : null}
+            {refM2Label ? <p className="text-[13px] text-on-surface-variant mb-1">Referencia: {refM2Label}</p> : null}
+          </div>
 
           <dl className="space-y-3 py-5 my-5 border-y border-outline-variant text-[14px]">
             {anticipoLabel && (
@@ -150,7 +153,7 @@ export function Calculadora({ precioNum, comparableNum }) {
           <dd className="text-secondary font-headline-sm text-headline-sm">{fmtUSD(r.cuotaMes)}</dd>
         </div>
       </dl>
-      <p className="text-[11px] text-on-surface-variant mt-2 leading-snug">
+      <p className="text-[12px] text-on-surface-variant mt-2 leading-snug">
         Cuota inicial orientativa. En pozo, las cuotas suelen <strong>ajustar por CAC</strong> (índice de la construcción) durante la obra, así que el valor sube con el tiempo.{" "}
         <a href="/simulador-cuota-cac-pozo/" className="text-secondary font-medium hover:underline">Simular el ajuste CAC →</a>
       </p>
@@ -164,7 +167,7 @@ export function Calculadora({ precioNum, comparableNum }) {
               {r.upside >= 0 ? "+" : ""}{fmtUSD(r.upside)} ({r.upsidePct >= 0 ? "+" : ""}{Math.round(r.upsidePct)}%)
             </span>
           </div>
-          <p className="text-[11px] text-on-surface-variant mt-2">Diferencia estimada vs. un usado terminado comparable en la zona. No es una garantía de revalorización.</p>
+          <p className="text-[12px] text-on-surface-variant mt-2">Diferencia estimada vs. un usado terminado comparable en la zona. No es una garantía de revalorización.</p>
         </div>
       )}
     </div>

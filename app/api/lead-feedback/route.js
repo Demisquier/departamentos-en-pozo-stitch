@@ -4,6 +4,7 @@
 // contacto por desarrolladora. "Cambiar" abre el formulario firmado para cargar el nuevo destino.
 import { firmarFeedback, firmar } from "../../../lib/leadPipeline";
 import { sendMail, resendReady } from "../../../lib/resend";
+import { guard } from "../../../lib/seguridad";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -38,6 +39,7 @@ export async function GET(req) {
 }
 
 export async function POST(req) {
+  { const _rl = await guard(req, "lead-feedback", { limit: 20, windowMs: 60000 }); if (_rl) return _rl; }
   const u = new URL(req.url);
   let sp;
   try { sp = new URLSearchParams(await req.text()); } catch (e) { sp = new URLSearchParams(); }

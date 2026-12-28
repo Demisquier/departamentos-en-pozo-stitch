@@ -2,7 +2,8 @@ import Link from "next/link";
 import { getCorralones, SITE } from "../../lib/wp";
 import Container from "../_ui/Container";
 import JsonLd from "../_ui/JsonLd";
-import Breadcrumb from "../_ui/Breadcrumb";
+import { PageHeader } from "../_ui/ds";
+import { URL_DESTACADOS, RUBROS, hrefRubro } from "../../lib/directorio";
 import AlertaCTA from "../_ui/AlertaCTA";
 import Faq from "../_ui/Faq";
 import DirectorioCorralones from "./DirectorioCorralones";
@@ -11,7 +12,7 @@ export const dynamicParams = !process.env.EXPORT;
 export const revalidate = 600;
 
 export const metadata = {
-  title: "Corralones y materiales de construcción en CABA y GBA | Directorio 2026",
+  title: "Corralones y materiales de construcción en CABA y GBA",
   description:
     "Directorio independiente de corralones, homecenters y fabricantes de materiales en CABA y GBA. Filtrá por rubro y zona, y aprendé a comprar sin pagar de más.",
   alternates: { canonical: `${SITE}/corralones-y-materiales-de-construccion-en-caba/` },
@@ -49,20 +50,19 @@ export default async function CorralonesPage() {
   return (
     <>
       <JsonLd data={schema} />
-      <Container as="main" className="py-10 md:py-14">
-        <Breadcrumb tone="light" sep="/" className="mb-4" items={[
-          { name: "Inicio", href: "/" },
-          { name: "Corralones y materiales" },
-        ]} />
-
-        <h1 className="font-headline-md text-headline-md md:text-display-lg text-primary leading-tight mb-3 max-w-3xl">
-          Corralones y materiales de construcción en CABA y GBA (2026)
-        </h1>
-        <p className="text-body-lg text-on-surface-variant max-w-2xl mb-8">
-          Directorio independiente de corralones, homecenters y fabricantes de materiales, útil para quien encara una obra o refacción. No cobramos por aparecer: solo listamos proveedores con presencia verificable, ordenados por criterios comprobables.
-        </p>
-
+      <div>
+      <PageHeader
+        breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Directorio", href: "/directorio/" }, { name: "Corralones y materiales" }]}
+        eyebrow="Directorio · Corralones y materiales"
+        title="Corralones y materiales de construcción en CABA y GBA (2026)"
+        lead="Corralones, homecenters y fabricantes con presencia verificable, para quien encara una obra o refacción. No cobramos por aparecer: ordenamos por criterios comprobables."
+      />
+      <Container className="py-12 md:py-16">
         <DirectorioCorralones items={items} />
+        <a href={URL_DESTACADOS} className="mt-8 flex items-center justify-between gap-4 rounded-md border border-dashed border-gold/60 bg-white p-5 hover:border-gold transition-colors">
+          <span><span className="block text-[12px] uppercase tracking-[0.14em] text-link-gold">Espacio destacado disponible</span><span className="block text-[15px] text-primary mt-1">Tu corralón o marca primero en este directorio, etiquetado como patrocinado.</span></span>
+          <span className="text-primary text-[13px] shrink-0">Ver planes →</span>
+        </a>
 
         <div className="wp-content max-w-none mt-12">
           <p>Comprar materiales bien puede definir el margen de una obra tanto como el precio del terreno. El costo de construir en Argentina se mueve casi tanto como el índice CAC —el mismo que ajusta las cuotas de un departamento en pozo— y los materiales son su componente principal. Este directorio reúne corralones de barrio, homecenters y fabricantes con presencia verificable en CABA y GBA, para que compares proveedores por rubro y zona antes de pedir presupuesto. Si querés ver cuánto pesa ese ajuste, podés <Link href="/simulador-cuota-cac-pozo/">simular cómo el CAC mueve una cuota en pozo</Link> o leer <Link href="/ajuste-por-cac-en-departamentos-en-pozo-como-funciona-y-como-protegerte/">cómo funciona el ajuste por CAC y cómo protegerte</Link>.</p>
@@ -119,7 +119,7 @@ export default async function CorralonesPage() {
             <li><Link href="/guia-invertir-departamentos-en-pozo-argentina/">Guía para invertir en departamentos en pozo</Link> — si en vez de construir preferís comprar terminado o en obra.</li>
             <li><Link href="/desarrollos-inmobiliarios/">Catálogo de desarrollos en pozo</Link> y <Link href="/alertas-de-lanzamientos-en-pozo/">alertas de nuevos lanzamientos</Link>.</li>
           </ul>
-          <p><strong>Otros directorios:</strong> <Link href="/desarrolladoras-inmobiliarias-en-capital-federal/">desarrolladoras inmobiliarias en Capital Federal</Link> · <Link href="/mejores-inmobiliarias-caba/">mejores inmobiliarias en CABA</Link>.</p>
+          <p><strong>Otros directorios:</strong> {RUBROS.filter((x) => x.slug !== "corralones-y-materiales").map((x, i) => <span key={x.slug}>{i ? " · " : ""}<Link href={hrefRubro(x)}>{x.nombre}</Link></span>)}.</p>
         </div>
 
         <AlertaCTA titulo="¿Vas a construir o invertir en pozo?" texto="Activá una alerta y te avisamos cuando aparezca un nuevo proyecto en pozo que encaje con tu búsqueda, antes de que salga a los portales." cta="Activar mi alerta" />
@@ -128,6 +128,7 @@ export default async function CorralonesPage() {
           Actualizado agosto 2026 · Directorio de análisis independiente. Precios, stock y cobertura de cada proveedor pueden variar: verificá en la fuente oficial antes de comprar. No constituye asesoramiento comercial.
         </p>
       </Container>
+      </div>
     </>
   );
 }

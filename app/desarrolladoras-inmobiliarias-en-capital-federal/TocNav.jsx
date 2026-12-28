@@ -54,7 +54,7 @@ export default function TocNav() {
       }`}
     >
       <nav className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex items-center gap-1 overflow-x-auto py-2">
-        <span className="text-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest pr-2 shrink-0 hidden sm:inline">
+        <span className="text-label-caps text-[12px] text-on-surface-variant uppercase tracking-widest pr-2 shrink-0 hidden sm:inline">
           En esta guía
         </span>
         {items.map((s) => (

@@ -4,6 +4,8 @@ import Link from "next/link";
 import Container from "../_ui/Container";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
+import { PageHeader } from "../_ui/ds";
+import { URL_DESTACADOS, RUBROS, hrefRubro } from "../../lib/directorio";
 import { SITE } from "../../lib/wp";
 import { inmobiliariaSlugPorNombre } from "../../lib/content";
 import { sellosInmoDeNombre } from "../../lib/sellos";
@@ -58,11 +60,16 @@ export default async function ComercializadorasPage() {
   ];
 
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-5xl">
+    <div>
       <JsonLd data={schema} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">Comercializadoras · {mes}</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Inmobiliarias que venden proyectos en pozo y en construcción en CABA</h1>
-      <div className="mt-6 border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl">
+      <PageHeader
+        breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Directorio", href: "/directorio/" }, { name: "Inmobiliarias que venden pozo" }]}
+        eyebrow={`Directorio · Comercializadoras · ${mes}`}
+        title="Inmobiliarias que venden proyectos en pozo y en construcción en CABA"
+        lead="Las comercializadoras con más proyectos en pozo de nuestro catálogo: cuántos venden, en qué barrios y si su matrícula está verificada."
+      />
+    <Container className="py-12 md:py-16 max-w-5xl">
+      <div className="border-l-2 border-gold bg-white p-5 rounded-r-md">
         <p className="text-body-lg text-primary"><strong>Respuesta rápida:</strong> {lista.length} inmobiliarias comercializan 2 o más proyectos en pozo de nuestro catálogo. Las que más venden hoy: {lista.slice(0, 3).map((r) => `${r.nombre} (${r.n})`).join(", ")}. Comprar por la comercializadora o directo a la desarrolladora suele tener el mismo precio.</p>
       </div>
 
@@ -84,12 +91,23 @@ export default async function ComercializadorasPage() {
       </div>
       <p className="text-[12.5px] text-on-surface-variant mt-2">Fuente: comercializadora informada en cada ficha activa. Matrícula verificada en el padrón CUCICBA. Actualizado {mes}.</p>
 
+      <a href={URL_DESTACADOS} className="mt-10 flex items-center justify-between gap-4 rounded-md border border-dashed border-gold/60 bg-white p-5 hover:border-gold transition-colors">
+        <span><span className="block text-[12px] uppercase tracking-[0.14em] text-link-gold">Espacio destacado disponible</span><span className="block text-[15px] text-primary mt-1">Tu inmobiliaria primero en este listado, etiquetada como patrocinada.</span></span>
+        <span className="text-primary text-[13px] shrink-0">Ver planes →</span>
+      </a>
       <div className="mt-10 grid md:grid-cols-3 gap-4">
         {[["Mejores inmobiliarias de CABA", "/mejores-inmobiliarias-caba/"], ["Desarrolladoras y constructoras en CABA", "/desarrolladoras-inmobiliarias-en-capital-federal/"], ["¿Sos inmobiliaria? Publicá tus proyectos", "/soy-inmobiliaria/"]].map(([t, h]) => (
           <Link key={h} href={h} className="block rounded-xl border border-outline-variant p-4 hover:border-link-gold font-semibold text-primary">{t} →</Link>
         ))}
       </div>
       <Faq items={faq} title="Preguntas frecuentes" />
+      <nav aria-label="Otros rubros del directorio" className="mt-16 pt-10 border-t border-outline-variant">
+        <h2 className="ds-eyebrow mb-5">Otros rubros del directorio</h2>
+        <ul className="flex flex-wrap gap-2">
+          {RUBROS.filter((x) => x.slug !== "inmobiliarias").map((x) => <li key={x.slug}><Link href={hrefRubro(x)} className="inline-block text-[13.5px] px-4 py-2 rounded border border-outline-variant bg-white text-primary hover:border-primary transition-colors">{x.nombre}</Link></li>)}
+        </ul>
+      </nav>
     </Container>
+    </div>
   );
 }

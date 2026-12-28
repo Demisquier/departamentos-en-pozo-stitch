@@ -7,6 +7,7 @@ import { BARRIO_NOMBRE } from "../../lib/barrios";
 import Container from "../_ui/Container";
 import JsonLd from "../_ui/JsonLd";
 import FilterChip from "../_ui/FilterChip";
+import { sanitizarHtml } from "../../lib/sanitizar";
 
 export default function BarrioView({
   content,
@@ -29,7 +30,7 @@ export default function BarrioView({
         {/* Header estilo hub + chip de filtro: la página de barrio se siente el mismo
             hub con un filtro aplicado, fácil de volver a "todas". */}
         {!contenidoTieneH1 && (
-          <h1 className="font-headline-md text-headline-md md:text-display-lg text-primary leading-tight mb-4">
+          <h1 className="ds-title mb-4">
             Desarrolladoras en {BARRIO_NOMBRE[barrioSlug] || barrioSlug}
           </h1>
         )}
@@ -48,7 +49,7 @@ export default function BarrioView({
         )}
         <div
           className="wp-content prose max-w-none text-body-md text-on-surface-variant mt-8"
-          dangerouslySetInnerHTML={{ __html: usaDirectorioBarrio ? (barrioBefore + barrioAfter) : content }}
+          dangerouslySetInnerHTML={{ __html: sanitizarHtml(usaDirectorioBarrio ? (barrioBefore + barrioAfter) : content) }}
         />
       </Container>
     </article>

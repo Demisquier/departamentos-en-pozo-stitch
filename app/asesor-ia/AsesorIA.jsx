@@ -152,9 +152,9 @@ export default function AsesorIA({ embedded = false, proyectoNombre = "", proyec
                   </div>
                   <div className="p-2">
                     <div className="text-[12.5px] font-medium text-primary leading-snug line-clamp-2">{s.nombre}</div>
-                    {s.barrio && <div className="text-[11px] text-on-surface-variant truncate mt-0.5">{s.barrio}</div>}
+                    {s.barrio && <div className="text-[12px] text-on-surface-variant truncate mt-0.5">{s.barrio}</div>}
                     <div className="text-[12px] text-secondary font-medium mt-1">{s.precioDesde ? `Desde USD ${Number(s.precioDesde).toLocaleString("es-AR")}` : "Consultar"}</div>
-                    {(s.ambientes || s.entregaLabel) && <div className="text-[10.5px] text-on-surface-variant mt-0.5 truncate">{[s.ambientes, s.entregaLabel].filter(Boolean).join(" · ")}</div>}
+                    {(s.ambientes || s.entregaLabel) && <div className="text-[12px] text-on-surface-variant mt-0.5 truncate">{[s.ambientes, s.entregaLabel].filter(Boolean).join(" · ")}</div>}
                   </div>
                 </Link>
               ))}

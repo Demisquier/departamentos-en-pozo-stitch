@@ -8,7 +8,10 @@
 //   - ...rest:   id, aria-*, style, etc. pasan tal cual.
 const BASE = "max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop";
 
-export default function Container({ as: Tag = "div", className = "", children, ...rest }) {
+export default function Container({ as = "div", className = "", children, ...rest }) {
+  // A11y: el layout ya envuelve todo en el único <main id="contenido">; un "main" anidado
+  // duplicaba el landmark (auditoría 28/12). Se renderiza como <div>.
+  const Tag = as === "main" ? "div" : as;
   return (
     <Tag className={className ? `${BASE} ${className}` : BASE} {...rest}>
       {children}

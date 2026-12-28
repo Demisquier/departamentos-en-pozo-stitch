@@ -9,6 +9,7 @@ import JsonLd from "../_ui/JsonLd";
 import Breadcrumb from "../_ui/Breadcrumb";
 import Button from "../_ui/Button";
 import PageHeader from "../_ui/PageHeader";
+import { sanitizarHtml, sanitizarInline } from "../../lib/sanitizar";
 
 export default function PageView({ node, type, title, img, content, schema }) {
   return (
@@ -39,7 +40,7 @@ export default function PageView({ node, type, title, img, content, schema }) {
         )}
         <h1
           className="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg max-w-4xl"
-          dangerouslySetInnerHTML={{ __html: title }}
+          dangerouslySetInnerHTML={{ __html: sanitizarInline(title) }}
         />
       </PageHeader>
 
@@ -51,7 +52,7 @@ export default function PageView({ node, type, title, img, content, schema }) {
 
       <div
         className="wp-content max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop py-14"
-        dangerouslySetInnerHTML={{ __html: content }}
+        dangerouslySetInnerHTML={{ __html: sanitizarHtml(content) }}
       />
 
       {type === "post" && (

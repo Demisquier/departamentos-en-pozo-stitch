@@ -30,9 +30,9 @@ function Card({ d }) {
           <div className="flex items-start justify-between gap-2">
             <h3 className="font-headline-sm text-[16px] leading-tight text-primary">{d.slug && d.landeable ? <Link href={`/inmobiliaria/${d.slug}/`} className="hover:text-secondary hover:underline">{d.nombre}</Link> : d.nombre}</h3>
             {showBadge ? (
-              <span className="shrink-0 text-[11px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2.5 py-1 rounded-lg">{d.badge}</span>
+              <span className="shrink-0 text-[12px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2.5 py-1 rounded-lg">{d.badge}</span>
             ) : d.destacada ? (
-              <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-label-caps uppercase tracking-wider bg-link-gold text-white px-2.5 py-1 rounded-md shadow-sm">★ Destacada</span>
+              <span className="shrink-0 inline-flex items-center gap-1 text-[12px] font-label-caps uppercase tracking-wider bg-link-gold text-white px-2.5 py-1 rounded-md shadow-sm">★ Destacada</span>
             ) : null}
           </div>
           {matNum ? (
@@ -43,7 +43,7 @@ function Card({ d }) {
             </p>
           ) : null}
           {esPozo && (
-            <span className="mt-1.5 inline-flex w-fit items-center gap-1 text-[10px] font-label-caps uppercase tracking-wider bg-secondary/10 text-secondary px-2 py-0.5 rounded-md">Especialista en pozo</span>
+            <span className="mt-1.5 inline-flex w-fit items-center gap-1 text-[12px] font-label-caps uppercase tracking-wider bg-secondary/10 text-secondary px-2 py-0.5 rounded-md">Especialista en pozo</span>
           )}
         </div>
       </div>
@@ -51,19 +51,19 @@ function Card({ d }) {
       {zonas.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mt-3">
           {zonas.slice(0, 4).map((b) => (
-            <span key={b} className="text-[11px] bg-surface-container text-primary rounded-md px-2 py-0.5">{b}</span>
+            <span key={b} className="text-[12px] bg-surface-container text-primary rounded-md px-2 py-0.5">{b}</span>
           ))}
           {zonas.length > 4 && (
-            <span className="text-[11px] text-on-surface-variant rounded-md px-2 py-0.5" title={zonas.join(", ")}>+{zonas.length - 4} barrios</span>
+            <span className="text-[12px] text-on-surface-variant rounded-md px-2 py-0.5" title={zonas.join(", ")}>+{zonas.length - 4} barrios</span>
           )}
         </div>
       )}
 
       {(d.espec || d.avisos || d.sucursales) && (
         <dl className="mt-3 space-y-1.5 text-[13px]">
-          {d.espec && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[10px] shrink-0 w-20 pt-0.5">Especialidad</dt><dd className="text-primary flex-1">{d.espec}</dd></div>)}
-          {d.avisos && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[10px] shrink-0 w-20 pt-0.5">Avisos</dt><dd className="text-primary flex-1">{d.avisos}</dd></div>)}
-          {d.sucursales && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[10px] shrink-0 w-20 pt-0.5">Estructura</dt><dd className="text-primary flex-1">{d.sucursales}</dd></div>)}
+          {d.espec && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[12px] shrink-0 w-20 pt-0.5">Especialidad</dt><dd className="text-primary flex-1">{d.espec}</dd></div>)}
+          {d.avisos && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[12px] shrink-0 w-20 pt-0.5">Avisos</dt><dd className="text-primary flex-1">{d.avisos}</dd></div>)}
+          {d.sucursales && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[12px] shrink-0 w-20 pt-0.5">Estructura</dt><dd className="text-primary flex-1">{d.sucursales}</dd></div>)}
         </dl>
       )}
 

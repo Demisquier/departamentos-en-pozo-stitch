@@ -16,7 +16,7 @@ export default function AsesorIAPage() {
   return (
     <Container as="main" className="py-3 md:py-14">
       <div className="max-w-xl mx-auto text-center mb-3 md:mb-8">
-        <span className="inline-flex items-center gap-1.5 text-[11px] md:text-[12px] font-label-caps uppercase tracking-wider text-secondary border border-outline-variant rounded-full px-2.5 py-0.5 md:py-1 mb-2 md:mb-3">
+        <span className="inline-flex items-center gap-1.5 text-[12px] md:text-[12px] font-label-caps uppercase tracking-wider text-secondary border border-outline-variant rounded-full px-2.5 py-0.5 md:py-1 mb-2 md:mb-3">
           <span className="material-symbols-outlined text-[15px] md:text-[16px]">auto_awesome</span> Beta
         </span>
         <h1 className="font-headline-md text-[26px] md:text-display-lg text-primary leading-tight mb-1.5 md:mb-3">Asesor IA</h1>

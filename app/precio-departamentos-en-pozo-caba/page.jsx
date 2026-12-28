@@ -7,6 +7,7 @@ import Faq from "../_ui/Faq";
 import AlertaCTA from "../_ui/AlertaCTA";
 import { SITE } from "../../lib/wp";
 import { catalogoConSellos, statsPorBarrio, statsGlobal, statsEntradaPorBarrio, usd, mesAnio } from "../../lib/statsPozo";
+import { descSEO } from "../../lib/seo";
 
 export const revalidate = 86400;
 const URL = `${SITE}/precio-departamentos-en-pozo-caba/`;
@@ -15,7 +16,7 @@ export async function generateMetadata() {
   const g = statsGlobal(await catalogoConSellos());
   return {
     title: { absolute: `Precio m² en Pozo en CABA por Barrio (${new Date().getFullYear()})` },
-    description: `Cuánto cuesta un departamento en pozo en CABA: mediana ${usd(g.medM2)}/m² sobre ${g.nM2} proyectos reales, con tabla por barrio, rango y precio desde. Actualizado ${mesAnio()}.`,
+    description: descSEO(`Cuánto cuesta un departamento en pozo en CABA: mediana ${usd(g.medM2)}/m² sobre ${g.nM2} proyectos reales, con tabla por barrio, rango y precio desde. Actualizado ${mesAnio()}.`),
     alternates: { canonical: URL },
   };
 }

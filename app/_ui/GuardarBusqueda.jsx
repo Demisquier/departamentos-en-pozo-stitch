@@ -59,7 +59,7 @@ export default function GuardarBusqueda({ zonas = "", presupuesto = "", ambiente
         {resumen && <p className="text-[13px] text-on-surface-variant mt-1">Tu búsqueda: {resumen}</p>}
         {form}
         {err && <p className="mt-2 text-[12px] text-error">{err}</p>}
-        <p className="mt-2 text-[11px] text-on-surface-variant">Sin spam. Baja con un clic.</p>
+        <p className="mt-2 text-[12px] text-on-surface-variant">Sin spam. Baja con un clic.</p>
       </div>
     );
   }

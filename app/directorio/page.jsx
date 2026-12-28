@@ -6,7 +6,7 @@ import JsonLd from "../_ui/JsonLd";
 import { PageHeader } from "../_ui/ds";
 import Faq from "../_ui/Faq";
 import { SITE } from "../../lib/constants";
-import { resumenRubros, RUBROS } from "../../lib/directorio";
+import { resumenRubros, RUBROS, hrefRubro, URL_DESTACADOS } from "../../lib/directorio";
 import FormDirectorio from "./FormDirectorio";
 
 export const metadata = {
@@ -27,7 +27,7 @@ export default async function DirectorioHub() {
   const total = rubros.reduce((a, r) => a + r.n, 0);
   const schema = {
     "@context": "https://schema.org", "@type": "CollectionPage", name: "Directorio del real estate en pozo", url: `${SITE}/directorio/`,
-    hasPart: rubros.filter((r) => r.n > 0).map((r) => ({ "@type": "CollectionPage", name: r.nombre, url: `${SITE}/directorio/${r.slug}/` })),
+    hasPart: rubros.filter((r) => r.n > 0).map((r) => ({ "@type": "CollectionPage", name: r.nombre, url: `${SITE}${hrefRubro(r)}` })),
   };
   return (
     <main>
@@ -36,13 +36,13 @@ export default async function DirectorioHub() {
         breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Directorio" }]}
         eyebrow="Directorio B2B"
         title="El ecosistema del pozo, por rubro"
-        lead={`${total.toLocaleString("es-AR")} empresas reales de CABA y GBA: quién desarrolla, quién comercializa y quién provee. Filtrá por zona y entrá a cada ficha.`}
+        lead={`${total.toLocaleString("es-AR")} empresas reales: quién desarrolla, quién construye, quién proyecta, quién comercializa y quién provee. Filtrá por zona y entrá a cada ficha.`}
       />
       <Container className="py-12 md:py-16">
         <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {rubros.map((r) => (
             <li key={r.slug}>
-              <Link href={`/directorio/${r.slug}/`} className="ds-card group p-6 md:p-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+              <Link href={hrefRubro(r)} className="ds-card group p-6 md:p-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                 <span className="w-11 h-11 rounded border border-outline-variant text-gold flex items-center justify-center"><span className="material-symbols-outlined" aria-hidden="true">{r.icon}</span></span>
                 <h2 className="ds-card__title mt-5">{r.nombre}</h2>
                 <p className="text-[13.5px] leading-relaxed text-on-surface-variant mt-2 flex-1">{r.corto}</p>
@@ -56,6 +56,7 @@ export default async function DirectorioHub() {
           <h2 className="ds-h2 mt-3">¿Tu empresa no está? ¿Querés destacarla?</h2>
           <p className="text-on-surface-variant text-[15px] mt-2 mb-8 max-w-measure">Aparecer es gratis. También hay hasta 3 espacios destacados por rubro, siempre etiquetados como patrocinados.</p>
           <FormDirectorio rubros={RUBROS} />
+          <p className="text-[13.5px] text-on-surface-variant mt-6">¿Querés ver cómo funcionan los espacios destacados? <a href={URL_DESTACADOS} className="ds-link">Planes para directorios</a>.</p>
         </section>
         <Faq items={FAQ} title="Preguntas frecuentes" />
       </Container>

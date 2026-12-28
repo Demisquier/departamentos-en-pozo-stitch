@@ -7,21 +7,28 @@
  */
 // CSP en modo REPORT-ONLY: no bloquea nada, sólo reporta a /api/csp-report/ lo que quedaría afuera.
 // Después de ~2 semanas sin reportes legítimos se pasa a "Content-Security-Policy" (enforce).
+// Plan para pasar a "enforce" (ver Seguridad-y-Arquitectura-2026-12.md §CSP):
+//  1) 2 semanas de logs [csp] limpios en Vercel → 2) nonces por request en middleware para
+//  eliminar 'unsafe-inline' en script-src → 3) cambiar la key a "Content-Security-Policy".
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://unpkg.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://va.vercel-scripts.com",
+  "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
-  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://formsubmit.co https://script.google.com https://script.googleusercontent.com https://googleads.g.doubleclick.net https://www.google.com https://vitals.vercel-insights.com",
+  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://formsubmit.co https://script.google.com https://script.googleusercontent.com https://googleads.g.doubleclick.net https://www.google.com https://vitals.vercel-insights.com https://*.supabase.co",
   "frame-src 'self' https://maps.google.com https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com https://td.doubleclick.net https://www.googletagmanager.com",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
   "frame-ancestors 'self'",
   "base-uri 'self'",
-  "form-action 'self' https://formsubmit.co",
+  "form-action 'self' https://formsubmit.co https://www.mercadopago.com.ar https://www.mercadopago.com",
   "object-src 'none'",
   "upgrade-insecure-requests",
   "report-uri /api/csp-report/",
+  "report-to csp",
 ].join("; ");
 
 /** @type {import('next').NextConfig} */
@@ -32,11 +39,18 @@ const nextConfig = {
   // En Vercel se puede quitar para usar ISR/SSR. Controlado por env EXPORT=1.
   ...(process.env.EXPORT ? { output: "export" } : {}),
   images: {
+    // Optimización apagada a propósito: ~9.000 fotos de 70+ hosts de terceros dispararían el
+    // costo de Image Optimization de Vercel y Next 14 tiene un advisory de DoS en el optimizer
+    // self-hosted. Plan: migrar las fotos a un bucket propio (R2/S3 + CDN) y recién ahí
+    // activar optimización sólo para ese host (ver doc de arquitectura).
     unoptimized: true,
     remotePatterns: [
-      // WordPress eliminado: las imágenes son locales (/public). Sólo queda el host de
-      // placeholders Stitch (a reemplazar por imágenes propias).
       { protocol: "https", hostname: "lh3.googleusercontent.com" },
+      // Hosts principales de fotos del catálogo (derivados de data/*.json, dic-2026).
+      ...["imgar.zonapropcdn.com", "images.weserv.nl", "kkevijpywsidvjgujztg.supabase.co", "img.toribioachaval.com",
+        "static.tokkobroker.com", "images.squarespace-cdn.com", "static.wixstatic.com", "framerusercontent.com",
+        "d1v2p1s05qqabi.cloudfront.net", "d1acdg20u0pmxj.cloudfront.net", "proaimg.s3-sa-east-1.amazonaws.com",
+        "images.pexels.com", "departamentosenpozo.com.ar"].map((hostname) => ({ protocol: "https", hostname })),
     ],
   },
   // Headers de seguridad en TODAS las respuestas (antes solo estaba HSTS). No incluimos CSP
@@ -55,8 +69,21 @@ const nextConfig = {
           { key: "Content-Security-Policy-Report-Only", value: CSP },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
           { key: "X-DNS-Prefetch-Control", value: "on" },
+          { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
+          { key: "Report-To", value: '{"group":"csp","max_age":10886400,"endpoints":[{"url":"/api/csp-report/"}]}' },
+          { key: "Reporting-Endpoints", value: 'csp="/api/csp-report/"' },
         ],
       },
+      // Assets estáticos propios: caché larga en el navegador y en la CDN.
+      ...["/wp-content/:path*", "/marca/:path*", "/img/:path*", "/fonts/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+      })),
+      // Endpoints de cron y APIs sensibles: nunca cachear.
+      ...["/api/cron/:path*", "/api/send/:path*", "/api/lead/:path*", "/api/errores/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex" }],
+      })),
       // Reportes y panel privados: nunca indexar, no cachear, no filtrar el token por Referer.
       ...["/panel", "/panel/:path*", "/api/panel/:path*"].map((source) => ({
         source,
@@ -70,6 +97,9 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: "/directorio/desarrolladoras/", destination: "/desarrolladoras-inmobiliarias-en-capital-federal/", permanent: true },
+      { source: "/directorio/inmobiliarias/", destination: "/inmobiliarias-que-venden-proyectos-en-pozo/", permanent: true },
+      { source: "/directorio/corralones-y-materiales/", destination: "/corralones-y-materiales-de-construccion-en-caba/", permanent: true },
       // www → apex, permanente (308). Antes Vercel lo hacía con 307 temporal.
       { source: "/:path*", has: [{ type: "host", value: "www.departamentosenpozo.com.ar" }], destination: "https://departamentosenpozo.com.ar/:path*", permanent: true },
 

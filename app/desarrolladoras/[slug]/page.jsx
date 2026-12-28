@@ -7,6 +7,9 @@ import LogoAvatar from "../../_ui/LogoAvatar";
 import JsonLd from "../../_ui/JsonLd";
 import { SellosChips, SellosDetalle } from "../../_ui/SellosDev";
 import { sellosDeSlug } from "../../../lib/sellos";
+import { devIndexable } from "../../../lib/indexabilidad";
+import { tituloSEO, descSEO } from "../../../lib/seo";
+import { sanitizarInline } from "../../../lib/sanitizar";
 
 export const dynamicParams = !process.env.EXPORT;
 export const revalidate = 600;
@@ -28,12 +31,14 @@ export async function generateMetadata({ params }) {
   const barrios = Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([b]) => b).slice(0, 2);
   const enB = barrios.length ? ` en ${barrios.join(" y ")}` : "";
   return {
-    title: n > 0
+    title: tituloSEO(n > 0
       ? `${nombre}: Obras, Proyectos en Pozo y Opiniones (2026)`
-      : `${nombre}: Desarrolladora, Obras y Opiniones (2026)`,
-    description: n > 0
+      : `${nombre}: Desarrolladora, Obras y Opiniones (2026)`),
+    description: descSEO(n > 0
       ? `${nombre}: ${n} proyecto${n === 1 ? "" : "s"} en pozo${enB} con precio, entrega y obras verificadas. ¿Es confiable? Mirá sus sellos y contactá directo, sin intermediarios.`
-      : `${nombre}: proyectos, obras entregadas y trayectoria como desarrolladora en CABA. Análisis independiente, sin pauta.`,
+      : `${nombre}: proyectos, obras entregadas y trayectoria como desarrolladora en CABA. Análisis independiente, sin pauta.`),
+    // Perfil sin proyectos publicados ni sellos ni descripción propia = thin → noindex, follow (auditoría 28/12).
+    robots: devIndexable(r?.dev, n) ? undefined : { index: false, follow: true },
     alternates: { canonical: `/desarrolladoras/${params.slug}/` },
   };
 }
@@ -122,7 +127,7 @@ export default async function DesarrolladoraLanding({ params }) {
         <div className="flex-1">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-headline-md text-headline-md md:text-display-lg text-primary leading-tight">{dev.nombre}</h1>
-            {dev.badge ? <span className="text-[11px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2.5 py-1 rounded-lg">{dev.badge}</span> : null}
+            {dev.badge ? <span className="text-[12px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2.5 py-1 rounded-lg">{dev.badge}</span> : null}
           </div>
           <SellosChips data={sellos} className="mt-2" />
           {dev.anios ? <p className="text-on-surface-variant mt-1">{dev.anios}</p> : null}
@@ -182,14 +187,14 @@ export default async function DesarrolladoraLanding({ params }) {
               <Link key={p.slug} href={`/desarrollos-inmobiliarios/${p.slug}/`} className="group flex flex-col bg-surface border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all">
                 <div className="relative aspect-[4/3] overflow-hidden bg-surface-container-high">
                   {img ? <img src={img} alt={nombre} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /> : <div className="w-full h-full flex items-center justify-center"><span className="material-symbols-outlined text-outline-variant text-4xl">image</span></div>}
-                  <span className="absolute top-3 left-3 bg-primary/90 text-white px-2.5 py-1 rounded font-label-caps text-[10px] tracking-widest">EN POZO</span>
+                  <span className="absolute top-3 left-3 bg-primary/90 text-white px-2.5 py-1 rounded font-label-caps text-[12px] tracking-widest">EN POZO</span>
                 </div>
                 <div className="p-5 flex flex-col flex-1">
-                  <h3 className="font-headline-sm text-headline-sm text-primary leading-tight" dangerouslySetInnerHTML={{ __html: nombre }} />
+                  <h3 className="font-headline-sm text-headline-sm text-primary leading-tight" dangerouslySetInnerHTML={{ __html: sanitizarInline(nombre) }} />
                   {barrio && <p className="text-on-surface-variant text-[13px] mt-1">{barrio}</p>}
                   <div className="mt-4 pt-4 border-t border-outline-variant flex items-end justify-between">
                     <div>
-                      <span className="font-label-caps text-[10px] tracking-widest text-on-surface-variant block">DESDE</span>
+                      <span className="font-label-caps text-[12px] tracking-widest text-on-surface-variant block">DESDE</span>
                       {precio ? <span className="text-primary font-headline-sm text-headline-sm">USD {String(precio).replace(/[^\d]/g, "")}<span className="text-[13px] text-on-surface-variant"> /m²</span></span> : (precioDesdeCard ? <span className="text-primary font-headline-sm text-headline-sm">USD {Number(String(precioDesdeCard).replace(/[^\d]/g, "")).toLocaleString("es-AR")}</span> : <span className="text-on-surface-variant font-headline-sm text-headline-sm">Consultar</span>)}
                     </div>
                     {entrega && <span className="text-[12px] text-on-surface-variant">Entrega {entrega}</span>}

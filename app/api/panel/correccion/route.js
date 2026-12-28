@@ -1,3 +1,4 @@
+import { guard } from "../../../../lib/seguridad";
 // /api/panel/correccion — Desde el panel privado de cada empresa: pedir corrección de datos/fotos de una ficha
 // o confirmar que los datos están correctos (insignia "Datos verificados"). Valida el token firmado de la empresa (lib/panelAcceso)
 // y manda el pedido a contacto@ (único destino). Nada se publica solo: se revisa y se aplica a mano.
@@ -10,6 +11,7 @@ const esc = (s) => String(s || "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">"
 const ultimos = new Map();
 
 export async function POST(req) {
+  { const _rl = await guard(req, "correccion", { limit: 5 }); if (_rl) return _rl; }
   let b = {};
   try { b = await req.json(); } catch (e) {}
   const { empresa, t, tipo, slug, proyecto, campo, valor, email, nombre } = b;

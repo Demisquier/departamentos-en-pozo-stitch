@@ -7,6 +7,7 @@ import Container from "../_ui/Container";
 import JsonLd from "../_ui/JsonLd";
 import SectionTitle from "../_ui/SectionTitle";
 import Faq from "../_ui/Faq";
+import { sanitizarHtml } from "../../lib/sanitizar";
 
 // FAQ única (visible + FAQPage schema). 8 preguntas citables, respuesta directa en la
 // 1ª oración (formato AEO). Fuente de verdad: el HTML editorial NO repite estas FAQ.
@@ -37,7 +38,7 @@ export async function generateMetadata() {
     openGraph: { ...(m.openGraph || {}), images: (m.openGraph && m.openGraph.images && m.openGraph.images.length) ? m.openGraph.images : ["/opengraph-image"] },
     title: "Mejores Inmobiliarias de CABA: Ranking y Listado 2026",
     description:
-      "Ranking y listado de inmobiliarias de Capital Federal por barrio, con matrícula CUCICBA verificada, reconocimientos y los proyectos en pozo que venden. Compará y contactá gratis.",
+      "Ranking y listado de inmobiliarias de Capital Federal por barrio, con matrícula CUCICBA verificada, reconocimientos y los proyectos en pozo que venden.",
   };
 }
 
@@ -100,9 +101,9 @@ export default async function InmobiliariasPage() {
         </nav>
         {html ? (
           <>
-            <div className="wp-content prose max-w-none text-body-md text-on-surface-variant" dangerouslySetInnerHTML={{ __html: before }} />
+            <div className="wp-content prose max-w-none text-body-md text-on-surface-variant" dangerouslySetInnerHTML={{ __html: sanitizarHtml(before) }} />
             {useCpt && <DirectorioInmo items={marcarInmoVerificadas(items)} chipsComoLinks />}
-            {after && <div className="wp-content prose max-w-none text-body-md text-on-surface-variant" dangerouslySetInnerHTML={{ __html: after }} />}
+            {after && <div className="wp-content prose max-w-none text-body-md text-on-surface-variant" dangerouslySetInnerHTML={{ __html: sanitizarHtml(after) }} />}
 
             {/* Cluster interno: links REALES a las páginas por barrio (SEO + navegación). */}
             {barrios.length > 0 && (

@@ -6,7 +6,7 @@ import SoyDesarrolladoraForm from "./SoyDesarrolladoraForm";
 
 export const metadata = {
   title: "Soy desarrolladora — actualizá tus datos | Departamentos en Pozo",
-  description: "Listamos desarrolladoras y proyectos en pozo de CABA con datos públicos, no validados oficialmente. Si sos la desarrolladora y querés actualizar tus datos, sumar un proyecto o conversar, escribinos.",
+  description: "Listamos desarrolladoras y proyectos en pozo de CABA con datos públicos, no validados oficialmente.",
   alternates: { canonical: `${SITE}/soy-desarrolladora/` },
 };
 

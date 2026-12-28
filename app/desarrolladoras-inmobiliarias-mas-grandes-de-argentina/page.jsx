@@ -25,9 +25,9 @@ const sinCifras = (t) => String(t || "")
   .replace(/\s{2,}/g, " ").trim();
 
 export const metadata = {
-  title: "Las Desarrolladoras Inmobiliarias más Grandes de Argentina (2026): Ranking por Escala",
+  title: "Desarrolladoras más grandes de Argentina: ranking 2026",
   description:
-    "Cuáles son las desarrolladoras inmobiliarias más grandes de Argentina por escala de obra y proyectos insignia: Consultatio, IRSA, Aisenson, Argencons, GNV y más. Con sellos verificados, sin ranking pago.",
+    "Cuáles son las desarrolladoras inmobiliarias más grandes de Argentina por escala de obra y proyectos insignia: Consultatio, IRSA, Aisenson, Argencons…",
   alternates: { canonical: `${SITE}${PATH}` },
 };
 

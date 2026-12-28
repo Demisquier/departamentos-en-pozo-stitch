@@ -10,9 +10,9 @@ import JsonLd from "../_ui/JsonLd";
 import { SITE, CONTACT_EMAIL } from "../../lib/constants";
 
 export const metadata = {
-  title: "Publicá tu Proyecto en Pozo | Portal para Desarrolladoras y Comercializadoras",
+  title: "Publicá tu proyecto en pozo gratis | Para desarrolladoras",
   description:
-    "¿Sos desarrolladora o comercializadora? Publicá o actualizá tu proyecto en pozo en Departamentos en Pozo y recibí consultas de compradores directo a tu equipo. Tráfico orgánico creciente, sin costo.",
+    "¿Sos desarrolladora o comercializadora? Publicá o actualizá tu proyecto en pozo en Departamentos en Pozo y recibí consultas de compradores directo a tu…",
   alternates: { canonical: "/publica-tu-proyecto/" },
   keywords: [
     "publicar proyecto en pozo",

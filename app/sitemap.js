@@ -1,8 +1,9 @@
 import { terrenos as terrenosSitemap } from "../lib/terrenos";
-import { getAllPages, getPosts, getDesarrollos, getCategories, getDesarrolladoras, getInmobiliarias, getInmobiliariasExtra, rel } from "../lib/wp";
+import { getAllPages, getPosts, getDesarrollos, getCategories, getDesarrolladoras, getInmobiliarias, getInmobiliariasExtra, getDesarrolladoraBySlug, rel } from "../lib/wp";
 import { SITE as BASE } from "../lib/constants";
 import { ZONA_INMO_LABEL, BARRIO_CATALOGO, matchBarrioCatalogo } from "../lib/barrios";
 import { mapDesarrollos } from "../lib/catalogo";
+import { devIndexable } from "../lib/indexabilidad";
 import { proyectosUY, CIUDADES } from "../lib/uruguay";
 import UY from "../data/uruguay.json";
 
@@ -29,7 +30,7 @@ const e = (u, lastModified) => (lastModified ? { url: BASE + u, lastModified } :
 // Guías fusionadas con 301 (next.config.js): no van al sitemap.
 const REDIR = new Set(["contrato-de-pozo-en-argentina-clausulas-clave-que-deberias-entender-antes-de-firmar", "precios-de-departamentos-en-pozo-por-barrio-en-caba-2026", "indice-precios-pozo-caba-por-barrio", "8-desarrolladoras-de-departamentos-en-pozo-en-caba-con-proyectos-entregados", "desarrolladoras-de-departamentos-en-pozo-como-evaluarlas-y-reducir-riesgos-al-invertir", "como-elegir-escribano-para-comprar-en-pozo", "mejores-barrios-para-invertir-en-pozo-en-caba-como-elegir-zona-sin-equivocarte", "tendencias-en-departamentos-en-pozo-tipologias-amenities-y-que-se-vende-mas-facil", "estrategia-alquiler-en-pozo-que-tipologia-comprar-y-como-asegurar-demanda", "estrategia-reventa-en-pozo-cuando-entrar-cuando-salir-y-como-maximizar-ganancia", "como-elegir-un-emprendimiento-en-pozo-guia-completa-para-reducir-riesgo"]);
 
-const FIJAS = ["/", "/desarrollos-inmobiliarios/", "/buscar/", "/contacto/", "/sobre-nosotros/", "/novedades/", "/simulador-cuota-cac-pozo/", "/alertas-de-lanzamientos-en-pozo/", "/invertir-desde-el-exterior/", "/corralones-y-materiales-de-construccion-en-caba/", "/videos-de-emprendimientos-en-pozo/", "/desarrolladoras-inmobiliarias-mas-grandes-de-argentina/", "/ranking-desarrolladoras-confiables/", "/desarrolladoras-con-obras-entregadas/", "/desarrolladoras-premiadas/", "/metodologia-sellos-desarrolladoras/", "/ranking-inmobiliarias-confiables/", "/proyectos-en-pozo-de-desarrolladoras-confiables/", "/politica-de-privacidad/", "/terminos-y-condiciones/", "/creditos-y-fuentes/", "/soy-inmobiliaria/", "/soy-desarrolladora/", "/publica-tu-proyecto/", "/precio-departamentos-en-pozo-caba/", "/departamentos-en-pozo-en-cuotas/", "/inmobiliarias-que-venden-proyectos-en-pozo/", "/departamentos-en-pozo-zona-norte/", "/monoambientes-en-pozo/", "/fideicomiso-al-costo/", "/invertir-en-ladrillo/", "/rentabilidad-alquiler-caba-por-barrio/", "/departamentos-en-construccion/", "/credito-hipotecario-para-comprar-en-pozo/", "/prensa/", "/ranking-desarrolladoras-2026/", "/desarrolladoras/amplifica/", "/terrenos/", "/directorio/", "/anunciantes/"];
+const FIJAS = ["/", "/desarrollos-inmobiliarios/", "/contacto/", "/sobre-nosotros/", "/novedades/", "/simulador-cuota-cac-pozo/", "/alertas-de-lanzamientos-en-pozo/", "/invertir-desde-el-exterior/", "/corralones-y-materiales-de-construccion-en-caba/", "/videos-de-emprendimientos-en-pozo/", "/desarrolladoras-inmobiliarias-mas-grandes-de-argentina/", "/ranking-desarrolladoras-confiables/", "/desarrolladoras-con-obras-entregadas/", "/desarrolladoras-premiadas/", "/metodologia-sellos-desarrolladoras/", "/ranking-inmobiliarias-confiables/", "/proyectos-en-pozo-de-desarrolladoras-confiables/", "/politica-de-privacidad/", "/terminos-y-condiciones/", "/creditos-y-fuentes/", "/soy-inmobiliaria/", "/soy-desarrolladora/", "/publica-tu-proyecto/", "/precio-departamentos-en-pozo-caba/", "/departamentos-en-pozo-en-cuotas/", "/inmobiliarias-que-venden-proyectos-en-pozo/", "/departamentos-en-pozo-zona-norte/", "/monoambientes-en-pozo/", "/fideicomiso-al-costo/", "/invertir-en-ladrillo/", "/rentabilidad-alquiler-caba-por-barrio/", "/departamentos-en-construccion/", "/credito-hipotecario-para-comprar-en-pozo/", "/prensa/", "/ranking-desarrolladoras-2026/", "/desarrolladoras/amplifica/", "/terrenos/", "/directorio/", "/anunciantes/", "/anunciantes/directorios/", "/directorio/constructoras/", "/directorio/estudios-de-arquitectura/", "/directorio/pisos-y-revestimientos/", "/directorio/proveedores-de-obra/", "/directorio/financiacion-y-creditos/", "/directorio/escribanias/"];
 
 async function seccion(id) {
   const out = [];
@@ -77,7 +78,14 @@ async function seccion(id) {
       const mod = {};
       for (const x of desa || []) mod[x.slug] = d(x.modified);
       const ultimo = (slugs) => { const f = (slugs || []).map((s) => mod[s]).filter(Boolean); return f.length ? new Date(Math.max(...f.map((x) => x.getTime()))) : undefined; };
-      for (const x of devs || []) if (x.slug) out.push(e(`/desarrolladoras/${x.slug}/`, ultimo(x.proyectosSlug)));
+      // Perfiles de desarrolladora: solo los indexables (misma regla que la plantilla, lib/indexabilidad.js).
+      for (const x of devs || []) {
+        if (!x.slug) continue;
+        const r = await getDesarrolladoraBySlug(x.slug);
+        const prj = (r && r.proyectos) || [];
+        if (!devIndexable(x, prj.length)) continue;
+        out.push(e(`/desarrolladoras/${x.slug}/`, ultimo(prj.map((p) => p.slug))));
+      }
       // Inmobiliarias: la landing es noindex si es "sintética" (extra) con <2 proyectos publicados
       // (app/inmobiliaria/[slug]/page.jsx). Antes se contaban proyectos cargados, no publicados → 5 noindex en el sitemap.
       const vistos = new Set();

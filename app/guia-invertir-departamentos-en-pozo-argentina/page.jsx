@@ -1,5 +1,7 @@
+import { tituloSEO } from "../../lib/seo";
 import { getPageBySlug } from "../../lib/wp";
 import { SITE } from "../../lib/constants";
+import { sanitizarHtml, sanitizarInline } from "../../lib/sanitizar";
 
 const SLUG = "guia-invertir-departamentos-en-pozo-argentina";
 
@@ -11,7 +13,7 @@ export async function generateMetadata() {
   const clean = (page?.title?.rendered || "Cómo invertir en departamentos en pozo en Argentina 2026")
     .replace(/<[^>]*>/g, "")
     .replace(/&amp;/g, "&");
-  return { title: `${clean} — Departamentos en Pozo`, alternates: { canonical: `${SITE}/guia-invertir-departamentos-en-pozo-argentina/` } };
+  return { title: tituloSEO(`${clean} — Departamentos en Pozo`), alternates: { canonical: `${SITE}/guia-invertir-departamentos-en-pozo-argentina/` } };
 }
 
 export default async function GuiaPillarPage() {
@@ -27,7 +29,7 @@ export default async function GuiaPillarPage() {
   const bodyHtml = page?.content?.rendered || "";
 
   return (
-    <main>
+    <div>
       {/* Editorial Hero Section */}
       <section className="relative bg-primary-container text-on-primary overflow-hidden border-b border-outline-variant">
         <div className="grid grid-cols-1 md:grid-cols-12 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop min-h-[70vh] items-center">
@@ -39,7 +41,7 @@ export default async function GuiaPillarPage() {
             </div>
             <h1
               className="font-display-lg text-display-lg-mobile md:text-display-lg mb-8 leading-tight"
-              dangerouslySetInnerHTML={{ __html: titleHtml }}
+              dangerouslySetInnerHTML={{ __html: sanitizarInline(titleHtml) }}
             />
             <p className="font-body-lg text-body-lg text-on-primary-container max-w-2xl mb-10">
               Descubra las estrategias de capitalización más sólidas para el mercado inmobiliario
@@ -118,7 +120,7 @@ export default async function GuiaPillarPage() {
               prose-td:py-6 prose-td:text-on-surface-variant
               prose-li:font-body-md prose-li:text-body-md prose-li:mb-2
               prose-img:my-8"
-            dangerouslySetInnerHTML={{ __html: bodyHtml }}
+            dangerouslySetInnerHTML={{ __html: sanitizarHtml(bodyHtml) }}
           />
         </article>
       </div>
@@ -152,6 +154,6 @@ export default async function GuiaPillarPage() {
         <div className="absolute top-0 right-0 w-96 h-96 bg-link-gold opacity-5 blur-[120px] rounded-full" />
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary opacity-5 blur-[80px] rounded-full" />
       </section>
-    </main>
+    </div>
   );
 }

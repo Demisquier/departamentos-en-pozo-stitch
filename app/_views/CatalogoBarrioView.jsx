@@ -8,6 +8,7 @@ import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import AlertaCTA from "../_ui/AlertaCTA";
 import GuiasRelacionadas from "../_ui/GuiasRelacionadas";
+import { sanitizarHtml } from "../../lib/sanitizar";
 
 export default function CatalogoBarrioView({ slug, label, items, intro, schema }) {
   const n = items.length;
@@ -84,7 +85,7 @@ export default function CatalogoBarrioView({ slug, label, items, intro, schema }
           {intro && (
             <div
               className="mt-4 text-on-surface-variant font-body-lg text-body-lg max-w-2xl space-y-3 [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-2"
-              dangerouslySetInnerHTML={{ __html: intro }}
+              dangerouslySetInnerHTML={{ __html: sanitizarHtml(intro) }}
             />
           )}
         </div>

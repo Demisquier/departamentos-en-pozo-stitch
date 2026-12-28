@@ -1,13 +1,12 @@
 // /uruguay/ — Hub: departamentos en pozo en Uruguay para inversores argentinos.
 import Link from "next/link";
-import { Suspense } from "react";
-import BuscadorUY from "./BuscadorUY";
+import CatalogoFiltros from "../desarrollos-inmobiliarios/CatalogoFiltros";
 import Container from "../_ui/Container";
 import { PageHeader } from "../_ui/ds";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
-import { GridUY, NavUY, AvisoUY } from "./_ui";
-import { proyectosUY, ordenar, stats, usd, CIUDADES, SITE, porCiudad, paraBuscador } from "../../lib/uruguay";
+import { AvisoUY, paraCatalogoUY, CIUDADES_UY } from "./_ui";
+import { proyectosUY, ordenar, stats, usd, CIUDADES, SITE, porCiudad } from "../../lib/uruguay";
 
 export const metadata = {
   title: { absolute: "Departamentos en Pozo en Uruguay: Montevideo y Punta del Este (2026)" },
@@ -40,10 +39,8 @@ export default function UruguayHub() {
         lead={<>Relevamos <strong className="text-primary font-medium">{s.n} proyectos en pozo y en construcción</strong> en Montevideo, Punta del Este y Ciudad de la Costa, {s.vp} de ellos bajo <Link className="ds-link" href="/uruguay/vivienda-promovida/">Vivienda Promovida</Link>. {s.min ? <>El precio de entrada más bajo publicado es <strong className="text-primary font-medium">{usd(s.min)}</strong>. </> : null}Datos tomados de la web de cada desarrolladora, con contacto directo y sin intermediarios.</>}
       />
     <Container className="py-12 md:py-16">
-      <h2 className="ds-h2 mb-6">Buscá tu proyecto en Uruguay</h2>
-      <Suspense fallback={<GridUY items={todos} />}>
-        <BuscadorUY items={paraBuscador(todos)} />
-      </Suspense>
+      <h2 className="sr-only">Buscá tu proyecto en Uruguay</h2>
+      <CatalogoFiltros items={paraCatalogoUY(todos)} region="uy" ciudades={CIUDADES_UY} mapCenter={[-34.9, -56.16]} />
 
       <h2 className="ds-h2 mt-24 mb-8">Explorá por ciudad</h2>
       <div className="grid md:grid-cols-3 gap-6 mb-4">

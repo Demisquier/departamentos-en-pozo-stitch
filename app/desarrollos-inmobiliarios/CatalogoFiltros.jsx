@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import ProjectCard from '../_ui/ProjectCard';
 import BarrioModal from '../_ui/BarrioModal';
 import GuardarBusqueda from '../_ui/GuardarBusqueda';
+import { useCargarMas, CargarMas } from '../_ui/ds/Listado';
 import { leerAfinidad, puntajeAfinidad, grupoPers, encajaPerfil } from '../../lib/afinidad';
 
 // Normaliza un nombre de barrio (saca acentos, minúsculas) para dedupe/match acento-insensible.
@@ -26,7 +27,7 @@ const PRECIO_M2_LBL = { hasta3000: 'Hasta USD 3.000/m²', '3000a4500': 'USD 3.00
 const esSellado = (i) => !!(i && i.sellos && i.sellos.length);
 
 // --- Mapa (Leaflet cargado por CDN, sin dependencias de build). Muestra pines con precio. ---
-function MapaListado({ items, heightClass = "h-[560px] md:h-[640px]" }) {
+function MapaListado({ items, heightClass = "h-[560px] md:h-[640px]", center = [-34.6, -58.44] }) {
   const ref = useRef(null);
   const mapRef = useRef(null);
 
@@ -58,7 +59,7 @@ function MapaListado({ items, heightClass = "h-[560px] md:h-[640px]" }) {
     ensureL().then((L) => {
       if (cancel || !ref.current) return;
       if (!mapRef.current) {
-        mapRef.current = L.map(ref.current, { scrollWheelZoom: false }).setView([-34.6, -58.44], 12);
+        mapRef.current = L.map(ref.current, { scrollWheelZoom: false }).setView(center, 12);
         L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
           attribution: 'Tiles &copy; Esri', maxZoom: 16,
         }).addTo(mapRef.current);
@@ -136,7 +137,13 @@ function FiltroMenu({ label, activeLabel, children, panelClass = 'min-w-[240px]'
 
 // item: { slug, nombre, barrio, direccion, precio, precioM2, precioDesde, precioLabel,
 //         ambientes, ambientesNums, entrega, entregaAnio, financiacion, desarrolladora, etapa, imagen, lat, lng }
-export default function CatalogoFiltros({ items, barrioFijo = null, toggle = null }) {
+// region: 'ar' (catálogo Argentina, default) | 'uy' (Uruguay). Misma UI y comportamiento; en 'uy'
+// el selector de barrio pasa a Ciudad + Barrio, se suma el filtro Vivienda Promovida y no hay
+// personalización/alertas (son del catálogo AR). ciudadFija: landing de ciudad UY.
+export default function CatalogoFiltros({ items, barrioFijo = null, toggle = null, region = 'ar', ciudadFija = '', mapCenter = null, ciudades = [] }) {
+  const UY = region === 'uy';
+  const [ciudad, setCiudad] = useState(ciudadFija || '');
+  const [vp, setVp] = useState(false);
   // Principales
   const [barrio, setBarrio] = useState('');
   const [amb, setAmb] = useState('');
@@ -167,6 +174,8 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     if (!barrioFijo && sp.get('barrio')) setBarrio(sp.get('barrio'));
+    if (!ciudadFija && sp.get('ciudad')) setCiudad(sp.get('ciudad'));
+    if (sp.get('vp') === '1') setVp(true);
     if (sp.get('amb')) setAmb(sp.get('amb'));
     if (sp.get('precio')) setPrecio(sp.get('precio'));
     if (sp.get('etapa')) setEtapa(sp.get('etapa'));
@@ -182,7 +191,7 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
   // QA nov-2026 (CLS): la personalización llega después de montar y reordenaba las primeras cards
   // (CLS 0,48 en reingresantes). Hasta que el usuario toca un filtro, las primeras 6 quedan fijas
   // en el orden base y se personaliza del 7 en adelante.
-  const filtKey = JSON.stringify([barrio, amb, precio, precioTotal, etapa, entregaMax, fin, confianza, desarrolladora, orden]);
+  const filtKey = JSON.stringify([ciudad, vp, barrio, amb, precio, precioTotal, etapa, entregaMax, fin, confianza, desarrolladora, orden]);
   const firstKey = useRef(null);
   const [interactuo, setInteractuo] = useState(false);
   useEffect(() => {
@@ -192,6 +201,7 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
 
   // Reingresantes: leer barrios de interés del localStorage (perfil + favoritos) tras montar.
   useEffect(() => {
+    if (UY) return;
     const topB = (b) => { const n = NORM(b); return n.startsWith('palermo') ? 'palermo' : n; };
     const pref = new Set();
     try {
@@ -207,6 +217,7 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     // Grupo 'control' (20%) mantiene el orden genérico: así medimos el lift real en GA4.
+    if (UY) return;
     const g = grupoPers();
     if (g !== 'pers') return;
     const af = leerAfinidad();
@@ -218,6 +229,8 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
   useEffect(() => {
     if (!hydrated.current) return;
     const sp = new URLSearchParams();
+    if (ciudad && !ciudadFija) sp.set('ciudad', ciudad);
+    if (vp) sp.set('vp', '1');
     if (barrio) sp.set('barrio', barrio);
     if (amb) sp.set('amb', amb);
     if (precio !== 'todos') sp.set('precio', precio);
@@ -230,7 +243,7 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
     if (orden !== 'destacados') sp.set('orden', orden);
     const qs = sp.toString();
     window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
-  }, [barrio, amb, precio, etapa, entregaMax, fin, confianza, desarrolladora, precioTotal, orden, barrioFijo]);
+  }, [ciudad, vp, barrio, amb, precio, etapa, entregaMax, fin, confianza, desarrolladora, precioTotal, orden, barrioFijo, ciudadFija]);
 
   // Bloqueo de scroll del body mientras el bottom-sheet mobile está abierto.
   useEffect(() => {
@@ -274,13 +287,14 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
     // Dropdown limpio: dedupe acento-insensible + saca 'barrios' que son direcciones (con número).
     const seen = new Map();
     for (const i of items) {
+      if (UY && ciudad && i.ciudadSlug !== ciudad) continue;
       const b = i.barrio;
       if (!b || [...b].some((c) => c >= '0' && c <= '9')) continue;
       const k = NORM(b);
       if (!seen.has(k)) seen.set(k, b);
     }
     return Array.from(seen.values()).sort((a, b) => a.localeCompare(b, 'es'));
-  }, [items]);
+  }, [items, UY, ciudad]);
   const desarrolladoras = useMemo(
     () => Array.from(new Set(items.map((i) => i.desarrolladora).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'es')),
     [items]
@@ -290,8 +304,12 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
     [items]
   );
 
+  // Orden por precio: en AR es USD/m²; en UY (sin m² publicado) el precio total "desde".
+  const pk = (i) => (UY ? i.precioDesde : i.precio);
   const filtered = useMemo(() => {
     let out = items.filter((i) => {
+      if (ciudad && i.ciudadSlug !== ciudad) return false;
+      if (vp && !i.vp) return false;
       if (barrio && NORM(i.barrio) !== NORM(barrio)) return false;
       if (amb) {
         const nums = i.ambientesNums || [];
@@ -358,12 +376,18 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
         out = [...out].sort((a, b) => score(b) - score(a));
       }
     }
-    else if (orden === 'precio_asc') out = [...out].sort((a, b) => (a.precio ?? Infinity) - (b.precio ?? Infinity));
-    else if (orden === 'precio_desc') out = [...out].sort((a, b) => (b.precio ?? -Infinity) - (a.precio ?? -Infinity));
+    else if (orden === 'precio_asc') out = [...out].sort((a, b) => (pk(a) ?? Infinity) - (pk(b) ?? Infinity));
+    else if (orden === 'precio_desc') out = [...out].sort((a, b) => (pk(b) ?? -Infinity) - (pk(a) ?? -Infinity));
     else if (orden === 'entrega') out = [...out].sort((a, b) => entregaKey(a.entrega) - entregaKey(b.entrega));
     else if (orden === 'nombre') out = [...out].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
     return out;
-  }, [items, barrio, amb, precio, precioTotal, etapa, entregaMax, fin, confianza, desarrolladora, orden, prefBarrios, afinidad, interactuo]);
+  }, [items, ciudad, vp, barrio, amb, precio, precioTotal, etapa, entregaMax, fin, confianza, desarrolladora, orden, prefBarrios, afinidad, interactuo]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pag = useCargarMas(filtered, { resetKey: filtKey });
+
+  const renderCard = (i) => (
+    <ProjectCard key={i.slug} slug={i.slug} nombre={i.nombre} barrio={i.barrio} direccion={i.direccion} precioDesde={i.precioDesde} precioM2={i.precioM2} img={i.imagen} etapa={i.etapa} ambientes={i.ambientes} entrega={i.entrega} desarrolladora={i.desarrolladora} sellos={i.sellos} destacado={esSellado(i)}
+      href={i.href} badgeExtra={i.badgeExtra} sinGuardar={i.sinGuardar} impSlug={i.impSlug} nuevaPestana={!UY} />
+  );
 
   const chip = (active) =>
     `inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 border rounded-full text-[13px] font-body-md transition-all ${
@@ -371,11 +395,11 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
     }`;
 
   const limpiar = () => {
-    setBarrio(''); setAmb(''); setPrecio('todos'); setEtapa('');
+    setBarrio(''); setAmb(''); setCiudad(ciudadFija || ''); setVp(false); setPrecio('todos'); setEtapa('');
     setEntregaMax(''); setFin(false); setConfianza(false); setDesarrolladora(''); setPrecioTotal('todos');
   };
   const secundariosCount = [entregaMax, fin, desarrolladora, precio !== 'todos'].filter(Boolean).length;
-  const activeCount = [barrio, amb, precioTotal !== 'todos', etapa, confianza].filter(Boolean).length + secundariosCount;
+  const activeCount = [barrio, amb, precioTotal !== 'todos', etapa, confianza, vp, ciudad && !ciudadFija].filter(Boolean).length + secundariosCount;
   const hayFiltros = activeCount > 0;
   const nConSello = items.filter((i) => i.sellos && i.sellos.length).length;
   const conCoord = filtered.filter((i) => i.lat != null).length;
@@ -389,10 +413,16 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
     ambientes: amb || '',
     resumen: [zonaAlerta, amb ? `${amb} amb` : '', precioTotal !== 'todos' ? PRECIO_TOTAL[precioTotal].chip : ''].filter(Boolean).join(' · '),
   };
-  const puedeGuardar = hayFiltros || !!barrioFijo;
+  const puedeGuardar = !UY && (hayFiltros || !!barrioFijo);
+  const nVp = items.filter((i) => i.vp).length;
+  const hayM2 = items.some((i) => i.precio != null);
+  const hayCoords = items.some((i) => i.lat != null);
+  const ciudadLabel = (k) => (ciudades.find(([v]) => v === k) || [k, k])[1];
 
   const activeChips = () => {
     const a = [];
+    if (ciudad && !ciudadFija) a.push([ciudadLabel(ciudad), () => { setCiudad(''); setBarrio(''); }]);
+    if (vp) a.push(['Vivienda Promovida', () => setVp(false)]);
     if (barrio) a.push([barrio, () => setBarrio('')]);
     if (amb) a.push([`${amb} amb`, () => setAmb('')]);
     if (precio !== 'todos') a.push([PRECIO_M2_LBL[precio] || 'Precio/m²', () => setPrecio('todos')]);
@@ -409,9 +439,31 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
   // (barrioFijo) no pasamos onSelect → cualquier elección NAVEGA (a la landing del barrio o
   // al catálogo). En el listado normal, un barrio sin landing FILTRA en el lugar (onSelect).
   const onBarrioSelect = (label) => setBarrio(label || '');
-  const barrioSelector = () => (
+  const barrioSelector = () => (UY ? (
+    <FiltroMenu label={ciudadFija ? 'Barrio' : 'Zona'} activeLabel={barrio || (ciudad && !ciudadFija ? ciudadLabel(ciudad) : null)} panelClass="w-[280px]">
+      <div className="space-y-4">
+        {!ciudadFija && ciudades.length > 0 && (
+          <div>
+            <p className="text-[12px] uppercase tracking-wide text-on-surface-variant mb-2">Ciudad</p>
+            <div className="flex flex-wrap gap-2">
+              {ciudades.map(([v, l]) => (
+                <button type="button" key={v} aria-pressed={ciudad === v} className={chip(ciudad === v)} onClick={() => { setCiudad(ciudad === v ? '' : v); setBarrio(''); }}>{l}</button>
+              ))}
+            </div>
+          </div>
+        )}
+        <div>
+          <label htmlFor="f-barrio-uy" className="block text-[12px] uppercase tracking-wide text-on-surface-variant mb-2">Barrio</label>
+          <select id="f-barrio-uy" value={barrio} onChange={(e) => setBarrio(e.target.value)} className="min-h-[44px] w-full border border-outline-variant rounded-lg px-3 py-2 text-[14px] text-primary bg-surface">
+            <option value="">Todos los barrios</option>
+            {barrios.map((b) => (<option key={b} value={b}>{b}</option>))}
+          </select>
+        </div>
+      </div>
+    </FiltroMenu>
+  ) : (
     <BarrioModal barrios={barrios} value={barrio} barrioFijo={barrioFijo} onSelect={barrioFijo ? null : onBarrioSelect} />
-  );
+  ));
 
   const ambChips = () => (
     <>
@@ -433,6 +485,11 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
     <>
       <button type="button" aria-pressed={etapa === 'en pozo'} className={chip(etapa === 'en pozo')} onClick={() => setEtapa(etapa === 'en pozo' ? '' : 'en pozo')}>En pozo</button>
       <button type="button" aria-pressed={etapa === 'en construcción'} className={chip(etapa === 'en construcción')} onClick={() => setEtapa(etapa === 'en construcción' ? '' : 'en construcción')}>En construcción</button>
+      {nVp > 0 && (
+        <button type="button" aria-pressed={vp} className={chip(vp)} onClick={() => setVp((v) => !v)} title="Proyectos con beneficios impositivos de la Ley 18.795">
+          <span className="material-symbols-outlined text-[16px] align-[-3px] mr-0.5" aria-hidden="true">verified</span>Vivienda Promovida
+        </button>
+      )}
       {nConSello > 0 && (
         <button type="button" aria-pressed={confianza} className={chip(confianza)} onClick={() => setConfianza((v) => !v)} title="Desarrolladora o inmobiliaria con sello de confianza verificado">
           <span className="material-symbols-outlined text-[16px] align-[-3px] mr-0.5" aria-hidden="true">verified</span>Con sello de confianza
@@ -456,7 +513,7 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
           </select>
         </div>
       )}
-      <div>
+      {hayM2 && <div>
         <label htmlFor="f-pm2" className="block text-[12px] uppercase tracking-wide text-on-surface-variant mb-2">Precio por m²</label>
         <select id="f-pm2" value={precio} onChange={(e) => setPrecio(e.target.value)} className="min-h-[44px] w-full sm:w-auto border border-outline-variant rounded-lg px-3 py-2 text-[14px] text-primary bg-surface">
           <option value="todos">Cualquiera</option>
@@ -464,7 +521,7 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
           <option value="3000a4500">USD 3.000–4.500/m²</option>
           <option value="mas4500">+USD 4.500/m²</option>
         </select>
-      </div>
+      </div>}
       {desarrolladoras.length > 0 && (
         <div>
           <label htmlFor="f-dev" className="block text-[12px] uppercase tracking-wide text-on-surface-variant mb-2">Desarrolladora</label>
@@ -480,21 +537,21 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
   // Vista (Lista/Mapa) + Ordenar — reutilizable en desktop (fila de filtros) y mobile.
   const vistaOrden = () => (
     <div className="flex items-center gap-3">
-      <div className="flex items-center border border-outline-variant rounded-lg overflow-hidden" role="group" aria-label="Vista">
+      {hayCoords && <div className="flex items-center border border-outline-variant rounded-lg overflow-hidden" role="group" aria-label="Vista">
         <button type="button" onClick={() => setVista('lista')} aria-pressed={vista === 'lista'} className={`flex items-center gap-1.5 min-h-[44px] px-3 py-2 text-[13px] ${vista === 'lista' ? 'bg-primary-container text-on-primary' : 'text-primary hover:bg-surface-container'}`}>
           <span className="material-symbols-outlined text-[16px]" aria-hidden="true">grid_view</span>Lista
         </button>
         <button type="button" onClick={() => setVista('mapa')} aria-pressed={vista === 'mapa'} className={`flex items-center gap-1.5 min-h-[44px] px-3 py-2 text-[13px] ${vista === 'mapa' ? 'bg-primary-container text-on-primary' : 'text-primary hover:bg-surface-container'}`}>
           <span className="material-symbols-outlined text-[16px]" aria-hidden="true">map</span>Mapa
         </button>
-      </div>
+      </div>}
       {vista === 'lista' && (
         <label className="flex items-center gap-2 text-[13px] text-on-surface-variant">
           <span className="hidden sm:inline">Ordenar por</span>
           <select value={orden} onChange={(e) => setOrden(e.target.value)} aria-label="Ordenar por" className="min-h-[44px] border border-outline-variant rounded-lg px-2.5 py-2 text-[13px] text-primary bg-surface">
             <option value="destacados">Destacados</option>
-            <option value="precio_asc">Precio/m² ↑</option>
-            <option value="precio_desc">Precio/m² ↓</option>
+            <option value="precio_asc">{UY ? 'Precio ↑' : 'Precio/m² ↑'}</option>
+            <option value="precio_desc">{UY ? 'Precio ↓' : 'Precio/m² ↓'}</option>
             <option value="entrega">Entrega más próxima</option>
             <option value="nombre">Nombre (A–Z)</option>
           </select>
@@ -640,22 +697,22 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
       {vista === 'mapa' ? (
         <div key="v-mapa">
           <div className="sticky top-2 z-20 -mx-margin-mobile md:mx-0 md:static md:z-auto">
-            <MapaListado items={filtered} heightClass="h-[56vh] md:h-[640px]" />
+            <MapaListado items={filtered} heightClass="h-[56vh] md:h-[640px]" center={mapCenter || [-34.6, -58.44]} />
           </div>
           <p className="mt-3 px-margin-mobile md:px-0 text-[12px] text-on-surface-variant">
             Mostrando {conCoord} de {filtered.length} en el mapa. Ubicaciones aproximadas según la dirección del proyecto — verificá la ubicación exacta en cada ficha.
           </p>
           <div className="relative z-10 bg-surface rounded-t-2xl md:rounded-none shadow-[0_-8px_24px_rgba(0,0,0,0.06)] md:shadow-none pt-4 md:pt-0 ds-grid mt-4 md:mt-8">
-            {filtered.map((i) => (
-              <ProjectCard key={i.slug} slug={i.slug} nombre={i.nombre} barrio={i.barrio} direccion={i.direccion} precioDesde={i.precioDesde} precioM2={i.precioM2} img={i.imagen} etapa={i.etapa} ambientes={i.ambientes} entrega={i.entrega} desarrolladora={i.desarrolladora} sellos={i.sellos} destacado={esSellado(i)} nuevaPestana />
-            ))}
+            {pag.visibles.map(renderCard)}
           </div>
+          <CargarMas mostrando={pag.mostrando} total={pag.total} hayMas={pag.hayMas} onMore={pag.cargarMas} />
         </div>
       ) : (
-        <div key="v-lista" className="ds-grid">
-          {filtered.map((i) => (
-            <ProjectCard key={i.slug} slug={i.slug} nombre={i.nombre} barrio={i.barrio} direccion={i.direccion} precioDesde={i.precioDesde} precioM2={i.precioM2} img={i.imagen} etapa={i.etapa} ambientes={i.ambientes} entrega={i.entrega} desarrolladora={i.desarrolladora} sellos={i.sellos} destacado={esSellado(i)} nuevaPestana />
-          ))}
+        <div key="v-lista">
+          <div className="ds-grid">
+            {pag.visibles.map(renderCard)}
+          </div>
+          <CargarMas mostrando={pag.mostrando} total={pag.total} hayMas={pag.hayMas} onMore={pag.cargarMas} />
         </div>
       )}
 

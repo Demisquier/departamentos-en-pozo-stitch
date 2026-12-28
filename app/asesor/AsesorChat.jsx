@@ -301,7 +301,7 @@ export default function AsesorChat({ proyectoNombre = "", proyectoSlug = "", pro
               {salteable ? (
                 <button type="button" onClick={omitir} className="text-[12.5px] text-on-surface-variant underline underline-offset-2 hover:text-primary">Ahora no</button>
               ) : <span />}
-              <span className="text-[11px] text-on-surface-variant">No lo compartimos con terceros.</span>
+              <span className="text-[12px] text-on-surface-variant">No lo compartimos con terceros.</span>
             </div>
             <input value={gotcha} onChange={(e) => setGotcha(e.target.value)} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
           </form>

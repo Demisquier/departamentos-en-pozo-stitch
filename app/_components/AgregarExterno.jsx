@@ -66,7 +66,7 @@ export default function AgregarExterno() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {items.map((it) => (
             <div key={it.id} className="relative border border-outline-variant rounded-xl p-4 bg-surface">
-              <span className="inline-block mb-2 text-[10px] font-label-caps uppercase tracking-widest text-secondary bg-secondary-container rounded px-2 py-0.5">Agregado por vos</span>
+              <span className="inline-block mb-2 text-[12px] font-label-caps uppercase tracking-widest text-secondary bg-secondary-container rounded px-2 py-0.5">Agregado por vos</span>
               <h3 className="serif text-[17px] text-primary leading-tight">{it.nombre}</h3>
               {it.zona && (<p className="text-on-surface-variant text-[12.5px] flex items-center gap-1 mt-1"><span className="material-symbols-outlined text-[15px] text-link-gold">location_on</span>{it.zona}</p>)}
               {it.nota && (<p className="text-on-surface-variant text-[13px] mt-2 leading-snug">{it.nota}</p>)}

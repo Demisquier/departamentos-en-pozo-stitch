@@ -6,6 +6,7 @@ import { sheetsReady, ensureTab, appendRow } from "../../../lib/googleSheets";
 import { TAB_CONTACTOS, HEAD_CONTACTOS, invalidateLearned } from "../../../lib/leadRouting";
 import { firmar } from "../../../lib/leadPipeline";
 import { sendMail, resendReady } from "../../../lib/resend";
+import { guard } from "../../../lib/seguridad";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -34,6 +35,7 @@ export async function GET(req) {
 }
 
 export async function POST(req) {
+  { const _rl = await guard(req, "inmo-contacto", { limit: 10, windowMs: 60000 }); if (_rl) return _rl; }
   const f = await req.formData().catch(() => null);
   if (!f) return page("<p>Error.</p>");
   const n = String(f.get("n") || ""), t = String(f.get("t") || ""), p = String(f.get("p") || "");

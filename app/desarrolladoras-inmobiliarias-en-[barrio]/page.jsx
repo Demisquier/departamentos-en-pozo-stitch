@@ -7,6 +7,7 @@ import { deaccent, toNumber as num } from "../../lib/format";
 import Container from "../_ui/Container";
 import JsonLd from "../_ui/JsonLd";
 import Button from "../_ui/Button";
+import { sanitizarHtml, sanitizarInline } from "../../lib/sanitizar";
 
 export const dynamicParams = !process.env.EXPORT;
 export const revalidate = 600;
@@ -97,7 +98,7 @@ export default async function GuiaBarrioPage({ params }) {
   const usaDirectorio = devsBarrio.length > 0;
 
   return (
-    <main>
+    <div>
       <JsonLd data={rmSchema} />
 
       {/* Preload del hero (imagen LCP) para pintar antes. */}
@@ -111,7 +112,7 @@ export default async function GuiaBarrioPage({ params }) {
         <Container className="relative z-10 w-full pb-16 text-on-primary">
           <div className="max-w-3xl">
             <span className="text-label-caps text-secondary-fixed mb-4 block">GUÍA DE MERCADO · {barrio.toUpperCase()}</span>
-            <h1 className="text-display-lg-mobile md:text-display-lg font-display-lg mb-5 leading-tight" dangerouslySetInnerHTML={{ __html: title }} />
+            <h1 className="text-display-lg-mobile md:text-display-lg font-display-lg mb-5 leading-tight" dangerouslySetInnerHTML={{ __html: sanitizarInline(title) }} />
             <p className="text-body-lg mb-8 opacity-90 max-w-xl">
               Análisis independiente de {proyectos.length} proyecto{proyectos.length === 1 ? "" : "s"} en pozo en {barrio}: precio por m², desarrolladora y financiación.
             </p>
@@ -144,7 +145,7 @@ export default async function GuiaBarrioPage({ params }) {
       {!usaDirectorio && contenido && (
         <section className="py-16 md:py-20 px-margin-mobile md:px-margin-desktop max-w-3xl mx-auto">
           <span className="text-label-caps text-secondary mb-3 block">ANÁLISIS DEL BARRIO</span>
-          <div className="prose max-w-none text-body-md text-on-surface-variant leading-relaxed" dangerouslySetInnerHTML={{ __html: contenido }} />
+          <div className="prose max-w-none text-body-md text-on-surface-variant leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizarHtml(contenido) }} />
         </section>
       )}
 
@@ -161,13 +162,13 @@ export default async function GuiaBarrioPage({ params }) {
                 <Link key={p.slug} href={`/desarrollos-inmobiliarios/${p.slug}/`} className="group bg-white rounded-xl overflow-hidden hover:shadow-xl transition-all">
                   <div className="h-56 overflow-hidden relative">
                     <img src={p.img} alt={`${p.nombre} — ${p.barrio}`} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <span className="absolute top-3 left-3 bg-primary/90 text-white text-[10px] font-bold tracking-widest px-2.5 py-1 uppercase">En pozo</span>
+                    <span className="absolute top-3 left-3 bg-primary/90 text-white text-[12px] font-bold tracking-widest px-2.5 py-1 uppercase">En pozo</span>
                   </div>
                   <div className="p-6">
                     <h3 className="text-headline-sm font-headline-sm mb-1 leading-tight">{p.nombre}</h3>
                     <p className="text-[13px] text-on-surface-variant flex items-center gap-1 mb-4"><span className="material-symbols-outlined text-[15px] text-link-gold">location_on</span>{p.barrio}</p>
                     <div className="flex justify-between items-end pt-4 border-t border-outline-variant">
-                      <div><span className="block text-[10px] uppercase tracking-widest text-on-surface-variant">Desde</span><span className="font-bold text-primary">{p.precio ? `USD ${p.precio.toLocaleString("es-AR")}/m²` : "Consultar"}</span></div>
+                      <div><span className="block text-[12px] uppercase tracking-widest text-on-surface-variant">Desde</span><span className="font-bold text-primary">{p.precio ? `USD ${p.precio.toLocaleString("es-AR")}/m²` : "Consultar"}</span></div>
                       <span className="text-secondary text-label-caps flex items-center gap-1 group-hover:gap-2 transition-all">Ver <span className="material-symbols-outlined text-sm">chevron_right</span></span>
                     </div>
                   </div>
@@ -221,6 +222,6 @@ export default async function GuiaBarrioPage({ params }) {
           </Button>
         </Container>
       </section>
-    </main>
+    </div>
   );
 }

@@ -72,7 +72,7 @@ export async function GET() {
   L.push("");
   L.push("## Recursos");
   L.push(`- Catálogo navegable: ${SITE}/desarrollos-inmobiliarios/`);
-  L.push(`- Índice de precios en pozo por barrio: ${SITE}/indice-precios-pozo-caba-por-barrio/`);
+  L.push(`- Índice de precios en pozo por barrio: ${SITE}/precio-departamentos-en-pozo-caba/`);
   L.push(`- Simulador de cuota con ajuste CAC: ${SITE}/simulador-cuota-cac-pozo/`);
   L.push(`- Guía para invertir en pozo: ${SITE}/guia-invertir-departamentos-en-pozo-argentina/`);
   L.push(`- Contacto: contacto@departamentosenpozo.com.ar`);

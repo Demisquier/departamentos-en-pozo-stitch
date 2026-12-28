@@ -1,3 +1,4 @@
+import { guard } from "../../../lib/seguridad";
 // /api/anunciantes — Consultas comerciales del media kit (/anunciantes/). Valida, filtra bots (honeypot),
 // limita 1 envío cada 30 s por IP y manda SOLO a contacto@.
 import { sendMail } from "../../../lib/resend";
@@ -5,11 +6,12 @@ import { sendMail } from "../../../lib/resend";
 export const dynamic = "force-dynamic";
 const CONTACTO = "contacto@departamentosenpozo.com.ar";
 const esc = (s) => String(s || "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c])).slice(0, 2000);
-const INTERESES = ["Publicar proyectos", "Reporte / panel", "Destacados", "Amplificá (Meta/Google)", "Directorio destacado", "Otro"];
-const TIPOS = ["Desarrolladora", "Inmobiliaria", "Proveedor / servicio", "Otro"];
+const INTERESES = ["Publicar proyectos", "Reporte / panel", "Destacados", "Amplificá (Meta/Google)", "Directorio: perfil premium", "Directorio destacado", "Otro"];
+const TIPOS = ["Desarrolladora", "Inmobiliaria", "Proveedor / servicio", "Constructora", "Estudio de arquitectura", "Otro"];
 const ultimos = new Map();
 
 export async function POST(req) {
+  { const _rl = await guard(req, "anunciantes", { limit: 5 }); if (_rl) return _rl; }
   let b = {};
   try { b = await req.json(); } catch (e) {}
   if (b.web) return Response.json({ ok: true }); // honeypot

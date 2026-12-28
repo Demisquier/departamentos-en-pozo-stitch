@@ -5,8 +5,8 @@ import { SITE } from "../../lib/wp";
 import SoyInmobiliariaForm from "./SoyInmobiliariaForm";
 
 export const metadata = {
-  title: "Soy inmobiliaria — recibí las consultas de tus proyectos en pozo | Departamentos en Pozo",
-  description: "Si comercializás proyectos en pozo que figuran en Departamentos en Pozo, dejá tu contacto comercial y te derivamos directo las consultas de compradores. Sin costo.",
+  title: "Soy inmobiliaria: recibí las consultas de tus proyectos",
+  description: "Si comercializás proyectos en pozo que figuran en Departamentos en Pozo, dejá tu contacto comercial y te derivamos directo las consultas de compradores.",
   alternates: { canonical: `${SITE}/soy-inmobiliaria/` },
 };
 

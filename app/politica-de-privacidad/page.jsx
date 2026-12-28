@@ -12,7 +12,7 @@ import { CONTACT_EMAIL } from "../../lib/constants";
 export const metadata = {
   title: "Política de privacidad | Departamentos en Pozo",
   description:
-    "Qué datos personales recopilamos, con qué finalidad, con quién los compartimos y cómo ejercer tus derechos de acceso, rectificación y supresión (Ley 25.326, AAIP).",
+    "Qué datos personales recopilamos, con qué finalidad, con quién los compartimos y cómo ejercer tus derechos de acceso, rectificación y supresión (Ley…",
   alternates: { canonical: "/politica-de-privacidad/" },
 };
 

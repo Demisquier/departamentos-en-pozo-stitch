@@ -76,7 +76,7 @@ export default function HubFiltros({ firmas = [] }) {
               {(d.zonas || []).length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mb-6">
                   {d.zonas.map((z) => (
-                    <span key={z} className="text-[11px] px-2.5 py-1 bg-surface-container-low border border-outline-variant rounded-full text-on-surface-variant">{z}</span>
+                    <span key={z} className="text-[12px] px-2.5 py-1 bg-surface-container-low border border-outline-variant rounded-full text-on-surface-variant">{z}</span>
                   ))}
                 </div>
               )}

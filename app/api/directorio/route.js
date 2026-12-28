@@ -1,3 +1,4 @@
+import { guard } from "../../../lib/seguridad";
 // /api/directorio — "Quiero aparecer / destacar mi empresa". Honeypot + 1 envío cada 30 s por IP.
 // Llega SOLO a contacto@.
 import { sendMail } from "../../../lib/resend";
@@ -8,6 +9,7 @@ const esc = (s) => String(s || "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">"
 const ultimos = new Map();
 
 export async function POST(req) {
+  { const _rl = await guard(req, "directorio", { limit: 5 }); if (_rl) return _rl; }
   let b = {};
   try { b = await req.json(); } catch (e) {}
   if (b.hp) return Response.json({ ok: true }); // honeypot

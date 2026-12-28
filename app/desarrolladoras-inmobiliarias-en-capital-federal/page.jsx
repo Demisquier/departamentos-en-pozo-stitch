@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { getPageBySlug, getRankMathSchema, getDesarrolladoras, getDesarrollos, acf, buildMeta, SITE } from "../../lib/wp";
-import DirectorioDevs from "./DirectorioDevs";
-import DirEnhancer from "./DirEnhancer";
 import Container from "../_ui/Container";
-import ProyectosDestacados from "../_ui/ProyectosDestacados";
 import JsonLd from "../_ui/JsonLd";
+import { PageHeader } from "../_ui/ds";
+import ListadoDirectorio from "../directorio/ListadoDirectorio";
+import { entradasRubro, zonasDe, URL_DESTACADOS, RUBROS, hrefRubro } from "../../lib/directorio";
+import { BARRIO_PAGE } from "../../lib/barrios";
+import { sanitizarHtml } from "../../lib/sanitizar";
 
 // FAQ del hub para el FAQPage schema (RankMath no detecta las <h3> del contenido WP).
 const HUB_FAQ = [
@@ -56,7 +58,7 @@ const METODOLOGIA_HTML = `
 <h2 id="metodologia">Cómo armamos este directorio (y por qué es independiente)</h2>
 <p>Este listado no es un ranking pago ni un puñado de reseñas. Ordenamos las desarrolladoras por criterios <strong>verificables</strong> y transparentes:</p>
 <ul>
-  <li><strong>Trayectoria comprobable:</strong> años en el mercado y metros entregados, cuando el dato es público. Un buen punto de partida son las <a href="/8-desarrolladoras-de-departamentos-en-pozo-en-caba-con-proyectos-entregados/">desarrolladoras con proyectos ya entregados en CABA</a>.</li>
+  <li><strong>Trayectoria comprobable:</strong> años en el mercado y metros entregados, cuando el dato es público. Un buen punto de partida son las <a href="/10-desarrolladoras-de-departamentos-en-pozo-con-proyectos-finalizados-en-argentina/">desarrolladoras con proyectos ya entregados en CABA</a>.</li>
   <li><strong>Estructura legal declarada:</strong> tipo de fideicomiso o esquema de comercialización del proyecto insignia. Ante la duda, aprendé <a href="/como-verificar-un-fideicomiso-inmobiliario-antes-de-comprar-en-pozo/">cómo verificar un fideicomiso antes de comprar</a>.</li>
   <li><strong>Presencia real:</strong> sitio oficial activo y proyectos identificables en barrios concretos de CABA, GBA e interior.</li>
 </ul>
@@ -83,7 +85,7 @@ const ESTRUCTURAS_HTML = `
     <tr><td><strong>Llave en mano</strong></td><td>Comprás la unidad terminada o casi; menos exposición al riesgo de obra.</td><td>La desarrolladora, hasta la entrega.</td><td>Quien quiere mínimo riesgo y puede pagar más por m².</td></tr>
   </tbody>
 </table>
-<p>La estructura no reemplaza al análisis de la empresa: pedí siempre el contrato con <strong>fiduciario identificado</strong> y verificá el cumplimiento de la <a href="/prehorizontalidad-y-ley-19724-la-proteccion-legal-al-comprar-en-pozo/">ley de prehorizontalidad</a>. Profundizá en <a href="/fideicomiso-al-costo-vs-sociedad-anonima-en-pozo/">fideicomiso al costo vs. sociedad anónima</a> y estimá cuánto ajusta tu cuota con el <a href="/simulador-cuota-cac-pozo/">simulador de cuota CAC</a>. Para comparar precios por zona, mirá el <a href="/indice-precios-pozo-caba-por-barrio/">índice de precios del pozo por barrio</a>.</p>
+<p>La estructura no reemplaza al análisis de la empresa: pedí siempre el contrato con <strong>fiduciario identificado</strong> y verificá el cumplimiento de la <a href="/prehorizontalidad-y-ley-19724-la-proteccion-legal-al-comprar-en-pozo/">ley de prehorizontalidad</a>. Profundizá en <a href="/fideicomiso-al-costo-vs-sociedad-anonima-en-pozo/">fideicomiso al costo vs. sociedad anónima</a> y estimá cuánto ajusta tu cuota con el <a href="/simulador-cuota-cac-pozo/">simulador de cuota CAC</a>. Para comparar precios por zona, mirá el <a href="/precio-departamentos-en-pozo-caba/">índice de precios del pozo por barrio</a>.</p>
 <p>¿Y si algo sale mal? Conocé <a href="/que-pasa-si-quiebra-la-desarrolladora-en-pozo-como-proteger-tu-inversion/">qué pasa si quiebra la desarrolladora</a> y cómo proteger tu inversión. Podés comprar directo a la desarrolladora o con el respaldo de una de las <a href="/mejores-inmobiliarias-caba/">mejores inmobiliarias de CABA</a>. Y para no perderte los próximos proyectos, sumate a las <a href="/alertas-de-lanzamientos-en-pozo/">alertas de lanzamientos en pozo</a>.</p>
 `;
 
@@ -133,7 +135,7 @@ export async function generateMetadata() {
     ...m,
     title: `190 Desarrolladoras y Constructoras en CABA (${(() => { const s = new Date().toLocaleDateString("es-AR", { month: "short", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" }).replace(".", "").replace(" de ", " "); return s.charAt(0).toUpperCase() + s.slice(1); })()})`,
     description:
-      "Las mejores empresas de desarrollo inmobiliario y constructoras de Buenos Aires: 190 desarrolladoras con obras entregadas verificadas, proyectos en pozo con precio y contacto directo.",
+      "Las mejores empresas de desarrollo inmobiliario y constructoras de Buenos Aires: 190 desarrolladoras con obras entregadas verificadas, proyectos en pozo…",
   };
 }
 
@@ -145,50 +147,35 @@ const MARKER = "<!--DIRECTORIO-->";
 
 export default async function HubDesarrolladorasPage() {
   let page = null;
-  try {
-    page = await getPageBySlug("desarrolladoras-inmobiliarias-en-capital-federal");
-  } catch (e) {
-    page = null;
-  }
+  try { page = await getPageBySlug("desarrolladoras-inmobiliarias-en-capital-federal"); } catch (e) { page = null; }
   const rmSchema = await getRankMathSchema("/desarrolladoras-inmobiliarias-en-capital-federal/");
 
-  let devs = [];
-  try {
-    devs = await getDesarrolladoras();
-  } catch (e) {
-    devs = [];
-  }
-  // Enriquecemos en el server: proyectosCount (match curado ∪ por nombre) + obraActiva,
-  // para que la card los reciba resueltos sin importar lib/catalogo/lib/wp (rompe el build).
-  let allDesarrollos = [];
-  try {
-    allDesarrollos = await getDesarrollos();
-  } catch (e) {
-    allDesarrollos = [];
-  }
-  devs = enrichDevs(devs, allDesarrollos);
+  // Directorio con el formato unificado del sitio (mismas cards y filtros que /directorio/).
+  let entradas = [];
+  try { entradas = await entradasRubro("desarrolladoras"); } catch (e) { entradas = []; }
+  const zonas = zonasDe(entradas);
 
-  // Schema estructurado propio (el hub no traía ItemList/FAQ/Breadcrumb).
   const extraSchema = [
     {
       "@context": "https://schema.org", "@type": "WebPage",
       name: "Desarrolladoras Inmobiliarias en Capital Federal 2026",
       url: SITE + "/desarrolladoras-inmobiliarias-en-capital-federal/",
-      datePublished: "2026-05-14", dateModified: "2026-09-07", inLanguage: "es-AR",
+      datePublished: "2026-05-14", dateModified: "2026-12-28", inLanguage: "es-AR",
     },
     {
-      "@context": "https://schema.org", "@type": "ItemList", name: "Mejores desarrolladoras inmobiliarias en Buenos Aires",
-      numberOfItems: devs.length,
-      itemListElement: devs.map((d, i) => ({
+      "@context": "https://schema.org", "@type": "ItemList", name: "Desarrolladoras inmobiliarias en Buenos Aires",
+      numberOfItems: entradas.length,
+      itemListElement: entradas.map((d, i) => ({
         "@type": "ListItem", position: i + 1,
-        item: { "@type": "Organization", name: d.nombre, areaServed: "Ciudad Autónoma de Buenos Aires", ...(d.web ? { url: d.web.startsWith("http") ? d.web : `https://${d.web}` } : {}) },
+        item: { "@type": "Organization", name: d.nombre, areaServed: "Ciudad Autónoma de Buenos Aires", ...(d.href ? { url: SITE + d.href } : d.web ? { url: d.web.startsWith("http") ? d.web : `https://${d.web}` } : {}) },
       })),
     },
     {
       "@context": "https://schema.org", "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE}/` },
-        { "@type": "ListItem", position: 2, name: "Desarrolladoras en CABA", item: `${SITE}/desarrolladoras-inmobiliarias-en-capital-federal/` },
+        { "@type": "ListItem", position: 2, name: "Directorio", item: `${SITE}/directorio/` },
+        { "@type": "ListItem", position: 3, name: "Desarrolladoras en CABA", item: `${SITE}/desarrolladoras-inmobiliarias-en-capital-federal/` },
       ],
     },
     {
@@ -197,103 +184,82 @@ export default async function HubDesarrolladorasPage() {
     },
   ];
 
+  // Contenido editorial de WP: antes del marcador solo está el H1 viejo (lo reemplaza el PageHeader);
+  // después, la guía completa. La renderizamos debajo del directorio.
   const rawHtml = page?.content?.rendered || "";
-  // Dedupe schema: el HTML de WP ya embebe ItemList/FAQPage/BreadcrumbList (RankMath); los quitamos y dejamos solo extraSchema (code-gen, mas rico).
-  const html = rawHtml.replace(/<script[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi, "")
-    // H1 con las 2 keywords del cluster (GSC: "desarrolladora inmobiliaria" pos 6, "constructoras caba" pos 7).
-    .replace(/(<h1[^>]*>)[\s\S]*?(<\/h1>)/i, "$1Desarrolladoras inmobiliarias y constructoras en CABA 2026: directorio con proyectos en pozo$2");
-  // Si el contenido WP tiene el marcador Y hay datos en el CPT, partimos y montamos el
-  // directorio nuevo en el medio. Si no, renderizamos el contenido completo (fallback
-  // seguro: nunca dejamos la página sin su directorio).
-  const useCpt = html.includes(MARKER) && devs.length > 0;
-  const [before, after] = useCpt ? html.split(MARKER) : [html, ""];
+  const html = rawHtml.replace(/<script[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi, "");
+  const guia = (html.includes(MARKER) ? html.split(MARKER).slice(1).join("") : html).replace(/<h1[^>]*>[\s\S]*?<\/h1>/i, "");
+  const barrios = Object.entries(BARRIO_PAGE);
+  const otros = RUBROS.filter((x) => x.slug !== "desarrolladoras");
 
   return (
     <>
-      <JsonLd data={[...rmSchema.filter((s) => !["ItemList","FAQPage","BreadcrumbList"].includes(s && s["@type"])), ...extraSchema]} />
+      <JsonLd data={[...rmSchema.filter((s) => !["ItemList", "FAQPage", "BreadcrumbList"].includes(s && s["@type"])), ...extraSchema]} />
+      <main>
+        <PageHeader
+          breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Directorio", href: "/directorio/" }, { name: "Desarrolladoras" }]}
+          eyebrow="Directorio · Desarrolladoras"
+          title="Desarrolladoras inmobiliarias y constructoras en CABA 2026"
+          lead={`${entradas.length} desarrolladoras con actividad en pozo en CABA y GBA, ordenadas por criterios verificables: proyectos en nuestro catálogo, trayectoria y datos públicos. No cobramos por aparecer y el orden no se vende.`}
+        >
+          <nav aria-label="Rankings verificados" className="mt-6 flex flex-wrap items-center gap-2">
+            <span className="text-[13px] text-on-surface-variant mr-1">Rankings con datos verificados:</span>
+            {[["Desarrolladoras confiables", "/ranking-desarrolladoras-confiables/"], ["Con obras entregadas", "/desarrolladoras-con-obras-entregadas/"], ["Premiadas", "/desarrolladoras-premiadas/"], ["Ranking 2026", "/ranking-desarrolladoras-2026/"], ["Más grandes de Argentina", "/desarrolladoras-inmobiliarias-mas-grandes-de-argentina/"]].map(([t, h]) => (
+              <Link key={h} href={h} className="inline-block text-[13px] px-3.5 py-1.5 rounded border border-outline-variant bg-white text-primary hover:border-primary transition-colors">{t}</Link>
+            ))}
+          </nav>
+        </PageHeader>
 
-      <Container as="main" className="py-10 md:py-14">
-        <nav aria-label="Rankings verificados" className="mb-8 rounded-xl border border-green-700/25 bg-green-700/[0.03] p-4 flex flex-wrap items-center gap-2.5">
-          <span className="material-symbols-outlined text-green-800">verified</span>
-          <span className="text-[14px] text-primary font-medium mr-1">Rankings con datos verificados:</span>
-          <Link href="/ranking-desarrolladoras-confiables/" className="px-3 py-1.5 rounded-full border border-outline-variant text-[13px] text-primary hover:border-secondary">Desarrolladoras confiables</Link>
-          <Link href="/desarrolladoras-con-obras-entregadas/" className="px-3 py-1.5 rounded-full border border-outline-variant text-[13px] text-primary hover:border-secondary">Con obras entregadas</Link>
-          <Link href="/desarrolladoras-premiadas/" className="px-3 py-1.5 rounded-full border border-outline-variant text-[13px] text-primary hover:border-secondary">Premiadas</Link>
-        </nav>
-        {html ? (
-          <>
-            <div
-              className="wp-content prose max-w-none text-body-md text-on-surface-variant"
-              dangerouslySetInnerHTML={{ __html: before }}
-            />
-            {/* CTA conversacional para COMPRADORES: captura el tráfico del hub (alto volumen, baja conversión) → Valentina en /explorar. */}
-            <a href="/explorar/" className="my-8 flex items-center gap-4 rounded-2xl border border-secondary/30 bg-secondary/5 p-5 hover:border-secondary hover:bg-secondary/10 transition-colors group no-underline">
-              <span className="shrink-0 w-11 h-11 rounded-full bg-secondary text-white flex items-center justify-center"><span className="material-symbols-outlined">auto_awesome</span></span>
-              <span className="flex-1 block">
-                <span className="block font-headline-sm text-[16px] text-primary">¿Buscás un depto en pozo? Decíselo a Valentina.</span>
-                <span className="block text-on-surface-variant text-[13.5px]">Contale zona, presupuesto y ambientes y te arma la lista de proyectos que encajan — gratis, en 1 minuto.</span>
-              </span>
-              <span className="shrink-0 hidden sm:inline-flex items-center gap-1 text-secondary font-label-caps text-label-caps group-hover:underline whitespace-nowrap">Buscá conversando <span className="material-symbols-outlined text-[18px]">arrow_forward</span></span>
-            </a>
-            <ProyectosDestacados titulo="Proyectos en pozo de desarrolladoras verificadas" verMas="/proyectos-en-pozo-de-desarrolladoras-confiables/" />
-            {/* Interlinking al ranking nacional (captura "desarrolladoras más grandes de argentina"). */}
-            <a href="/desarrolladoras-inmobiliarias-mas-grandes-de-argentina/" className="mb-6 flex items-center justify-between gap-4 rounded-xl border border-outline-variant p-4 hover:border-secondary transition-colors no-underline">
-              <span className="text-[14.5px] text-primary"><strong>Ranking:</strong> las desarrolladoras inmobiliarias más grandes de Argentina, por escala de obra</span>
-              <span className="material-symbols-outlined text-secondary shrink-0">arrow_forward</span>
-            </a>
-            {useCpt && <DirectorioDevs devs={devs} chipsComoLinks />}
-            {after && (
-              <div
-                className="wp-content prose max-w-none text-body-md text-on-surface-variant"
-                dangerouslySetInnerHTML={{ __html: after }}
-              />
-            )}
-          </>
-        ) : (
-          <div className="text-center py-24">
-            <h1 className="font-headline-md text-headline-md md:text-display-lg text-primary leading-tight mb-3">Desarrolladoras en Capital Federal</h1>
-            <p className="text-on-surface-variant max-w-xl mx-auto">
-              Estamos actualizando este directorio. Mientras tanto, explorá el catálogo de proyectos en pozo por barrio.
-            </p>
-            <a href="/desarrollos-inmobiliarios/" className="inline-block mt-5 text-secondary underline underline-offset-4">
-              Ver el catálogo de desarrollos inmobiliarios en pozo →
-            </a>
-          </div>
-        )}
+        <Container className="py-12 md:py-16">
+          {entradas.length ? (
+            <ListadoDirectorio entradas={entradas} zonas={zonas} rubroNombre="Desarrolladoras" urlDestacados={URL_DESTACADOS} />
+          ) : (
+            <p className="text-on-surface-variant">Estamos actualizando este directorio. Mientras tanto, explorá el <a href="/desarrollos-inmobiliarios/" className="ds-link">catálogo de proyectos en pozo</a>.</p>
+          )}
 
-        {/* Bloque AEO "elegir constructora por atributo": captura el cluster de IA (constructoras de departamentos). */}
-        <section
-          className="wp-content prose max-w-none text-body-md text-on-surface-variant mt-12"
-          dangerouslySetInnerHTML={{ __html: CLUSTER_HTML }}
-        />
+          <nav aria-label="Desarrolladoras por barrio" className="mt-16 pt-10 border-t border-outline-variant">
+            <h2 className="ds-eyebrow mb-5">Desarrolladoras por barrio</h2>
+            <ul className="flex flex-wrap gap-2">
+              {barrios.map(([nombre, href]) => <li key={href}><Link href={href} className="inline-block text-[13.5px] px-4 py-2 rounded border border-outline-variant bg-white text-primary hover:border-primary transition-colors">{nombre}</Link></li>)}
+            </ul>
+          </nav>
 
-        {/* Metodología / E-E-A-T + micro-glosario (independencia del directorio + definiciones AEO). */}
-        <section
-          className="wp-content prose max-w-none text-body-md text-on-surface-variant mt-12"
-          dangerouslySetInnerHTML={{ __html: METODOLOGIA_HTML }}
-        />
+          {guia && (
+            <section className="wp-content prose max-w-none text-body-md text-on-surface-variant mt-16" dangerouslySetInnerHTML={{ __html: sanitizarHtml(guia) }} />
+          )}
 
-        {/* Estructura legal del pozo: fideicomiso al costo / precio cerrado / llave en mano (eje nuevo). */}
-        <section
-          className="wp-content prose max-w-none text-body-md text-on-surface-variant mt-12"
-          dangerouslySetInnerHTML={{ __html: ESTRUCTURAS_HTML }}
-        />
+          <section className="wp-content prose max-w-none text-body-md text-on-surface-variant mt-12" dangerouslySetInnerHTML={{ __html: sanitizarHtml(CLUSTER_HTML) }} />
+          <section className="wp-content prose max-w-none text-body-md text-on-surface-variant mt-12" dangerouslySetInnerHTML={{ __html: sanitizarHtml(METODOLOGIA_HTML) }} />
+          <section className="wp-content prose max-w-none text-body-md text-on-surface-variant mt-12" dangerouslySetInnerHTML={{ __html: sanitizarHtml(ESTRUCTURAS_HTML) }} />
 
-        {/* CTA para desarrolladoras: nuestros datos son públicos y no están validados; invitamos a actualizar. */}
-        <aside className="mt-12 border border-outline-variant rounded-2xl p-6 md:flex md:items-center md:justify-between gap-6 bg-surface-container-low">
-          <div>
-            <h2 className="font-headline-sm text-headline-sm text-primary mb-1">¿Sos una de estas desarrolladoras?</h2>
-            <p className="text-on-surface-variant text-[14px]">Nuestros datos son públicos y no están validados. Actualizá tu ficha, sumá un proyecto o conversemos.</p>
-          </div>
-          <a href="/soy-desarrolladora/" className="mt-4 md:mt-0 shrink-0 inline-flex items-center gap-2 rounded bg-primary-container text-on-primary px-6 py-3 font-label-caps text-label-caps uppercase tracking-wider hover:opacity-90 transition-all">
-            <span className="material-symbols-outlined text-[18px]">apartment</span> Actualizar mis datos
+          <a href="/explorar/" className="mt-12 flex items-center gap-4 rounded-md border border-outline-variant bg-white p-5 hover:border-primary transition-colors no-underline">
+            <span className="shrink-0 w-11 h-11 rounded-full bg-primary text-white flex items-center justify-center"><span className="material-symbols-outlined" aria-hidden="true">auto_awesome</span></span>
+            <span className="flex-1 block">
+              <span className="block text-[16px] text-primary font-medium">¿Buscás un depto en pozo? Contáselo a Valentina.</span>
+              <span className="block text-on-surface-variant text-[13.5px]">Zona, presupuesto y ambientes: te arma la lista de proyectos que encajan, gratis.</span>
+            </span>
+            <span className="material-symbols-outlined text-primary shrink-0" aria-hidden="true">arrow_forward</span>
           </a>
-        </aside>
-      </Container>
 
-      {/* Mientras no exista el marcador en WP, se sigue mostrando el directorio viejo:
-          reactivamos sus filtros. Una vez que el directorio nuevo toma el control, no. */}
-      {!useCpt && <DirEnhancer />}
+          <aside className="mt-12 rounded-md border border-outline-variant p-6 md:p-8 bg-white md:flex md:items-center md:justify-between gap-6">
+            <div>
+              <h2 className="ds-h2">¿Sos una de estas desarrolladoras?</h2>
+              <p className="text-on-surface-variant text-[14.5px] mt-2">Actualizá tu ficha, sumá un proyecto o conocé los espacios destacados del directorio.</p>
+            </div>
+            <div className="mt-5 md:mt-0 flex flex-wrap gap-3 shrink-0">
+              <a href="/soy-desarrolladora/" className="ds-btn ds-btn--primary">Actualizar mis datos</a>
+              <a href={URL_DESTACADOS} className="ds-btn">Espacios destacados</a>
+            </div>
+          </aside>
+
+          <nav aria-label="Otros rubros del directorio" className="mt-16 pt-10 border-t border-outline-variant">
+            <h2 className="ds-eyebrow mb-5">Otros rubros del directorio</h2>
+            <ul className="flex flex-wrap gap-2">
+              {otros.map((x) => <li key={x.slug}><Link href={hrefRubro(x)} className="inline-block text-[13.5px] px-4 py-2 rounded border border-outline-variant bg-white text-primary hover:border-primary transition-colors">{x.nombre}</Link></li>)}
+            </ul>
+          </nav>
+        </Container>
+      </main>
     </>
   );
 }

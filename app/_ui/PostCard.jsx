@@ -10,6 +10,7 @@
 // Las cards de /category y de relacionados en [slug] NO usan este componente (usan otros helpers de
 // fecha/categoría y otra estructura) → siguen inline.
 import Link from "next/link";
+import { sanitizarInline } from "../../lib/sanitizar";
 
 // Placeholder branded (idéntico al <Ph/> de novedades, siempre sin label en estos usos).
 function Ph() {
@@ -60,7 +61,7 @@ export default function PostCard({
           </div>
           <div>
             <Meta date={date} minutes={minutes} className="flex flex-wrap items-center gap-x-2 gap-y-1 font-label-caps text-label-caps text-on-surface-variant mb-3" />
-            <h2 className="font-headline-md text-headline-md text-primary mb-4 group-hover:text-secondary transition-colors" dangerouslySetInnerHTML={{ __html: titleHtml }} />
+            <h2 className="font-headline-md text-headline-md text-primary mb-4 group-hover:text-secondary transition-colors" dangerouslySetInnerHTML={{ __html: sanitizarInline(titleHtml) }} />
             <p className="text-on-surface-variant font-body-md text-body-md line-clamp-3">{excerpt}</p>
           </div>
         </Link>
@@ -80,7 +81,7 @@ export default function PostCard({
         {category && (
           <span className="text-secondary font-label-caps text-label-caps mb-2 block">{category}</span>
         )}
-        <h3 className="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors mb-2" dangerouslySetInnerHTML={{ __html: titleHtml }} />
+        <h3 className="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors mb-2" dangerouslySetInnerHTML={{ __html: sanitizarInline(titleHtml) }} />
         {variant === "compact" && (
           <p className="text-on-surface-variant font-body-md text-[15px] line-clamp-2 mb-2.5">{excerpt}</p>
         )}

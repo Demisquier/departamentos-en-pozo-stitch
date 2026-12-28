@@ -51,7 +51,7 @@ function Kpis({ t, p, ok }) {
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
       {items.map(([k, v, c, pr, h]) => (
         <div key={k} className="rounded-xl border border-slate-200 bg-white p-3.5">
-          <p className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">{k}</p>
+          <p className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold" title={h}>{k}</p>
           <p className="text-[24px] font-semibold leading-tight mt-0.5" style={{ color: NAVY }}>{v}</p>
           <Delta cur={c} prev={pr} ok={ok} />
           <p className="text-[11px] text-slate-400 mt-0.5">{h}</p>
@@ -114,6 +114,62 @@ function Oportunidades({ items, ir, titulo = "Oportunidades de mejora", conProye
   );
 }
 
+function Alertas({ d }) {
+  if (!d.prevOk) return null;
+  const t = d.total, p = d.totalPrev, al = [];
+  const c = t.leads + t.wa, cp = p.leads + p.wa;
+  if (p.vis >= 20 && t.vis < p.vis * 0.7) al.push(`Las visitas a tus fichas bajaron ${Math.round(100 - (100 * t.vis) / p.vis)}% contra el período anterior.`);
+  if (cp >= 3 && c === 0) al.push(`El período anterior tuviste ${cp} contactos y en este ninguno.`);
+  else if (cp >= 5 && c < cp * 0.5) al.push(`Los contactos bajaron de ${cp} a ${c}.`);
+  if (!al.length) return null;
+  return (
+    <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-[14px] text-rose-900">
+      <p className="font-semibold">Atención: bajó tu rendimiento</p>
+      <ul className="list-disc pl-5 mt-1 space-y-0.5">{al.map((a) => <li key={a}>{a}</li>)}</ul>
+      <p className="text-[13px] mt-1">Suele pasar por precio desactualizado, entrega vencida o pocas fotos. Revisá las oportunidades de abajo.</p>
+    </div>
+  );
+}
+
+function VsAnterior({ t, p, ok }) {
+  if (!ok) return null;
+  const filas = [["Impresiones", t.imp, p.imp], ["Visitas", t.vis, p.vis], ["Contactos", t.leads + t.wa, p.leads + p.wa]];
+  return (
+    <Card>
+      <H sub="Barra azul: este período · barra dorada: período anterior">Este período vs el anterior</H>
+      <div className="space-y-3">
+        {filas.map(([k, a, b]) => { const m = Math.max(1, a, b); return (
+          <div key={k} className="text-[13px]">
+            <div className="flex justify-between"><span style={{ color: NAVY }} className="font-medium">{k}</span><span className="text-slate-600">{n(a)} <span className="text-slate-400">vs {n(b)}</span></span></div>
+            <div className="h-2 rounded-full bg-slate-100 mt-1"><div className="h-full rounded-full" style={{ width: `${Math.max(2, (100 * a) / m)}%`, background: NAVY }} /></div>
+            <div className="h-2 rounded-full bg-slate-100 mt-0.5"><div className="h-full rounded-full" style={{ width: `${Math.max(2, (100 * b) / m)}%`, background: GOLD }} /></div>
+          </div>); })}
+      </div>
+    </Card>
+  );
+}
+
+const GLOSARIO = [
+  ["Impresiones", "Cuántas veces la tarjeta de tu proyecto apareció en un listado del sitio."],
+  ["Visitas a ficha", "Cuántas veces alguien abrió la página de tu proyecto."],
+  ["Entran a la ficha", "De cada 100 personas que vieron tu proyecto en un listado, cuántas lo abrieron."],
+  ["Leads", "Consultas por formulario o chat que te llegaron directo por mail."],
+  ["WhatsApp", "Clics en el botón de WhatsApp de tu ficha."],
+  ["Te contactan", "De cada 100 visitas a tu ficha, cuántas terminaron en un lead o WhatsApp."],
+  ["Calidad", "Puntaje de 0 a 100 según fotos, precio, tipologías, entrega, ubicación y contacto cargados."],
+];
+
+function Herramientas() {
+  const [copiado, setCopiado] = useState(false);
+  const copiar = async () => { try { await navigator.clipboard.writeText(window.location.href); setCopiado(true); setTimeout(() => setCopiado(false), 2500); } catch (e) {} };
+  return (
+    <div className="flex flex-wrap gap-2 mt-3 print:hidden">
+      <button type="button" onClick={() => window.print()} className="rounded-full border border-white/30 px-3 py-1 text-[12px] text-white/90 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Descargar PDF / imprimir</button>
+      <button type="button" onClick={copiar} className="rounded-full border border-white/30 px-3 py-1 text-[12px] text-white/90 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-live="polite">{copiado ? "Link copiado ✓" : "Copiar link para tu equipo"}</button>
+    </div>
+  );
+}
+
 function Resumen({ d, ir }) {
   const top = [...d.proyectos].sort((a, b) => (b.leads + b.wa) - (a.leads + a.wa) || b.vis - a.vis).filter((p) => p.vis > 0).slice(0, 3);
   return (
@@ -123,6 +179,7 @@ function Resumen({ d, ir }) {
           <b>Activá la insignia “Datos verificados”.</b> Confirmá que tus datos están correctos y tus fichas la muestran 6 meses. <span className="underline">Ir a Actualizar datos →</span>
         </button>
       )}
+      <Alertas d={d} />
       <Oportunidades items={d.oportunidades} ir={ir} />
       {!d.metricasOk && <p className="rounded-lg bg-amber-50 border border-amber-200 px-4 py-2 text-[13px] text-amber-900">Las métricas no están disponibles en este momento. La calidad de contenido y la actualización de datos funcionan igual.</p>}
       <Kpis t={d.total} p={d.totalPrev} ok={d.prevOk} />
@@ -135,6 +192,7 @@ function Resumen({ d, ir }) {
           <div className="flex items-center justify-between pt-2 text-[13px]"><span className="text-slate-600">Calidad promedio de tus fichas</span><button type="button" onClick={() => ir("calidad")} className="font-semibold underline" style={{ color: scoreColor(d.calidadEmpresa) }}>{d.calidadEmpresa}/100</button></div>
         </Card>
       </div>
+      <VsAnterior t={d.total} p={d.totalPrev} ok={d.prevOk} />
       <Card><H sub="Barras azules: días con al menos un contacto">Visitas por día</H><Barras serie={d.serie} /></Card>
       {top.length > 0 && (
         <div>
@@ -269,15 +327,16 @@ export default function ReporteTabs({ data: d, slug, t, vence }) {
   const contactos = d.total.leads + d.total.wa;
   return (
     <div className="text-slate-800">
-      <header className="rounded-2xl px-5 py-5 md:px-7 md:py-6 text-white mb-4" style={{ background: NAVY }}>
+      <header className="rounded-2xl px-5 py-5 md:px-7 md:py-6 text-white mb-4 print:rounded-none" style={{ background: NAVY, WebkitPrintColorAdjust: "exact", printColorAdjust: "exact" }}>
         <p className="text-[11px] uppercase tracking-[0.2em] font-semibold" style={{ color: "#E6C77E" }}>Reporte privado · Departamentos en Pozo</p>
         <h1 className="text-[26px] md:text-[32px] font-semibold leading-tight mt-1">{d.nombre}</h1>
         <p className="text-[13px] text-white/75 mt-1">{d.desde} → {d.hasta} · {d.proyectos.length} proyecto{d.proyectos.length === 1 ? "" : "s"} publicados · {n(contactos)} contactos en el período{d.verificada ? " · ✓ Datos verificados" : ""}</p>
-        <nav aria-label="Período" className="flex flex-wrap gap-2 mt-3">
+        <nav aria-label="Período" className="flex flex-wrap gap-2 mt-3 print:hidden">
           {["7", "30", "90"].map((x) => <a key={x} href={`/panel/empresa/${slug}?d=${x}&t=${encodeURIComponent(t)}#${tab}`} aria-current={String(d.dias) === x ? "true" : undefined} className={`px-3 py-1 rounded-full text-[12px] border ${String(d.dias) === x ? "font-semibold" : "border-white/30 text-white/85"}`} style={String(d.dias) === x ? { background: GOLD, borderColor: GOLD, color: NAVY } : {}}>Últimos {x} días</a>)}
         </nav>
+        <Herramientas />
       </header>
-      <div role="tablist" aria-label="Secciones del reporte" className="flex gap-1 overflow-x-auto border-b border-slate-200 mb-5 sticky top-0 bg-white/95 backdrop-blur z-10">
+      <div role="tablist" aria-label="Secciones del reporte" className="flex gap-1 overflow-x-auto border-b border-slate-200 mb-5 sticky top-0 bg-white/95 backdrop-blur z-10 print:hidden">
         {TABS.map(([k, l], i) => (
           <button key={k} ref={(el) => (refs.current[k] = el)} role="tab" id={`tab-${k}`} aria-selected={tab === k} aria-controls={`panel-${k}`} tabIndex={tab === k ? 0 : -1} onKeyDown={(e) => onKey(e, i)} onClick={() => ir(k)}
             className={`whitespace-nowrap px-3.5 py-2.5 text-[14px] border-b-2 -mb-px focus:outline-none focus-visible:ring-2 ${tab === k ? "font-semibold" : "border-transparent text-slate-500 hover:text-slate-800"}`} style={tab === k ? { borderColor: GOLD, color: NAVY } : {}}>{l}</button>
@@ -299,8 +358,12 @@ export default function ReporteTabs({ data: d, slug, t, vence }) {
           </Card>
         )}
       </section>
-      <p className="text-[12px] font-semibold text-slate-600 mt-8">Datos propios del sitio, sin bots. Actualizado: {d.actualizado}.</p>
-      <p className="text-[12px] text-slate-500 mt-1">Impresiones: veces que la tarjeta del proyecto se vio en un listado. Visitas: aperturas de la ficha. Leads: consultas por formulario o chat que te llegaron directo por mail. Excluye robots. Este link es privado y personal{vence ? `, vence el ${vence}` : ""}: no lo compartas. ¿Dudas? contacto@departamentosenpozo.com.ar</p>
+      <details className="mt-8 rounded-xl border border-slate-200 bg-white p-4 text-[13px]">
+        <summary className="cursor-pointer font-semibold" style={{ color: NAVY }}>¿Qué significa cada dato?</summary>
+        <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-2 mt-3">{GLOSARIO.map(([k, v]) => <div key={k}><dt className="font-semibold" style={{ color: NAVY }}>{k}</dt><dd className="text-slate-600">{v}</dd></div>)}</dl>
+      </details>
+      <p className="text-[12px] font-semibold text-slate-600 mt-6">Datos propios del sitio, sin bots. Actualizado: {d.actualizado}.</p>
+      <p className="text-[12px] text-slate-500 mt-1">Este link es privado: compartilo solo con tu equipo{vence ? `. Vence el ${vence}` : ""}. ¿Dudas? contacto@departamentosenpozo.com.ar</p>
     </div>
   );
 }

@@ -5,9 +5,11 @@
 //    API, ruteo inmobiliaria > desarrolladora > contacto@, copia interna y similares (lib/leadPipeline).
 //    El Apps Script deja de intervenir en los leads → sin doble mail y sin depender de su redeploy.
 //  • Por defecto: reenvía al webhook del Apps Script (comportamiento histórico).
-import { pipelineVercelActivo, procesarLead, SHEET_WEBHOOK } from "../../../lib/leadPipeline";
+import { pipelineVercelActivo, procesarLead, SHEET_WEBHOOK, conSecreto } from "../../../lib/leadPipeline";
 import { registrarMetricas } from "../../../lib/metricas";
 import { origenAds, enviarCapiLead } from "../../../lib/adsServer";
+import { guard } from "../../../lib/seguridad";
+import { reportarError } from "../../../lib/monitor";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -52,6 +54,7 @@ function esDuplicado(s) {
 }
 
 export async function POST(req) {
+  { const _rl = await guard(req, "lead", { limit: 8, windowMs: 60000 }); if (_rl) return _rl; }
   let body;
   try { body = await req.json(); } catch { return Response.json({ ok: false, error: "bad_request" }, { status: 400 }); }
 
@@ -96,6 +99,7 @@ export async function POST(req) {
     } catch (e) {
       // Si algo inesperado falla, no perdemos el lead: cae al Apps Script como red de seguridad.
       console.error("leadPipeline", e && e.message);
+      await reportarError(e, { donde: "leadPipeline", proyecto: sheet && sheet.proyectoSlug }).catch(() => {});
     }
   }
 
@@ -106,7 +110,7 @@ export async function POST(req) {
     const r = await fetch(SHEET_WEBHOOK, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(sheet),
+      body: JSON.stringify(conSecreto(sheet)),
       signal: ctrl.signal,
     });
     clearTimeout(t);

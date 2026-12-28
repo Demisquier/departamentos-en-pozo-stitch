@@ -13,8 +13,8 @@ export const revalidate = 3600;
 const PATH = '/proyectos-en-pozo-de-desarrolladoras-confiables/';
 
 export const metadata = {
-  title: 'Departamentos en Pozo de Desarrolladoras Confiables (Verificadas) 2026',
-  description: 'Proyectos en pozo en CABA y GBA cuya desarrolladora o inmobiliaria tiene sello de confianza verificado: obras entregadas, premios, matrícula o BCRA. Con fuentes, sin pauta.',
+  title: 'Departamentos en pozo de desarrolladoras confiables 2026',
+  description: 'Proyectos en pozo en CABA y GBA cuya desarrolladora o inmobiliaria tiene sello de confianza verificado: obras entregadas, premios, matrícula o BCRA.',
   alternates: { canonical: `${SITE}${PATH}` },
 };
 

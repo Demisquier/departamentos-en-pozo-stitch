@@ -5,8 +5,8 @@ export const revalidate = 86400;
 const PATH = "/desarrolladoras-con-obras-entregadas/";
 
 export const metadata = {
-  title: "Desarrolladoras con Obras Entregadas en CABA: Trayectoria Verificada (2026)",
-  description: "Constructoras y desarrolladoras con obras terminadas y entregadas, confirmadas por prensa o publicaciones de arquitectura. Edificios, direcciones y fuentes de cada obra.",
+  title: "Desarrolladoras con obras entregadas en CABA (2026)",
+  description: "Constructoras y desarrolladoras con obras terminadas y entregadas, confirmadas por prensa o publicaciones de arquitectura.",
   alternates: { canonical: `${SITE}${PATH}` },
 };
 

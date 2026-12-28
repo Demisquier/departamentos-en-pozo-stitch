@@ -24,7 +24,7 @@ export default function BottomNav() {
         return (
           <Link key={it.href} href={it.href} aria-current={on ? "page" : undefined} className={`flex flex-col items-center justify-center flex-1 min-w-0 ${on ? "text-secondary font-bold" : "text-on-surface-variant hover:text-secondary"} transition-colors`}>
             <span className={`material-symbols-outlined text-[23px]${it.fill && on ? " icon-fill" : ""}`}>{it.icon}</span>
-            <span className="text-[10px] uppercase mt-0.5 font-label-caps truncate max-w-full">{it.label}</span>
+            <span className="text-[12px] uppercase mt-0.5 font-label-caps truncate max-w-full">{it.label}</span>
           </Link>
         );
       })}

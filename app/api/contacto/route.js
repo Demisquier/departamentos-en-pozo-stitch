@@ -1,13 +1,15 @@
 // Route Handler de leads del formulario de /contacto. Corre server-side en Vercel (sin CORS).
 // Envía cada lead a DOS destinos, en paralelo y best-effort:
-//   (1) Google Sheet "Leads - Departamentos en Pozo" (webhook Apps Script, cuenta dema2910).
+//   (1) Google Sheet "Leads - Departamentos en Pozo" (webhook Apps Script de contacto@).
 //   (2) Email vía Formsubmit (a contacto@departamentosenpozo.com.ar).
 // (Antes apuntaba al WordPress que se dio de baja en la migración → estaba roto.)
+import { conSecreto, SHEET_WEBHOOK as SHEET_WEBHOOK_CONTACTO } from "../../../lib/leadPipeline";
+import { guard } from "../../../lib/seguridad";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SHEET_WEBHOOK =
-  "https://script.google.com/macros/s/AKfycbzHwJyt4eAZLsanWsawLpukgn0iCZ-qoNRXSbdDLlH3cCsaGaO1uif4OCnT3KBNkHat/exec";
+// Antes: webhook viejo de la cuenta dema2910. Ahora el mismo Apps Script de contacto@ que el resto del sitio.
+const SHEET_WEBHOOK = SHEET_WEBHOOK_CONTACTO;
 const MAIL_URL = "https://formsubmit.co/ajax/contacto@departamentosenpozo.com.ar";
 
 // Rate-limit best-effort en memoria (por instancia serverless): corta ráfagas de spam.
@@ -22,6 +24,7 @@ function limited(ip) {
 }
 
 export async function POST(req) {
+  { const _rl = await guard(req, "contacto", { limit: 5, windowMs: 60000 }); if (_rl) return _rl; }
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "0";
   if (limited(ip)) return Response.json({ ok: false, error: "rate_limited" }, { status: 429 });
   let data;
@@ -50,7 +53,7 @@ export async function POST(req) {
   const nombreCompleto = [nombre, apellido].filter(Boolean).join(" ");
 
   // (1) Fila en el Google Sheet. Content-Type text/plain para que Apps Script no exija preflight.
-  const sheetBody = JSON.stringify({
+  const sheetBody = JSON.stringify(conSecreto({
     origen,
     tipo: "Contacto (form)",
     nombre: nombreCompleto,
@@ -61,7 +64,7 @@ export async function POST(req) {
     ambientes: "",
     presupuesto: "",
     mensaje,
-  });
+  }));
 
   // (2) Notificación por email (Formsubmit).
   const mailBody = JSON.stringify({

@@ -1,3 +1,4 @@
+import { guard } from "../../../../lib/seguridad";
 // /api/amplifica/admin/?k=PANEL_KEY[&id=AMP-…] — Gestión interna de solicitudes de Amplificá.
 // GET: lista o ficha con formularios (no cambia nada). POST: ejecuta la acción (propuesta / pagado / material / activa / reporte)
 // y le manda al cliente el mail del paso. Así un clic accidental o un prefetch de un link nunca cambia el estado.
@@ -43,6 +44,7 @@ export async function GET(req) {
 }
 
 export async function POST(req) {
+  { const _rl = await guard(req, "amplifica-admin", { limit: 5 }); if (_rl) return _rl; }
   const f = await req.formData().catch(() => null);
   const k = f && f.get("k");
   if (!autorizado(k)) return html("<p>Acceso denegado.</p>", 403);

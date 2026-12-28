@@ -94,7 +94,7 @@ export default function SoyDesarrolladoraForm() {
       {fase === "error" && <p className="text-[13px] text-red-600">Necesitamos el nombre de la desarrolladora y un mail o WhatsApp. Revisá y probá de nuevo.</p>}
 
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <p className="text-[11px] text-on-surface-variant max-w-xs">Requerido: desarrolladora + un mail o WhatsApp. No compartimos tus datos con terceros.</p>
+        <p className="text-[12px] text-on-surface-variant max-w-xs">Requerido: desarrolladora + un mail o WhatsApp. No compartimos tus datos con terceros.</p>
         <button type="submit" disabled={fase === "enviando"}
           className="inline-flex items-center justify-center gap-2 rounded bg-primary-container text-on-primary px-6 py-3 font-label-caps text-label-caps uppercase tracking-wider hover:opacity-90 transition-all disabled:opacity-60">
           {fase === "enviando" ? "Enviando…" : "Enviar"}

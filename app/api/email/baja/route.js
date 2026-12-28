@@ -8,8 +8,9 @@
 // que el Apps Script guarda en la pestaña "Bajas" (suppression list de todos los flujos).
 // Token inválido → 400.
 import { verificarBaja, normEmail } from "../../../../lib/emailBaja";
-import { SHEET_WEBHOOK } from "../../../../lib/leadPipeline";
+import { SHEET_WEBHOOK, conSecreto } from "../../../../lib/leadPipeline";
 import { registrarBajaSheet } from "../../../../lib/alertasEnvio";
+import { guard } from "../../../../lib/seguridad";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -25,7 +26,7 @@ async function registrarBaja(email, via) {
     const r = await fetch(SHEET_WEBHOOK, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ tipo: "baja", email, origen: "baja", via, fecha: new Date().toISOString() }),
+      body: JSON.stringify(conSecreto({ tipo: "baja", email, origen: "baja", via, fecha: new Date().toISOString() })),
       signal: ctrl.signal,
     });
     return r.ok;
@@ -70,6 +71,7 @@ export async function GET(req) {
 }
 
 export async function POST(req) {
+  { const _rl = await guard(req, "baja", { limit: 10, windowMs: 60000 }); if (_rl) return _rl; }
   const { email, token } = params(req);
   if (!verificarBaja(email, token)) {
     return new Response("invalid_token", { status: 400, headers: { "Content-Type": "text/plain; charset=utf-8" } });

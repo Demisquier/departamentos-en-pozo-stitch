@@ -1,3 +1,4 @@
+import { guard } from "../../../lib/seguridad";
 // /api/terrenos — "Ofrecé tu terreno a desarrolladoras". Lead magnet B2B: valida, honeypot,
 // 1 envío cada 30 s por IP. El pedido llega SOLO a contacto@ (no se reenvía a terceros sin OK).
 import { sendMail } from "../../../lib/resend";
@@ -8,6 +9,7 @@ const esc = (s) => String(s || "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">"
 const ultimos = new Map();
 
 export async function POST(req) {
+  { const _rl = await guard(req, "terrenos", { limit: 5 }); if (_rl) return _rl; }
   let b = {};
   try { b = await req.json(); } catch (e) {}
   if (b.web) return Response.json({ ok: true }); // honeypot

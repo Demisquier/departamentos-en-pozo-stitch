@@ -34,29 +34,29 @@ function Card({ d }) {
             <h3 className="font-headline-sm text-[16px] leading-tight text-primary">{d.nombre}</h3>
             {d.destacado ? (
               // Slot pago (data: destacado:true). Siempre etiquetado: la regla es "nunca se paga para aparecer, solo para destacar".
-              <span className="shrink-0 text-[10px] font-label-caps uppercase tracking-wider bg-secondary text-on-primary px-2 py-0.5 rounded-full" title="Espacio patrocinado">Destacado</span>
+              <span className="shrink-0 text-[12px] font-label-caps uppercase tracking-wider bg-secondary text-on-primary px-2 py-0.5 rounded-full" title="Espacio patrocinado">Destacado</span>
             ) : d.badge ? (
-              <span className="shrink-0 text-[11px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2.5 py-1 rounded-lg">{d.badge}</span>
+              <span className="shrink-0 text-[12px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2.5 py-1 rounded-lg">{d.badge}</span>
             ) : d.destacada ? (
-              <span className="shrink-0 text-[10px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2 py-0.5 rounded-full">Recomendado</span>
+              <span className="shrink-0 text-[12px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2 py-0.5 rounded-full">Recomendado</span>
             ) : null}
           </div>
           {d.tipo ? <p className="text-[13px] font-medium text-on-surface-variant mt-1">{d.tipo}</p> : null}
-          {d.destacado ? <p className="text-[11px] text-on-surface-variant/80 mt-0.5">Espacio patrocinado</p> : null}
+          {d.destacado ? <p className="text-[12px] text-on-surface-variant/80 mt-0.5">Espacio patrocinado</p> : null}
         </div>
       </div>
 
       {(d.zona || cobertura || online) && (
         <div className="flex flex-wrap gap-1.5 mt-3">
-          {d.zona && <span className="text-[11px] bg-surface-container text-primary rounded-md px-2 py-0.5">{d.zona}</span>}
-          {cobertura && <span className="text-[11px] bg-surface-container text-primary rounded-md px-2 py-0.5">{cobertura}</span>}
-          {online && <span className="text-[11px] bg-primary-container/60 text-primary rounded-md px-2 py-0.5">Compra online</span>}
+          {d.zona && <span className="text-[12px] bg-surface-container text-primary rounded-md px-2 py-0.5">{d.zona}</span>}
+          {cobertura && <span className="text-[12px] bg-surface-container text-primary rounded-md px-2 py-0.5">{cobertura}</span>}
+          {online && <span className="text-[12px] bg-primary-container/60 text-primary rounded-md px-2 py-0.5">Compra online</span>}
         </div>
       )}
 
       {d.espec && (
         <dl className="mt-3 space-y-1.5 text-[13px]">
-          <div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[10px] shrink-0 w-20 pt-0.5">Especialidad</dt><dd className="text-primary flex-1">{d.espec}</dd></div>
+          <div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[12px] shrink-0 w-20 pt-0.5">Especialidad</dt><dd className="text-primary flex-1">{d.espec}</dd></div>
         </dl>
       )}
 

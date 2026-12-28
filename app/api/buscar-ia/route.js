@@ -3,6 +3,7 @@
 // POST { q } → { resultados:[{slug,nombre,barrio,precioDesde,imagen,url,motivo}] }.
 // Sin OPENAI_API_KEY: 200 { needsKey:true }. Errores → 200 { error:true, resultados:[] }.
 import { hasKey, loadCatalogo, prefiltrar, cardFrom, openaiChat, filtroDuro } from "../../../lib/ia";
+import { guard } from "../../../lib/seguridad";
 
 // Caché en memoria por consulta normalizada (instancia caliente): repetir una búsqueda es instantáneo.
 const CACHE = new Map();
@@ -16,6 +17,7 @@ export async function GET() {
 }
 
 export async function POST(req) {
+  { const _rl = await guard(req, "buscar-ia", { limit: 20, windowMs: 60000 }); if (_rl) return _rl; }
   let body;
   try { body = await req.json(); } catch { body = {}; }
   const q = (body?.q || "").toString().trim().slice(0, 240);

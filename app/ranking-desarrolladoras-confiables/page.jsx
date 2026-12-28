@@ -5,8 +5,8 @@ export const revalidate = 86400;
 const PATH = "/ranking-desarrolladoras-confiables/";
 
 export const metadata = {
-  title: "Desarrolladoras Inmobiliarias Confiables en CABA: Ranking Verificado 2026",
-  description: "Ranking de desarrolladoras con datos verificados: obras entregadas confirmadas, premios y situación en el BCRA. Fuentes citadas y revisión cada 6 meses. Sin pauta.",
+  title: "Desarrolladoras confiables en CABA: ranking verificado 2026",
+  description: "Ranking de desarrolladoras con datos verificados: obras entregadas confirmadas, premios y situación en el BCRA. Fuentes citadas y revisión cada 6 meses.",
   alternates: { canonical: `${SITE}${PATH}` },
 };
 

@@ -63,7 +63,7 @@ export default function AlertaPostLead({ barrio = "", precio = null, email = "",
             </form>
           )}
           {err && <p className="mt-2 text-[12px] text-error">{err}</p>}
-          <p className="mt-2 text-[11px] text-on-surface-variant">Sólo lo que encaje. Baja con un clic.</p>
+          <p className="mt-2 text-[12px] text-on-surface-variant">Sólo lo que encaje. Baja con un clic.</p>
         </>
       )}
     </div>

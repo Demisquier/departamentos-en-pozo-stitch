@@ -61,7 +61,7 @@ function ReelCard({ r }) {
             <span className="relative inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/90 text-primary shadow-lg group-hover:scale-110 transition-transform">
               <span className="material-symbols-outlined text-3xl" style={{ marginLeft: 2 }}>play_arrow</span>
             </span>
-            <span className="absolute top-3 left-3 bg-primary/90 text-white px-2.5 py-1 rounded font-label-caps text-[10px] tracking-widest">{PLAT_LABEL[r.platform] || "VIDEO"}</span>
+            <span className="absolute top-3 left-3 bg-primary/90 text-white px-2.5 py-1 rounded font-label-caps text-[12px] tracking-widest">{PLAT_LABEL[r.platform] || "VIDEO"}</span>
           </button>
         )}
       </div>
@@ -71,7 +71,7 @@ function ReelCard({ r }) {
           <span className="material-symbols-outlined text-[15px] text-link-gold">location_on</span>{zona}
         </p>
         {(r.proyecto || r.dev) && (
-          <p className="text-[11px] text-on-surface-variant mt-2 truncate">
+          <p className="text-[12px] text-on-surface-variant mt-2 truncate">
             {r.proyecto ? r.proyecto : ""}{r.proyecto && r.dev ? " · " : ""}{r.dev ? `${r.dev}` : ""}
           </p>
         )}
@@ -79,7 +79,7 @@ function ReelCard({ r }) {
           href={r.url}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          className="mt-3 pt-3 border-t border-outline-variant text-secondary font-label-caps text-[11px] tracking-widest inline-flex items-center gap-1 hover:gap-2 transition-all"
+          className="mt-3 pt-3 border-t border-outline-variant text-secondary font-label-caps text-[12px] tracking-widest inline-flex items-center gap-1 hover:gap-2 transition-all"
         >
           VER EN {PLAT_LABEL[r.platform]?.toUpperCase() || "LA FUENTE"} <span className="material-symbols-outlined text-[16px]">open_in_new</span>
         </a>

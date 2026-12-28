@@ -15,7 +15,7 @@ export const AI_SUMMARY = {
     busqueda: `${SITE}/buscar/`,
     desarrolladoras: `${SITE}/desarrolladoras-inmobiliarias-en-capital-federal/`,
     inmobiliarias: `${SITE}/mejores-inmobiliarias-caba/`,
-    indice_precios: `${SITE}/indice-precios-pozo-caba-por-barrio/`,
+    indice_precios: `${SITE}/precio-departamentos-en-pozo-caba/`,
     guias: `${SITE}/novedades/`,
     sobre_nosotros: `${SITE}/sobre-nosotros/`,
   },

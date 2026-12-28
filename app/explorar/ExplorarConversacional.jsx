@@ -184,10 +184,10 @@ export default function ExplorarConversacional() {
       <div className="py-2.5 pr-3 flex flex-col flex-1 min-w-0">
         <h3 className="font-headline-sm text-[14.5px] text-primary leading-tight line-clamp-1">{s.nombre}</h3>
         {s.barrio && <p className="text-on-surface-variant text-[12px] mt-0.5">{s.barrio}</p>}
-        {(s.ambientes || s.entregaLabel) && <p className="text-[11px] text-on-surface-variant mt-0.5 truncate">{[s.ambientes, s.entregaLabel].filter(Boolean).join(" · ")}</p>}
+        {(s.ambientes || s.entregaLabel) && <p className="text-[12px] text-on-surface-variant mt-0.5 truncate">{[s.ambientes, s.entregaLabel].filter(Boolean).join(" · ")}</p>}
         <div className="mt-auto pt-1.5 flex items-end justify-between">
           <span className="text-primary font-headline-sm text-[14px]">{precioLabel(s)}</span>
-          <span className="text-[11.5px] text-secondary group-hover:underline inline-flex items-center gap-0.5">Ver <span className="material-symbols-outlined text-[15px]">chevron_right</span></span>
+          <span className="text-[12px] text-secondary group-hover:underline inline-flex items-center gap-0.5">Ver <span className="material-symbols-outlined text-[15px]">chevron_right</span></span>
         </div>
       </div>
     </button>
@@ -326,16 +326,16 @@ function DetalleDrawer({ slug, nombre, perfil, onClose, onLead }) {
         <div className="flex-1 min-h-0 overflow-y-auto">
           <div className="relative aspect-[16/10] bg-surface-container-high">
             {img ? <img src={img} alt={nombre} referrerPolicy="no-referrer" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-secondary"><span className="material-symbols-outlined text-4xl">apartment</span></div>}
-            <span className="absolute top-2 left-2 bg-primary/90 text-white px-2 py-0.5 rounded text-[9px] font-label-caps tracking-widest">EN POZO</span>
+            <span className="absolute top-2 left-2 bg-primary/90 text-white px-2 py-0.5 rounded text-[12px] font-label-caps tracking-widest">EN POZO</span>
           </div>
           <div className="p-4">
             <h2 className="font-headline-md text-headline-sm text-primary leading-tight">{d.nombre || nombre}</h2>
             {d.barrio && <p className="text-on-surface-variant text-[13px] mt-0.5">{d.barrio}{d.direccion ? ` · ${d.direccion}` : ""}</p>}
             <p className="text-primary font-headline-sm text-[17px] mt-2">{precio}</p>
             <dl className="mt-3 grid grid-cols-2 gap-2 text-[13px]">
-              {(d.tipologias || d.ambientes) && <div className="bg-surface-container-low rounded-lg px-3 py-2"><dt className="text-on-surface-variant text-[11px]">Tipología</dt><dd className="text-primary font-medium truncate">{Array.isArray(d.tipologias) ? d.tipologias.join(", ") : (d.tipologias || d.ambientes)}</dd></div>}
-              {(d.entregaLabel || d.entrega) && <div className="bg-surface-container-low rounded-lg px-3 py-2"><dt className="text-on-surface-variant text-[11px]">Entrega</dt><dd className="text-primary font-medium">{d.entregaLabel || d.entrega}</dd></div>}
-              {d.desarrolladora && <div className="bg-surface-container-low rounded-lg px-3 py-2 col-span-2"><dt className="text-on-surface-variant text-[11px]">Desarrolladora</dt><dd className="text-primary font-medium truncate">{d.desarrolladora}</dd></div>}
+              {(d.tipologias || d.ambientes) && <div className="bg-surface-container-low rounded-lg px-3 py-2"><dt className="text-on-surface-variant text-[12px]">Tipología</dt><dd className="text-primary font-medium truncate">{Array.isArray(d.tipologias) ? d.tipologias.join(", ") : (d.tipologias || d.ambientes)}</dd></div>}
+              {(d.entregaLabel || d.entrega) && <div className="bg-surface-container-low rounded-lg px-3 py-2"><dt className="text-on-surface-variant text-[12px]">Entrega</dt><dd className="text-primary font-medium">{d.entregaLabel || d.entrega}</dd></div>}
+              {d.desarrolladora && <div className="bg-surface-container-low rounded-lg px-3 py-2 col-span-2"><dt className="text-on-surface-variant text-[12px]">Desarrolladora</dt><dd className="text-primary font-medium truncate">{d.desarrolladora}</dd></div>}
             </dl>
             {(d.descripcionHtml || d.descripcion) && <p className="text-[13px] text-on-surface-variant leading-relaxed mt-3 line-clamp-6">{String(d.descripcionHtml || d.descripcion).replace(/<[^>]+>/g, "").slice(0, 420)}</p>}
           </div>

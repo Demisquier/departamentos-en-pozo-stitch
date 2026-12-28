@@ -7,21 +7,14 @@
 import fs from "fs";
 import path from "path";
 import { sendMail } from "../../../../lib/resend";
+import { cronAutorizado } from "../../../../lib/cronAuth";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 const CONTACTO = "contacto@departamentosenpozo.com.ar";
 
-function autorizado(req) {
-  const url = new URL(req.url);
-  const auth = req.headers.get("authorization") || "";
-  if (process.env.CRON_SECRET && auth === `Bearer ${process.env.CRON_SECRET}`) return true;
-  if (process.env.MAIL_SECRET && url.searchParams.get("secret") === process.env.MAIL_SECRET) return true;
-  // Sin CRON_SECRET configurado, aceptamos solo la invocación del cron de Vercel.
-  if (!process.env.CRON_SECRET && /vercel-cron/i.test(req.headers.get("user-agent") || "")) return true;
-  return false;
-}
+function autorizado(req) { return cronAutorizado(req, "sellos"); }
 
 const leer = (f) => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", f), "utf8")); } catch (e) { return {}; } };
 

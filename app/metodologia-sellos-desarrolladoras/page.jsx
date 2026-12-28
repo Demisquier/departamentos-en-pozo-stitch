@@ -9,8 +9,8 @@ export const revalidate = 86400;
 const PATH = "/metodologia-sellos-desarrolladoras/";
 
 export const metadata = {
-  title: "Cómo verificamos desarrolladoras e inmobiliarias: metodología de los sellos de confianza",
-  description: "Criterios, fuentes y frecuencia de actualización de los sellos de confianza de Departamentos en Pozo: trayectoria comprobada, premios verificados y situación en el BCRA. Independiente y sin pauta.",
+  title: "Cómo verificamos desarrolladoras e inmobiliarias",
+  description: "Criterios, fuentes y frecuencia de actualización de los sellos de confianza de Departamentos en Pozo: trayectoria comprobada, premios verificados y…",
   alternates: { canonical: `${SITE}${PATH}` },
 };
 

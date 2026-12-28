@@ -7,6 +7,7 @@ import dns from "dns/promises";
 import { getDesarrollos } from "../../../../lib/wp";
 import { resolverDestino } from "../../../../lib/leadRouting";
 import { sendMail } from "../../../../lib/resend";
+import { cronAutorizado } from "../../../../lib/cronAuth";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -14,14 +15,7 @@ export const maxDuration = 120;
 const CONTACTO = "contacto@departamentosenpozo.com.ar";
 const SITE = "https://departamentosenpozo.com.ar";
 
-function autorizado(req) {
-  const url = new URL(req.url);
-  const auth = req.headers.get("authorization") || "";
-  if (process.env.CRON_SECRET && auth === `Bearer ${process.env.CRON_SECRET}`) return true;
-  if (process.env.MAIL_SECRET && url.searchParams.get("secret") === process.env.MAIL_SECRET) return true;
-  if (!process.env.CRON_SECRET && /vercel-cron/i.test(req.headers.get("user-agent") || "")) return true;
-  return false;
-}
+function autorizado(req) { return cronAutorizado(req, "leads-destino"); }
 
 const mxCache = new Map();
 async function dominioRecibe(email) {

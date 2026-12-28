@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  ["/uruguay/", "Buscar proyectos"], ["/uruguay/montevideo/", "Montevideo"], ["/uruguay/punta-del-este/", "Punta del Este"],
+  ["/uruguay/", "Todos los proyectos"], ["/uruguay/montevideo/", "Montevideo"], ["/uruguay/punta-del-este/", "Punta del Este"],
   ["/uruguay/ciudad-de-la-costa/", "Ciudad de la Costa"], ["/uruguay/vivienda-promovida/", "Vivienda Promovida"],
   ["/uruguay/como-comprar-siendo-argentino/", "Comprar siendo argentino"],
 ];
@@ -18,7 +18,7 @@ export default function NavSubUY() {
           return (
             <li key={h}>
               <Link href={h} aria-current={on ? "page" : undefined}
-                className={`inline-block rounded-full px-3 py-1.5 text-[13px] focus:outline-none focus-visible:ring-2 focus-visible:ring-link-gold ${on ? "bg-white text-primary font-semibold" : "text-white/90 hover:bg-white/10"}`}>{l}</Link>
+                className={`inline-block border-b px-1 py-1 mx-1.5 text-[13px] focus:outline-none focus-visible:ring-2 focus-visible:ring-link-gold ${on ? "border-gold text-primary" : "border-transparent text-on-surface-variant hover:text-primary"}`}>{l}</Link>
             </li>
           );
         })}

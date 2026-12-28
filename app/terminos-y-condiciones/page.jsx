@@ -10,7 +10,7 @@ import { CONTACT_EMAIL } from "../../lib/constants";
 export const metadata = {
   title: "Términos y condiciones | Departamentos en Pozo",
   description:
-    "Condiciones de uso de Departamentos en Pozo y de su app para ChatGPT y otros asistentes: alcance de la información, precios de referencia, consultas a desarrolladoras y responsabilidades.",
+    "Condiciones de uso de Departamentos en Pozo y de su app para ChatGPT y otros asistentes: alcance de la información, precios de referencia, consultas a…",
   alternates: { canonical: "/terminos-y-condiciones/" },
 };
 

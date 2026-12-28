@@ -11,7 +11,7 @@ export function SellosChips({ data, className = "" }) {
         if (!def) return null;
         return (
           <Link key={s.tipo} href={METODOLOGIA_URL} title={`${def.label}: ${s.resumen}`}
-            className="inline-flex items-center gap-1 text-[11px] font-label-caps uppercase tracking-wider border border-link-gold/50 bg-link-gold/10 text-primary px-2.5 py-1 rounded-md hover:bg-link-gold/20">
+            className="inline-flex items-center gap-1 text-[12px] font-label-caps uppercase tracking-wider border border-link-gold/50 bg-link-gold/10 text-primary px-2.5 py-1 rounded-md hover:bg-link-gold/20">
             <span className="material-symbols-outlined text-[15px] text-link-gold">{def.icon}</span>{def.label}
           </Link>
         );

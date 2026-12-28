@@ -5,7 +5,7 @@ export const revalidate = 86400;
 const PATH = "/desarrolladoras-premiadas/";
 
 export const metadata = {
-  title: "Desarrolladoras Premiadas en Argentina: Edificios con Premios Verificados (2026)",
+  title: "Desarrolladoras premiadas en Argentina: premios verificados",
   description: "Desarrolladoras y estudios con premios de arquitectura a obras construidas, verificados con el organizador o la prensa. Premio, año, edificio y fuente.",
   alternates: { canonical: `${SITE}${PATH}` },
 };

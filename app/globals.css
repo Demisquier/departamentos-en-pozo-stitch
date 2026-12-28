@@ -274,7 +274,7 @@ main h1, main h2 { letter-spacing: -0.012em; }
   .ds-rule { display: block; width: 40px; height: 1px; background: #B8955A; }
   .ds-eyebrow {
     font-family: var(--font-sans), system-ui, sans-serif;
-    font-size: 11.5px; line-height: 1; letter-spacing: 0.16em; font-weight: 600;
+    font-size: 12px; line-height: 1; letter-spacing: 0.16em; font-weight: 600;
     text-transform: uppercase; color: #8C6A32;
   }
   .ds-eyebrow--on-dark { color: #D9BF8C; }
@@ -313,16 +313,16 @@ main h1, main h2 { letter-spacing: -0.012em; }
   .ds-card__meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: #4A4F5A; }
   .ds-card__foot { margin-top: auto; padding-top: 18px; border-top: 1px solid #EEEAE1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
   .ds-card__foot-gap { height: 18px; }
-  .ds-card__kicker { display: block; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #6E6A60; font-weight: 600; }
+  .ds-card__kicker { display: block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #6E6A60; font-weight: 600; }
   .ds-card__price { font-family: var(--font-serif), Georgia, serif; font-size: 22px; line-height: 1.2; color: #0B1530; }
-  .ds-card__cta { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: #8C6A32; white-space: nowrap; border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .ds-card__cta { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: #8C6A32; white-space: nowrap; border-bottom: 1px solid transparent; transition: border-color .2s; }
   .ds-card:hover .ds-card__cta { border-bottom-color: #B8955A; }
   .ds-card__fine { margin-top: 10px; font-size: 12px; color: #6E6A60; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   /* Badges: marfil con texto navy (AA), nunca bloques dorados llenos */
   .ds-badge {
     display: inline-flex; align-items: center; gap: 4px;
-    font-size: 10.5px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
+    font-size: 12px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
     padding: 6px 9px; border-radius: 3px; background: rgba(250,248,243,.94); color: #0B1530;
     border: 1px solid rgba(11,21,48,.08);
   }
@@ -333,7 +333,7 @@ main h1, main h2 { letter-spacing: -0.012em; }
   /* Barra de filtros unificada */
   .ds-filterbar { display: grid; gap: 16px; background: #FFFFFF; border: 1px solid #E5E0D5; border-radius: 6px; padding: 20px; }
   @media (min-width: 768px) { .ds-filterbar { padding: 22px 24px; } }
-  .ds-label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6E6A60; margin-bottom: 8px; }
+  .ds-label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6E6A60; margin-bottom: 8px; }
   .ds-field {
     width: 100%; border-radius: 4px; border: 1px solid #E5E0D5; background: #FAF8F3;
     padding: 11px 12px; font-size: 15px; color: #0B1530; transition: border-color .2s, background-color .2s;
@@ -357,9 +357,23 @@ main h1, main h2 { letter-spacing: -0.012em; }
   .ds-link:hover { text-decoration-color: #8C6A32; }
 
   /* Stat (dato clave) */
-  .ds-stat__label { display: block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #6E6A60; font-weight: 600; }
+  .ds-stat__label { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6E6A60; font-weight: 600; }
   .ds-stat__value { display: block; margin-top: 6px; font-family: var(--font-serif), Georgia, serif; font-size: 20px; color: #0B1530; line-height: 1.2; }
 
   /* Encabezado de página claro (editorial) */
   .ds-pageheader { border-bottom: 1px solid #E5E0D5; background: #FAF8F3; }
+}
+
+/* ── Encabezados legacy migrados al DS (auditoría 28/12/2026) ─────────────────────────────
+   app/_ui/PageHeader.jsx pasó de navy a marfil. Los children traían clases "sobre oscuro":
+   acá se re-mapean a la paleta clara (contraste AA). */
+@layer components {
+  .ds-legacy-header { color: #0B1530; }
+  .ds-legacy-header h1 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; color: #0B1530; letter-spacing: -0.018em; max-width: 30ch; }
+  .ds-legacy-header .text-on-primary { color: #0B1530; }
+  .ds-legacy-header [class*="text-on-primary/"] { color: #4A4F5A; }
+  .ds-legacy-header .text-on-primary-fixed-variant { color: #5B6170; }
+  .ds-legacy-header .text-link-gold { color: #8C6A32; }
+  .ds-legacy-header a:hover { color: #8C6A32; }
+  .ds-legacy-header p { max-width: 68ch; }
 }

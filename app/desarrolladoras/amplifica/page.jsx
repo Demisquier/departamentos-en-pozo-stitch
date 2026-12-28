@@ -8,6 +8,9 @@ import JsonLd from "../../_ui/JsonLd";
 import { SITE } from "../../../lib/constants";
 import FormAmplifica from "./FormAmplifica";
 import CalculadoraFee from "./CalculadoraFee";
+import FlujoAmplifica from "./FlujoAmplifica";
+import EstimadorLeads from "../../anunciantes/EstimadorLeads";
+import { PageHeader } from "../../_ui/ds";
 import { getDesarrollos } from "../../../lib/wp";
 import { mapDesarrollos } from "../../../lib/catalogo";
 
@@ -41,18 +44,23 @@ export default async function AmplificaPage() {
   return (
     <main>
       <JsonLd data={schema} />
-      <section className="bg-[#0C1A36] text-white">
-        <Container className="py-12 md:py-16 max-w-4xl">
-          <p className="text-[12px] font-label-caps uppercase tracking-[0.18em] text-[#C9A04A]">Para desarrolladoras e inmobiliarias</p>
-          <h1 className="font-headline-md text-headline-md md:text-display-lg leading-tight mt-2">Duplicá tus leads con campañas en Meta y Google</h1>
-          <p className="text-[17px] text-white/80 mt-4 max-w-2xl">Usamos lo que sabemos de quienes buscan pozo en el sitio —barrio, precio y ambientes— para armar audiencias y keywords, y llevamos el tráfico a la ficha de tu proyecto, que ya convierte.</p>
-          <a href="#pedido" className="inline-block mt-6 rounded-lg bg-[#C9A04A] text-[#0C1A36] px-6 py-3 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Pedir propuesta</a>
-        </Container>
-      </section>
+      <PageHeader
+        breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Anunciantes", href: "/anunciantes/" }, { name: "Amplificá" }]}
+        eyebrow="Para desarrolladoras e inmobiliarias"
+        title="Duplicá tus leads con campañas en Meta y Google"
+        lead="Usamos lo que sabemos de quienes buscan pozo en el sitio —barrio, precio y ambientes— para armar audiencias y keywords, y llevamos el tráfico a la ficha de tu proyecto, que ya convierte. Vos no configurás nada."
+        aside={<a href="#pedido" className="inline-block rounded-lg bg-primary text-white px-6 py-3 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A04A]">Pedir propuesta</a>}
+      >
+        <dl className="grid grid-cols-3 gap-4 mt-8 max-w-xl">
+          {[["USD 300", "pauta mínima/mes"], ["48 h", "de material a campaña activa"], ["0", "cuentas que configurar"]].map(([v, l]) => (
+            <div key={l} className="border-t border-[#C9A04A] pt-3"><dt className="sr-only">{l}</dt><dd className="font-headline-sm text-[26px] text-primary leading-none">{v}</dd><dd className="text-[12.5px] text-on-surface-variant mt-1">{l}</dd></div>
+          ))}
+        </dl>
+      </PageHeader>
 
-      <Container className="py-12 max-w-4xl">
+      <Container className="py-14 md:py-20 max-w-6xl">
         <nav aria-label="Secciones" className="flex flex-wrap gap-2 mb-10 text-[13px]">
-          {[["que-es","Qué es"],["para-quien","Para quién"],["como","Cómo funciona"],["necesitamos","Qué necesitamos"],["precios","Precios"],["medimos","Qué medimos"],["pedido","Pedir propuesta"]].map(([h,t]) => <a key={h} href={`#${h}`} className="rounded-full border border-outline-variant px-3 py-1.5 text-primary hover:border-[#C9A04A]">{t}</a>)}
+          {[["que-es","Qué es"],["resultados","Resultados estimados"],["para-quien","Para quién"],["como","Cómo funciona"],["necesitamos","Qué necesitamos"],["precios","Precios"],["medimos","Qué medimos"],["pedido","Pedir propuesta"]].map(([h,t]) => <a key={h} href={`#${h}`} className="rounded-full border border-outline-variant px-3 py-1.5 text-primary hover:border-[#C9A04A]">{t}</a>)}
         </nav>
 
         <section id="que-es" className="scroll-mt-24">
@@ -60,7 +68,14 @@ export default async function AmplificaPage() {
           <p className="text-[15.5px] text-on-surface-variant max-w-3xl">Un servicio de campañas gestionadas en Meta (Facebook e Instagram) y Google para proyectos en pozo. Armamos, publicamos y optimizamos los anuncios desde nuestra cuenta; los leads te llegan directo a vos, con el origen marcado. Pagás por adelantado la pauta del mes más un fee de gestión, y seguís todo desde un link privado.</p>
         </section>
 
-        <section id="para-quien" className="scroll-mt-24 mt-10">
+        <section id="resultados" className="scroll-mt-24 mt-16" aria-labelledby="res-t">
+          <p className="ds-eyebrow">Resultados estimados</p>
+          <h2 id="res-t" className="font-headline-sm text-headline-sm text-primary mt-2 mb-3">De la pauta a los leads</h2>
+          <p className="text-[15px] text-on-surface-variant max-w-3xl mb-8">Elegí cuánto querés invertir y te mostramos el rango de leads esperable y lo que te costaría cada uno, con el fee incluido.</p>
+          <EstimadorLeads conOrganico={false} titulo="Pauta → leads → costo por lead" />
+        </section>
+
+        <section id="para-quien" className="scroll-mt-24 mt-16">
           <h2 className="font-headline-sm text-headline-sm text-primary mb-3">Para quién</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="rounded-xl border-2 border-[#C9A04A]/60 p-5"><p className="font-semibold text-primary">Listo para amplificar</p><p className="text-[14px] text-on-surface-variant mt-1">Tu proyecto ya recibió 3 o más contactos en los últimos 30 días en Departamentos en Pozo. La ficha convierte: sumarle tráfico pago multiplica el resultado.</p></div>
@@ -68,19 +83,13 @@ export default async function AmplificaPage() {
           </div>
         </section>
 
-        <section id="como" className="scroll-mt-24 mt-10">
-        <h2 className="font-headline-sm text-headline-sm text-primary mb-6">Cómo funciona</h2>
-        <ol className="grid sm:grid-cols-2 gap-4">
-          {PASOS.map(([icon, t, d], i) => (
-            <li key={t} className="rounded-xl border border-outline-variant p-5 bg-surface-container-low flex gap-3">
-              <span className="material-symbols-outlined text-[24px] text-link-gold shrink-0" aria-hidden="true">{icon}</span>
-              <div><p className="font-semibold text-primary"><span className="sr-only">Paso {i + 1}: </span>{t}</p><p className="text-[14px] text-on-surface-variant mt-1">{d}</p></div>
-            </li>
-          ))}
-        </ol>
+        <section id="como" className="scroll-mt-24 mt-16" aria-labelledby="como-t">
+          <p className="ds-eyebrow">Cómo funciona</p>
+          <h2 id="como-t" className="font-headline-sm text-headline-sm text-primary mt-2 mb-10">Del pedido a la campaña activa en una semana</h2>
+          <FlujoAmplifica />
         </section>
 
-        <section id="necesitamos" className="scroll-mt-24 mt-10">
+        <section id="necesitamos" className="scroll-mt-24 mt-16">
           <h2 className="font-headline-sm text-headline-sm text-primary mb-4">Qué necesitamos de vos</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="rounded-xl border border-outline-variant p-5"><p className="font-semibold text-primary mb-2">Datos</p><ul className="text-[14px] text-on-surface-variant space-y-1.5 list-disc pl-5">
@@ -90,7 +99,7 @@ export default async function AmplificaPage() {
           </div>
         </section>
 
-        <section id="precios" className="scroll-mt-24 mt-10">
+        <section id="precios" className="scroll-mt-24 mt-16">
         <h2 className="font-headline-sm text-headline-sm text-primary mb-4">Precios, sin letra chica</h2>
         <div className="grid sm:grid-cols-3 gap-4">
           {[["15%", "Pauta hasta USD 2.000/mes. Fee mínimo USD 150."], ["12%", "Pauta de USD 2.001 a 6.000/mes."], ["USD 750", "Fijo mensual con pauta de más de USD 6.000."]].map(([v, d]) => (
@@ -106,7 +115,7 @@ export default async function AmplificaPage() {
         <div className="mt-5"><CalculadoraFee /></div>
         </section>
 
-        <section id="medimos" className="scroll-mt-24 mt-10">
+        <section id="medimos" className="scroll-mt-24 mt-16">
           <h2 className="font-headline-sm text-headline-sm text-primary mb-3">Qué medimos y reportamos</h2>
           <div className="grid sm:grid-cols-3 gap-3 text-[14px]">
             {[["Costo por lead", "Por canal, campaña y anuncio."], ["Calidad del lead", "Tu feedback desde el panel: contactado, interesado, descartado."], ["Leads por proyecto", "Con origen (Meta, Google o el sitio) en cada mail."], ["Inversión vs. resultado", "Pauta gastada, impresiones, clics y CTR."], ["Creatividades ganadoras", "Qué imagen, video y copy convierten mejor."], ["Próximos pasos", "Qué ajustamos el mes siguiente y por qué."]].map(([t, d]) => (

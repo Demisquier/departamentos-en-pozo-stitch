@@ -6,8 +6,10 @@ import { SITE } from "../../lib/wp";
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Buscá tu departamento en pozo hablando | Departamentos en Pozo",
-  description: "Buscador conversacional: describí lo que buscás en una frase (barrio, ambientes, precio, entrega, financiación) y te mostramos los proyectos en pozo que matchean. Sin filtros, sin scroll.",
+  title: "Buscá tu departamento en pozo en una frase",
+  description: "Describí lo que buscás en una frase (barrio, ambientes, precio, entrega, financiación) y te mostramos los proyectos en pozo que coinciden.",
+  // Herramienta, no landing (auditoría 28/12): noindex, follow. El SEO lo cubren catálogo y barrios.
+  robots: { index: false, follow: true },
   alternates: { canonical: SITE + "/buscar/" },
 };
 

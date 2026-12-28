@@ -12,6 +12,8 @@ import PageHeader from "../_ui/PageHeader";
 import AlertaCTA from "../_ui/AlertaCTA";
 import ProyectosDestacados from "../_ui/ProyectosDestacados";
 import { BARRIO_CATALOGO } from "../../lib/barrios";
+import { sanitizarHtml, sanitizarInline } from "../../lib/sanitizar";
+import { destinoFinal } from "../../lib/linksInternos";
 
 export default async function PostView({ node, slug, content, img, title, rmSchema }) {
   const { html: postHtml, toc } = addHeadingIds(content);
@@ -56,7 +58,7 @@ export default async function PostView({ node, slug, content, img, title, rmSche
         />
         {cat && (
           <Link
-            href={`/category/${cat.slug}/`}
+            href={destinoFinal(`/category/${cat.slug}/`)}
             className="inline-block mb-5 bg-secondary text-on-secondary px-3 py-1 font-label-caps text-label-caps tracking-widest uppercase hover:brightness-110 transition"
           >
             {cat.name}
@@ -64,7 +66,7 @@ export default async function PostView({ node, slug, content, img, title, rmSche
         )}
         <h1
           className="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg max-w-4xl"
-          dangerouslySetInnerHTML={{ __html: title }}
+          dangerouslySetInnerHTML={{ __html: sanitizarInline(title) }}
         />
         {bajada && (
           <p className="mt-5 text-on-primary/80 font-body-lg text-body-lg max-w-2xl">{bajada}</p>
@@ -84,6 +86,8 @@ export default async function PostView({ node, slug, content, img, title, rmSche
           <img
             src={img}
             alt={tituloPlano}
+            width={1600}
+            height={900}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -140,7 +144,7 @@ export default async function PostView({ node, slug, content, img, title, rmSche
 
           <div
             className="wp-content max-w-[68ch]"
-            dangerouslySetInnerHTML={{ __html: postHtml }}
+            dangerouslySetInnerHTML={{ __html: sanitizarHtml(postHtml) }}
           />
 
           {/* Disclaimer legal estándar — cobertura 100% de las guías (YMYL / independencia). */}
@@ -209,7 +213,7 @@ export default async function PostView({ node, slug, content, img, title, rmSche
                     <Link href={`/${p.slug}/`} className="block">
                       <div className="aspect-[16/9] overflow-hidden rounded mb-3 bg-primary-container">
                         {featuredImage(p) ? (
-                          <img src={featuredImage(p)} alt={relTitle(p)} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                          <img src={featuredImage(p)} alt={relTitle(p)} loading="lazy" decoding="async" width={640} height={360} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-on-primary">
                             <span className="material-symbols-outlined text-secondary-fixed text-3xl">apartment</span>
@@ -219,7 +223,7 @@ export default async function PostView({ node, slug, content, img, title, rmSche
                       {primaryCategory(p) && (
                         <span className="text-secondary font-label-caps text-label-caps mb-1.5 block uppercase">{primaryCategory(p).name}</span>
                       )}
-                      <h3 className="font-headline-sm text-[18px] leading-snug text-primary group-hover:text-secondary transition-colors" dangerouslySetInnerHTML={{ __html: p.title?.rendered || "" }} />
+                      <h3 className="font-headline-sm text-[18px] leading-snug text-primary group-hover:text-secondary transition-colors" dangerouslySetInnerHTML={{ __html: sanitizarInline(p.title?.rendered || "") }} />
                     </Link>
                   </article>
                 ))}

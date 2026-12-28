@@ -14,10 +14,12 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import JsonLd from "./JsonLd";
+import { sanitizarInline } from "../../lib/sanitizar";
 
 const TONES = {
-  dark: { base: "text-on-primary-fixed-variant", link: "hover:text-link-gold", current: "text-on-primary" },
-  light: { base: "text-on-surface-variant", link: "hover:text-secondary", current: "text-primary" },
+  // "py-3 -my-3": área táctil ≥44px en mobile sin mover el layout (auditoría 28/12).
+  dark: { base: "text-on-primary-fixed-variant", link: "hover:text-link-gold py-3 -my-3 inline-block", current: "text-on-primary" },
+  light: { base: "text-on-surface-variant", link: "hover:text-secondary py-3 -my-3 inline-block", current: "text-primary" },
 };
 
 export default function Breadcrumb({
@@ -37,7 +39,7 @@ export default function Breadcrumb({
   return (
     <>
       {schema ? <JsonLd data={schema} /> : null}
-      <nav className={navClass} {...(ariaLabel ? { "aria-label": ariaLabel } : {})}>
+      <nav className={navClass} aria-label={ariaLabel || "Migas de pan"}>
         {items.map((it, i) => {
           const isLast = i === items.length - 1;
           return (
@@ -45,7 +47,7 @@ export default function Breadcrumb({
               {it.href ? (
                 <Link href={it.href} className={t.link}>{it.name}</Link>
               ) : it.html ? (
-                <span className={currentClass} dangerouslySetInnerHTML={{ __html: it.html }} />
+                <span className={currentClass} dangerouslySetInnerHTML={{ __html: sanitizarInline(it.html) }} />
               ) : (
                 <span className={currentClass}>{it.name}</span>
               )}

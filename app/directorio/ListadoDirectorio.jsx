@@ -30,7 +30,19 @@ function Card({ e }) {
   );
 }
 
-export default function ListadoDirectorio({ entradas = [], zonas = [], rubroNombre = "" }) {
+// Muestra cómo se ve un espacio destacado (no es una empresa: es la oferta del espacio, etiquetada).
+function SlotDestacado({ href, rubroNombre }) {
+  return (
+    <a href={href} className="ds-card group h-full p-6 md:p-7 border-dashed border-gold/60 bg-white hover:border-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label={`Espacio destacado disponible en ${rubroNombre}`}>
+      <span className="inline-flex self-start items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-link-gold"><span className="material-symbols-outlined text-[16px]" aria-hidden="true">workspace_premium</span>Espacio destacado disponible</span>
+      <span className="ds-card__title mt-4">Tu empresa acá</span>
+      <span className="block text-[13.5px] leading-relaxed text-on-surface-variant mt-2 flex-1">Aparecé primero en {rubroNombre.toLowerCase()}, con tu logo y un link directo, frente a quienes están armando o comprando un proyecto en pozo. Hasta 3 espacios por rubro, siempre etiquetados.</span>
+      <span className="mt-6 pt-4 border-t border-surface-container flex items-center justify-between text-[13px] text-primary"><span>Ver planes</span><span className="ds-card__cta">→</span></span>
+    </a>
+  );
+}
+
+export default function ListadoDirectorio({ entradas = [], zonas = [], rubroNombre = "", urlDestacados = "/anunciantes/directorios/" }) {
   const id = useId();
   const [q, setQ] = useState("");
   const [zona, setZona] = useState("");
@@ -70,6 +82,9 @@ export default function ListadoDirectorio({ entradas = [], zonas = [], rubroNomb
       {res.length ? (
         <ResultsGrid className="mt-6">
           {res.map((e) => <li key={e.slug}><Card e={e} /></li>)}
+          {!q && !zona && entradas.filter((e) => e.patrocinado).length < 3 && (
+            <li key="__slot"><SlotDestacado href={urlDestacados} rubroNombre={rubroNombre} /></li>
+          )}
         </ResultsGrid>
       ) : (
         <EmptyState className="mt-8" title="No hay empresas con esos filtros."

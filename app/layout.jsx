@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Libre_Caslon_Text, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
+import { ORG_SCHEMA } from "../lib/entidad";
 import Header from "./_components/Header";
 import Footer from "./_components/Footer";
 import ImgFallback from "./_ui/ImgFallback";
@@ -39,7 +40,7 @@ export const metadata = {
     template: "%s",
   },
   description:
-    "Portal de análisis independiente de inversión en departamentos en pozo (preventa) en CABA y GBA. Compará desarrolladoras, precios y potencial de ganancia barrio por barrio.",
+    "Buscador independiente de departamentos en pozo en Argentina y Uruguay: proyectos con precio, desarrolladoras verificadas y precios por m² por barrio.",
   // NO canonical global acá: cada página setea el suyo (buildMeta). Un canonical fijo
   // a la home se aplicaba a todas las páginas y hacía que Google las consolidara mal.
   openGraph: {
@@ -90,9 +91,13 @@ gtag('js', new Date());
 gtag('config', '${GA_ID}');`}
         </Script>
         <AuthProvider>
+          {/* A11y: salto directo al contenido (teclado / lector de pantalla). Único <main> del sitio. */}
+          <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-primary focus:px-4 focus:py-2 focus:rounded focus:shadow">Saltar al contenido</a>
           <Header />
           <PlanContextBar />
-          <main>{children}</main>
+          {/* GEO: entidad única (mismo @id/sameAs en todo el sitio). Escapado para JSON-LD. */}
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_SCHEMA).replace(/</g, "\\u003c") }} />
+          <main id="contenido" tabIndex={-1} className="outline-none">{children}</main>
           <Footer />
           <AsesorLauncher />
           <PlanToast />

@@ -10,8 +10,8 @@ export const revalidate = 86400;
 const URL = `${SITE}/prensa/`;
 
 export const metadata = {
-  title: { absolute: "Prensa: datos del mercado de departamentos en pozo | Departamentos en Pozo" },
-  description: "Sala de prensa de Departamentos en Pozo: índice mensual de precio por m² en pozo por barrio de CABA, datos citables, descarga en CSV y contacto para periodistas.",
+  title: { absolute: "Prensa: datos del mercado de departamentos en pozo" },
+  description: "Sala de prensa de Departamentos en Pozo: índice mensual de precio por m² en pozo por barrio de CABA, datos citables, descarga en CSV y contacto para…",
   alternates: { canonical: URL },
 };
 

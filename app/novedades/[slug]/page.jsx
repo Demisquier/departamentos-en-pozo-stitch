@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getPosts, getPostBySlug, featuredImage } from "../../../lib/wp";
 import { formatDate, categoria } from "../../../lib/format";
 import { SITE } from "../../../lib/constants";
+import { sanitizarHtml, sanitizarInline } from "../../../lib/sanitizar";
 
 export const dynamicParams = !process.env.EXPORT;
 
@@ -40,7 +41,7 @@ export default async function NovedadPage({ params }) {
   const cat = categoria(post);
 
   return (
-    <main className="min-h-screen bg-surface-container-lowest">
+    <div className="min-h-screen bg-surface-container-lowest">
       {/* Hero editorial */}
       <section className="pt-16 md:pt-24 px-margin-mobile md:px-margin-desktop">
         <div className="max-w-3xl mx-auto">
@@ -67,7 +68,7 @@ export default async function NovedadPage({ params }) {
 
           <h1
             className="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-10 leading-tight"
-            dangerouslySetInnerHTML={{ __html: post.title?.rendered || "" }}
+            dangerouslySetInnerHTML={{ __html: sanitizarInline(post.title?.rendered || "") }}
           />
         </div>
       </section>
@@ -102,9 +103,9 @@ export default async function NovedadPage({ params }) {
             prose-blockquote:border-l-4 prose-blockquote:border-secondary-fixed
             prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-primary
             prose-li:font-body-md prose-li:text-body-md"
-          dangerouslySetInnerHTML={{ __html: post.content?.rendered || "" }}
+          dangerouslySetInnerHTML={{ __html: sanitizarHtml(post.content?.rendered || "") }}
         />
       </article>
-    </main>
+    </div>
   );
 }

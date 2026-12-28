@@ -8,14 +8,15 @@ import AlertaCTA from "../_ui/AlertaCTA";
 import { SITE } from "../../lib/wp";
 import { MERCADO as M } from "../../lib/mercadoExterno";
 import { catalogoConSellos, statsGlobal, usd, mesAnio } from "../../lib/statsPozo";
+import { descSEO } from "../../lib/seo";
 
 export const revalidate = 86400;
 const URL = `${SITE}/invertir-en-ladrillo/`;
 const pct = (n) => `${String(n).replace(".", ",")}%`;
 
 export const metadata = {
-  title: { absolute: `Invertir en Ladrillo en ${new Date().getFullYear()}: Pozo, Alquiler o Fideicomiso (Datos)` },
-  description: `Cuánto rinde invertir en ladrillo hoy: renta bruta del alquiler ${pct(M.rentaCaba)} en CABA, precio en pozo vs usado y cuándo conviene cada opción. Comparativa con fuentes y fecha.`,
+  title: { absolute: `Invertir en ladrillo en ${new Date().getFullYear()}: pozo, alquiler o fideicomiso` },
+  description: descSEO(`Cuánto rinde invertir en ladrillo hoy: renta bruta del alquiler ${pct(M.rentaCaba)} en CABA, precio en pozo vs usado y cuándo conviene cada opción. Comparativa con fuentes y fecha.`),
   alternates: { canonical: URL },
 };
 

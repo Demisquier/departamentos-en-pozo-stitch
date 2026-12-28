@@ -13,8 +13,8 @@ const PATH = "/ranking-inmobiliarias-confiables/";
 const H1 = "Inmobiliarias confiables en CABA: ranking con datos verificados (2026)";
 
 export const metadata = {
-  title: "Inmobiliarias Confiables en CABA 2026: Matrícula Verificada y Ranking",
-  description: "Inmobiliarias de Capital Federal con matrícula CUCICBA verificada en el padrón oficial, reconocimientos del sector y situación normal en el BCRA. Fuentes citadas, sin pauta.",
+  title: "Inmobiliarias confiables en CABA 2026: matrícula verificada",
+  description: "Inmobiliarias de Capital Federal con matrícula CUCICBA verificada en el padrón oficial, reconocimientos del sector y situación normal en el BCRA.",
   alternates: { canonical: `${SITE}${PATH}` },
 };
 

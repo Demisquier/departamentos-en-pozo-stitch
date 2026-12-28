@@ -11,8 +11,8 @@ import { todasConSellos, METODOLOGIA_URL, fechaLarga } from "../../lib/sellos";
 import { SITE } from "../../lib/constants";
 
 export const metadata = {
-  title: { absolute: "Ranking 2026 de Desarrolladoras Confiables en Argentina | Departamentos en Pozo" },
-  description: "Ranking anual 2026 de desarrolladoras inmobiliarias confiables: puntaje por obras entregadas verificadas, premios, reconocimientos y situación en el BCRA. Metodología abierta y fuentes públicas.",
+  title: { absolute: "Ranking 2026 de desarrolladoras confiables en Argentina" },
+  description: "Ranking anual 2026 de desarrolladoras inmobiliarias confiables: puntaje por obras entregadas verificadas, premios, reconocimientos y situación en el BCRA.",
   alternates: { canonical: `${SITE}/ranking-desarrolladoras-2026/` },
 };
 

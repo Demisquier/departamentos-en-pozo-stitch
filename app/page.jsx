@@ -19,15 +19,11 @@ import { AI_FAQ } from "./_lib_geo/ai";
 // Schema de ENTIDAD para el home: consolida "Departamentos en Pozo" como Organization/WebSite
 // (ancla a la que apunta cada publisher del resto del sitio) — clave para Google y buscadores IA.
 const ENTITY_SCHEMA = [
+  // Organization: la emite el layout en todas las páginas (lib/entidad.js); acá solo los datos extra del home.
   {
     "@context": "https://schema.org", "@type": "Organization", "@id": `${SITE}/#organization`,
-    name: BRAND, url: `${SITE}/`,
-    logo: { "@type": "ImageObject", url: LOGO_URL },
-    description: "Portal de análisis independiente de inversión en departamentos en pozo (preventa) en CABA y GBA: directorio de desarrolladoras, proyectos, precios por m² y guías.",
-    contactPoint: { "@type": "ContactPoint", email: CONTACT_EMAIL, contactType: "customer support", areaServed: "AR", availableLanguage: "Spanish", url: `${SITE}/contacto/` },
+    contactPoint: { "@type": "ContactPoint", email: CONTACT_EMAIL, contactType: "customer support", areaServed: ["AR", "UY"], availableLanguage: "Spanish", url: `${SITE}/contacto/` },
     address: { "@type": "PostalAddress", addressLocality: "Ciudad Autónoma de Buenos Aires", addressRegion: "CABA", addressCountry: "AR" },
-    // sameAs: perfiles propios de la marca -> senal de ENTIDAD (Knowledge Graph + citabilidad IA/GEO).
-    sameAs: ["https://medium.com/@contacto_86481", "https://www.linkedin.com/company/144533011/"],
   },
   {
     "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE}/#website`,
@@ -260,7 +256,7 @@ export default async function HomePage() {
                 <div className="absolute inset-0 bg-primary/55 group-hover:bg-primary/40 transition-all duration-300" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-2">
                   <h3 className="font-headline-sm text-headline-sm">{b.name}</h3>
-                  <p className="text-label-caps font-label-caps opacity-90 uppercase text-[11px]">{b.count} {b.count === 1 ? "proyecto" : "proyectos"}</p>
+                  <p className="text-label-caps font-label-caps opacity-90 uppercase text-[12px]">{b.count} {b.count === 1 ? "proyecto" : "proyectos"}</p>
                 </div>
               </Link>
             ))}
@@ -283,7 +279,7 @@ export default async function HomePage() {
                 <div className="absolute inset-0 bg-primary/55 group-hover:bg-primary/40 transition-all duration-300" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-2">
                   <h3 className="font-headline-sm text-headline-sm">{b.name}</h3>
-                  <p className="text-label-caps font-label-caps opacity-90 uppercase text-[11px]">Ver desarrolladoras</p>
+                  <p className="text-label-caps font-label-caps opacity-90 uppercase text-[12px]">Ver desarrolladoras</p>
                 </div>
               </Link>
             ))}
@@ -302,7 +298,7 @@ export default async function HomePage() {
             {/* Protagonista: el diferencial del sitio */}
             <Link href="/ranking-desarrolladoras-confiables/" className="group lg:col-span-2 lg:row-span-2 flex flex-col justify-between rounded-2xl p-7 md:p-9 bg-primary-container text-on-primary hover:opacity-95 transition-opacity">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-label-caps uppercase tracking-widest text-link-gold"><span className="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>Lo más consultado</span>
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-label-caps uppercase tracking-widest text-link-gold"><span className="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>Lo más consultado</span>
                 <h3 className="font-headline-md text-[26px] md:text-[32px] serif mt-3 leading-tight">Ranking de desarrolladoras confiables</h3>
                 <p className="mt-3 text-[15px] md:text-body-lg opacity-90 max-w-xl">Obras entregadas confirmadas por prensa, premios a obra construida y situación en el BCRA. Cada dato con su fuente y fecha de verificación.</p>
               </div>

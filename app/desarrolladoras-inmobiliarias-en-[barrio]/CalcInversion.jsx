@@ -48,12 +48,12 @@ export default function CalcInversion({ precioM2Default = 2500, barrio = "el bar
         <Field label="Cuotas" value={cuotas} setValue={setCuotas} suffix="meses" min={1} max={120} step={1} />
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-outline-variant text-center">
-        <div><span className="block text-[11px] text-on-surface-variant uppercase tracking-wide">Precio total</span><span className="text-headline-sm font-headline-sm text-primary">{fmtUSD(r.total)}</span></div>
-        <div><span className="block text-[11px] text-on-surface-variant uppercase tracking-wide">Anticipo</span><span className="text-headline-sm font-headline-sm text-primary">{fmtUSD(r.anticipo)}</span></div>
-        <div><span className="block text-[11px] text-on-surface-variant uppercase tracking-wide">Saldo en cuotas</span><span className="text-headline-sm font-headline-sm text-primary">{fmtUSD(r.saldo)}</span></div>
-        <div><span className="block text-[11px] text-on-surface-variant uppercase tracking-wide">Cuota mensual</span><span className="text-headline-sm font-headline-sm text-secondary">{fmtUSD(r.cuotaMes)}</span></div>
+        <div><span className="block text-[12px] text-on-surface-variant uppercase tracking-wide">Precio total</span><span className="text-headline-sm font-headline-sm text-primary">{fmtUSD(r.total)}</span></div>
+        <div><span className="block text-[12px] text-on-surface-variant uppercase tracking-wide">Anticipo</span><span className="text-headline-sm font-headline-sm text-primary">{fmtUSD(r.anticipo)}</span></div>
+        <div><span className="block text-[12px] text-on-surface-variant uppercase tracking-wide">Saldo en cuotas</span><span className="text-headline-sm font-headline-sm text-primary">{fmtUSD(r.saldo)}</span></div>
+        <div><span className="block text-[12px] text-on-surface-variant uppercase tracking-wide">Cuota mensual</span><span className="text-headline-sm font-headline-sm text-secondary">{fmtUSD(r.cuotaMes)}</span></div>
       </div>
-      <p className="mt-4 text-[11px] text-on-surface-variant">El saldo suele pesificarse y ajustarse por índice CAC hasta la entrega. No constituye asesoramiento financiero.</p>
+      <p className="mt-4 text-[12px] text-on-surface-variant">El saldo suele pesificarse y ajustarse por índice CAC hasta la entrega. No constituye asesoramiento financiero.</p>
     </div>
   );
 }

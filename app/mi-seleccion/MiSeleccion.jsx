@@ -14,6 +14,7 @@ import AsesorModal from "../asesor/AsesorModal";
 import AgregarExterno from "../_components/AgregarExterno";
 import { track } from "../../lib/track";
 import { supabase, authEnabled } from "../../lib/supabase";
+import { sanitizarHtml } from "../../lib/sanitizar";
 
 // Scoring de "similares" INLINE (client-safe): réplica de lib/catalogo.similaresDesarrollos
 // pero sin importar lib/catalogo → lib/wp (server-only) para no romper el bundle.
@@ -201,7 +202,7 @@ export default function MiSeleccion({ catalogo = [] }) {
       {/* HERO — resumen del inversor (rediseño Stitch) */}
       {ready && (items.length > 0 || perfil) && (
         <section className="flex flex-col gap-3 -mt-3">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8a6d2f] tracking-wide uppercase">
+          <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#8a6d2f] tracking-wide uppercase">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Portal del inversor · sesión activa</span>
           </div>
@@ -216,15 +217,15 @@ export default function MiSeleccion({ catalogo = [] }) {
           <div className="grid grid-cols-3 gap-2 bg-white rounded-2xl p-3 border border-outline-variant shadow-sm text-center">
             <div className="py-1">
               <p className="text-2xl font-bold text-primary leading-none">{items.length}</p>
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-on-surface-variant mt-1 block">Guardados</span>
+              <span className="text-[12px] uppercase tracking-wider font-semibold text-on-surface-variant mt-1 block">Guardados</span>
             </div>
             <div className="py-1 border-x border-outline-variant">
               <p className="text-2xl font-bold text-[#B89758] leading-none">{guardadosSinContactar.length}</p>
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-on-surface-variant mt-1 block">Pendientes</span>
+              <span className="text-[12px] uppercase tracking-wider font-semibold text-on-surface-variant mt-1 block">Pendientes</span>
             </div>
             <div className="py-1">
               <p className="text-2xl font-bold text-emerald-600 leading-none">{guardadosContactados.length}</p>
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-on-surface-variant mt-1 block">Contactados</span>
+              <span className="text-[12px] uppercase tracking-wider font-semibold text-on-surface-variant mt-1 block">Contactados</span>
             </div>
           </div>
         </section>
@@ -289,7 +290,7 @@ export default function MiSeleccion({ catalogo = [] }) {
       {/* Banner asesoría neutral CAC (rediseño Stitch) */}
       <section className="bg-[#0B1528] text-white rounded-2xl p-4 shadow-md border border-white/10">
         <div className="flex flex-col gap-2">
-          <span className="self-start inline-flex items-center gap-1 bg-white/10 text-[#e9cf9b] text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wide">Asesoría neutral e imparcial</span>
+          <span className="self-start inline-flex items-center gap-1 bg-white/10 text-[#e9cf9b] text-[12px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wide">Asesoría neutral e imparcial</span>
           <h2 className="text-base italic font-medium leading-snug">¿Dudas con la forma de pago o el índice CAC?</h2>
           <p className="text-[12px] text-white/70 leading-relaxed">No somos intermediarios comisionistas de las desarrolladoras. Analizamos números reales, de tu lado.</p>
           <button type="button" onClick={() => setConsulta({ nombre: "Asesoría (forma de pago / CAC)", slug: "" })} className="mt-2 w-full bg-[#B89758] hover:opacity-90 text-white font-semibold text-[13px] py-2.5 px-4 rounded-xl shadow transition-all inline-flex items-center justify-center gap-2">
@@ -453,7 +454,7 @@ function PerfilEditable({ perfil, onSaved }) {
         </div>
 
         <fieldset>
-          <legend className="font-label-caps text-[11px] uppercase tracking-widest text-secondary mb-3">Tu búsqueda</legend>
+          <legend className="font-label-caps text-[12px] uppercase tracking-widest text-secondary mb-3">Tu búsqueda</legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {CAMPOS_BUSQUEDA.map((c) => (
               <label key={c.key} className="flex flex-col gap-1">
@@ -476,7 +477,7 @@ function PerfilEditable({ perfil, onSaved }) {
         </fieldset>
 
         <fieldset>
-          <legend className="font-label-caps text-[11px] uppercase tracking-widest text-secondary mb-3">Tus datos de contacto</legend>
+          <legend className="font-label-caps text-[12px] uppercase tracking-widest text-secondary mb-3">Tus datos de contacto</legend>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {CAMPOS_CONTACTO.map((c) => (
               <label key={c.key} className="flex flex-col gap-1">
@@ -495,7 +496,7 @@ function PerfilEditable({ perfil, onSaved }) {
         </fieldset>
 
         <fieldset>
-          <legend className="font-label-caps text-[11px] uppercase tracking-widest text-secondary mb-3">Un dato clave que no te preguntamos</legend>
+          <legend className="font-label-caps text-[12px] uppercase tracking-widest text-secondary mb-3">Un dato clave que no te preguntamos</legend>
           <textarea
             value={form.nota || ""}
             onChange={(e) => setForm((f) => ({ ...f, nota: e.target.value }))}
@@ -530,12 +531,12 @@ function PerfilEditable({ perfil, onSaved }) {
         </button>
       </div>
 
-      <p className="font-label-caps text-[11px] uppercase tracking-widest text-secondary mb-2">Tu búsqueda</p>
+      <p className="font-label-caps text-[12px] uppercase tracking-widest text-secondary mb-2">Tu búsqueda</p>
       {chips.length ? (
         <div className="flex gap-2 mb-5 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:thin] snap-x">
           {chips.map(([label, val]) => (
             <span key={label} className="inline-flex items-baseline gap-1.5 text-[13px] px-3 py-1.5 rounded-full bg-secondary-container text-primary">
-              <span className="text-[11px] uppercase tracking-wide text-secondary">{label}</span>{val}
+              <span className="text-[12px] uppercase tracking-wide text-secondary">{label}</span>{val}
             </span>
           ))}
         </div>
@@ -543,7 +544,7 @@ function PerfilEditable({ perfil, onSaved }) {
         <p className="text-on-surface-variant text-[13.5px] mb-5">Todavía no cargaste tus filtros. <button type="button" onClick={abrirEdicion} className="text-secondary underline hover:no-underline">Agregalos</button>.</p>
       )}
 
-      <p className="font-label-caps text-[11px] uppercase tracking-widest text-secondary mb-2">Tus datos de contacto</p>
+      <p className="font-label-caps text-[12px] uppercase tracking-widest text-secondary mb-2">Tus datos de contacto</p>
       {contacto.length ? (
         <div className="flex flex-wrap gap-x-6 gap-y-1.5 mb-1 text-[14px] text-primary">
           {contacto.map(([label, val]) => (
@@ -556,7 +557,7 @@ function PerfilEditable({ perfil, onSaved }) {
 
       {perfil.nota && (
         <div className="mt-5 rounded-lg bg-surface-container-low border border-outline-variant p-3.5">
-          <p className="font-label-caps text-[10px] uppercase tracking-widest text-secondary mb-1">Tu dato clave</p>
+          <p className="font-label-caps text-[12px] uppercase tracking-widest text-secondary mb-1">Tu dato clave</p>
           <p className="text-[14px] text-primary">{perfil.nota}</p>
         </div>
       )}
@@ -594,11 +595,11 @@ function SavedCard({ it, estado, onContactar, onMarcar, onVer }) {
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-primary-container to-primary text-on-primary">
             <span className="material-symbols-outlined text-3xl opacity-80">apartment</span>
-            <span className="font-label-caps text-[10px] tracking-widest opacity-80">{it.barrio || "En pozo"}</span>
+            <span className="font-label-caps text-[12px] tracking-widest opacity-80">{it.barrio || "En pozo"}</span>
           </div>
         )}
-        <span className="absolute top-3 left-3 bg-primary/90 text-white px-2.5 py-1 rounded font-label-caps text-[10px] tracking-widest">{(it.etapa || "EN POZO").toUpperCase()}</span>
-        {contactado && <span className="absolute top-3 right-12 bg-green-600 text-white px-2 py-1 rounded font-label-caps text-[10px] tracking-widest inline-flex items-center gap-1"><span className="material-symbols-outlined text-[13px]">check</span>CONTACTADO</span>}
+        <span className="absolute top-3 left-3 bg-primary/90 text-white px-2.5 py-1 rounded font-label-caps text-[12px] tracking-widest">{(it.etapa || "EN POZO").toUpperCase()}</span>
+        {contactado && <span className="absolute top-3 right-12 bg-green-600 text-white px-2 py-1 rounded font-label-caps text-[12px] tracking-widest inline-flex items-center gap-1"><span className="material-symbols-outlined text-[13px]">check</span>CONTACTADO</span>}
         <GuardarBtn card={card} />
       </button>
       <div className="p-4 flex flex-col flex-1">
@@ -611,7 +612,7 @@ function SavedCard({ it, estado, onContactar, onMarcar, onVer }) {
         <p className="text-primary font-headline-sm text-[15px] mt-2">{precioLabelDe(it)}</p>
 
         {/* NOTA (recordatorio de lo que la ficha debería mostrar más adelante, cuando tengamos el dato). */}
-        <p className="mt-2 text-[11.5px] text-on-surface-variant flex items-start gap-1 leading-snug">
+        <p className="mt-2 text-[12px] text-on-surface-variant flex items-start gap-1 leading-snug">
           <span className="material-symbols-outlined text-[13px] mt-[1px] text-link-gold">bolt</span>
           Pronto acá: precio actualizado, cuota estimada y avance de obra.
         </p>
@@ -671,10 +672,10 @@ function FeedCard({ m, onVer, onDescartar }) {
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-primary-container to-primary text-on-primary">
             <span className="material-symbols-outlined text-3xl opacity-80">apartment</span>
-            <span className="font-label-caps text-[10px] tracking-widest opacity-80">{m.barrio || "En pozo"}</span>
+            <span className="font-label-caps text-[12px] tracking-widest opacity-80">{m.barrio || "En pozo"}</span>
           </div>
         )}
-        <span className="absolute top-3 left-3 bg-primary/90 text-white px-2.5 py-1 rounded font-label-caps text-[10px] tracking-widest">{(m.etapa || "EN POZO").toUpperCase()}</span>
+        <span className="absolute top-3 left-3 bg-primary/90 text-white px-2.5 py-1 rounded font-label-caps text-[12px] tracking-widest">{(m.etapa || "EN POZO").toUpperCase()}</span>
         <GuardarBtn card={card} />
       </button>
       <div className="p-4 flex flex-col flex-1">
@@ -688,7 +689,7 @@ function FeedCard({ m, onVer, onDescartar }) {
 
         {pidiendoMotivo ? (
           <div className="mt-3">
-            <p className="text-[11px] uppercase tracking-wide text-on-surface-variant mb-1.5">¿Por qué no va?</p>
+            <p className="text-[12px] uppercase tracking-wide text-on-surface-variant mb-1.5">¿Por qué no va?</p>
             <div className="flex flex-wrap gap-1.5">
               {MOTIVOS.map((mo) => (
                 <button key={mo} type="button" onClick={() => onDescartar(m.slug, mo)} className="text-[12px] px-2.5 py-1 rounded-full border border-outline-variant text-primary hover:border-secondary hover:bg-secondary-container transition-colors">{mo}</button>
@@ -770,10 +771,10 @@ function DetalleModal({ m, onClose, onConsultar, onDescartar }) {
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-primary-container to-primary text-on-primary">
               <span className="material-symbols-outlined text-4xl opacity-80">apartment</span>
-              <span className="font-label-caps text-[11px] tracking-widest opacity-80">{base.barrio || "En pozo"}</span>
+              <span className="font-label-caps text-[12px] tracking-widest opacity-80">{base.barrio || "En pozo"}</span>
             </div>
           )}
-          <span className="absolute top-3 left-3 bg-primary/90 text-white px-2.5 py-1 rounded font-label-caps text-[10px] tracking-widest">{(base.etapa || "EN POZO").toUpperCase()}</span>
+          <span className="absolute top-3 left-3 bg-primary/90 text-white px-2.5 py-1 rounded font-label-caps text-[12px] tracking-widest">{(base.etapa || "EN POZO").toUpperCase()}</span>
           <button ref={closeRef} type="button" onClick={onClose} aria-label="Cerrar" className="absolute top-3 right-3 w-9 h-9 flex items-center justify-center rounded-full bg-white/95 shadow hover:bg-white transition focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <span className="material-symbols-outlined text-[20px] text-primary">close</span>
           </button>
@@ -811,21 +812,21 @@ function DetalleModal({ m, onClose, onConsultar, onDescartar }) {
           {datos.length > 0 && (
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-outline-variant pt-4">
               {datos.map(([k, v]) => (
-                <div key={k}><dt className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">{k}</dt><dd className="text-[14px] text-primary">{v}</dd></div>
+                <div key={k}><dt className="font-label-caps text-[12px] uppercase tracking-widest text-on-surface-variant">{k}</dt><dd className="text-[14px] text-primary">{v}</dd></div>
               ))}
             </dl>
           )}
 
           {data && data.avance != null && (
             <div>
-              <div className="flex items-center justify-between mb-1"><span className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">Avance de obra</span><span className="text-[13px] text-primary font-medium">{data.avance}%</span></div>
+              <div className="flex items-center justify-between mb-1"><span className="font-label-caps text-[12px] uppercase tracking-widest text-on-surface-variant">Avance de obra</span><span className="text-[13px] text-primary font-medium">{data.avance}%</span></div>
               <div className="h-2 rounded-full bg-surface-container-high overflow-hidden"><div className="h-full bg-secondary" style={{ width: data.avance + "%" }} /></div>
             </div>
           )}
 
           {data && data.amenities && data.amenities.length > 0 && (
             <div className="border-t border-outline-variant pt-4">
-              <p className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">Amenities</p>
+              <p className="font-label-caps text-[12px] uppercase tracking-widest text-on-surface-variant mb-2">Amenities</p>
               <div className="flex flex-wrap gap-1.5">
                 {data.amenities.slice(0, 16).map((a) => (<span key={a} className="text-[12.5px] px-2.5 py-1 rounded-full bg-secondary-container text-primary">{a}</span>))}
               </div>
@@ -834,8 +835,8 @@ function DetalleModal({ m, onClose, onConsultar, onDescartar }) {
 
           {data && data.descripcionHtml && (
             <div className="border-t border-outline-variant pt-4">
-              <p className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">Descripción</p>
-              <div className={`prose max-w-none text-[14px] text-on-surface-variant leading-relaxed overflow-hidden ${descOpen ? "" : "max-h-40"}`} dangerouslySetInnerHTML={{ __html: data.descripcionHtml }} />
+              <p className="font-label-caps text-[12px] uppercase tracking-widest text-on-surface-variant mb-2">Descripción</p>
+              <div className={`prose max-w-none text-[14px] text-on-surface-variant leading-relaxed overflow-hidden ${descOpen ? "" : "max-h-40"}`} dangerouslySetInnerHTML={{ __html: sanitizarHtml(data.descripcionHtml) }} />
               <button type="button" onClick={() => setDescOpen((o) => !o)} className="mt-1 inline-flex items-center gap-1 text-secondary font-medium text-[13.5px]">{descOpen ? "Ver menos" : "Leer más"}<span className={`material-symbols-outlined text-[17px] transition-transform ${descOpen ? "rotate-180" : ""}`}>expand_more</span></button>
             </div>
           )}
@@ -851,7 +852,7 @@ function DetalleModal({ m, onClose, onConsultar, onDescartar }) {
             </button>
           </div>
 
-          <p className="text-center text-[11.5px] text-on-surface-variant">Todo sin salir de <strong className="font-medium text-primary">Mi Plan</strong>. <Link href={`/desarrollos-inmobiliarios/${base.slug}/`} className="text-secondary underline hover:no-underline">Abrir ficha completa</Link></p>
+          <p className="text-center text-[12px] text-on-surface-variant">Todo sin salir de <strong className="font-medium text-primary">Mi Plan</strong>. <Link href={`/desarrollos-inmobiliarios/${base.slug}/`} className="text-secondary underline hover:no-underline">Abrir ficha completa</Link></p>
         </div>
       </div>
     </div>

@@ -1,7 +1,7 @@
 // app/uruguay/_ui.jsx — Piezas compartidas de la sección Uruguay (Server Components).
 import Link from "next/link";
 import ProjectCard from "../_ui/ProjectCard";
-import { usd, entregaTxt, ambTxt } from "../../lib/uruguay";
+import { usd, entregaTxt, ambTxt, ambNums } from "../../lib/uruguay";
 
 // Misma card que el catálogo argentino (ProjectCard), adaptada: link a la ficha UY, chip de
 // Vivienda Promovida, sin favorito (Mi selección es solo AR) y métricas con slug "uy-<slug>".
@@ -12,6 +12,31 @@ export function propsCardUY(p) {
     ambientes: ambTxt(p.tipologias) || "", entrega: p.entrega ? entregaTxt(p.entrega) : "", desarrolladora: p.desarrolladora || "",
     href: `/uruguay/proyecto/${p.slug}/`, badgeExtra: p.viviendaPromovida === true ? "VIVIENDA PROMOVIDA" : "", sinGuardar: true, impSlug: "uy-" + p.slug,
   };
+}
+
+// Adaptador al MISMO formato de item que el catálogo argentino (CatalogoFiltros), para que el
+// listado de Uruguay use el mismo componente de filtros, orden, cards y paginación.
+export const CIUDADES_UY = [["montevideo", "Montevideo"], ["punta-del-este", "Punta del Este"], ["ciudad-de-la-costa", "Ciudad de la Costa"]];
+export function paraCatalogoUY(arr) {
+  return arr.map((p) => {
+    const ciudadCorta = String(p.ciudad || "").replace(/ \(.*\)/, "");
+    const e = String(p.entrega || "");
+    const nums = ambNums(p.tipologias);
+    return {
+      slug: p.slug, nombre: p.nombre, barrio: p.barrio || "", ciudadSlug: p.ciudadSlug,
+      direccion: [p.direccion, ciudadCorta].filter(Boolean).join(", ") || ciudadCorta,
+      precio: null, precioM2: null, precioDesde: p.precioDesde || null,
+      imagen: (p.fotos || [])[0] || null, etapa: p.estado || "",
+      ambientes: ambTxt(p.tipologias) || "", ambientesNums: nums.map((n) => (n >= 4 ? "4" : String(n))),
+      entrega: /^\d{6}$/.test(e) ? e.slice(4, 6) + "/" + e.slice(0, 4) : "",
+      entregaAnio: /^\d{6}$/.test(e) ? Number(e.slice(0, 4)) : null,
+      financiacion: /cuota|financ/i.test(String(p.esquemaPago || "")),
+      desarrolladora: p.desarrolladora || "", sellos: [], vp: p.viviendaPromovida === true,
+      lat: null, lng: null,
+      href: `/uruguay/proyecto/${p.slug}/`, badgeExtra: p.viviendaPromovida === true ? "VIVIENDA PROMOVIDA" : "",
+      sinGuardar: true, impSlug: "uy-" + p.slug,
+    };
+  });
 }
 
 export function CardUY({ p }) {

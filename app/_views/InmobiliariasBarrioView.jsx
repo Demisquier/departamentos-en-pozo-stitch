@@ -10,6 +10,7 @@ import { INMO_BARRIO_INTRO } from "../../lib/inmoBarrioIntros";
 import Container from "../_ui/Container";
 import JsonLd from "../_ui/JsonLd";
 import FilterChip from "../_ui/FilterChip";
+import { sanitizarHtml } from "../../lib/sanitizar";
 
 export default function InmobiliariasBarrioView({ zonaKey, items, schema }) {
   const label = ZONA_INMO_LABEL[zonaKey] || zonaKey;
@@ -27,10 +28,10 @@ export default function InmobiliariasBarrioView({ zonaKey, items, schema }) {
           <span className="text-primary">{label}</span>
         </nav>
 
-        <h1 className="font-headline-md text-headline-md md:text-display-lg text-primary leading-tight mb-4">Inmobiliarias en {label}</h1>
+        <h1 className="ds-title mb-4">Inmobiliarias en {label}</h1>
 
         {intro && (
-          <div className="wp-content prose max-w-none text-body-md text-on-surface-variant mb-6" dangerouslySetInnerHTML={{ __html: intro }} />
+          <div className="wp-content prose max-w-none text-body-md text-on-surface-variant mb-6" dangerouslySetInnerHTML={{ __html: sanitizarHtml(intro) }} />
         )}
 
         <FilterChip

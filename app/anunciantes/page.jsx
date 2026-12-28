@@ -5,10 +5,14 @@ import Faq from "../_ui/Faq";
 import JsonLd from "../_ui/JsonLd";
 import { SITE } from "../../lib/constants";
 import FormAnunciantes from "./FormAnunciantes";
+import EstimadorLeads from "./EstimadorLeads";
+import Planes from "./Planes";
+import { PageHeader } from "../_ui/ds";
+import { PLANES_DEV } from "../../lib/amplifica";
 
 export const metadata = {
   title: { absolute: "Anunciantes: publicá tus proyectos en pozo y medí tus leads | Departamentos en Pozo" },
-  description: "Media kit para desarrolladoras e inmobiliarias: audiencia real, publicación gratis, reporte por proyecto, Destacados, campañas en Meta y Google y directorio destacado. Precios transparentes.",
+  description: "Media kit para desarrolladoras e inmobiliarias: audiencia real, publicación gratis, reporte por proyecto, Destacados y campañas en Meta y Google con estimador de leads. Precios transparentes.",
   alternates: { canonical: `${SITE}/anunciantes/` },
   robots: { index: true, follow: true },
 };
@@ -20,18 +24,16 @@ const KPIS = [
   ["96", "leads enviados directo a quien vende", "30 días"],
   ["18.574", "veces que un proyecto se vio en un listado", "30 días"],
   ["65%", "del tráfico llega desde Google", "GA4"],
-  ["+790", "proyectos publicados en Argentina y Uruguay", "catálogo"],
+  ["636", "fichas activas en el catálogo", "panel propio"],
 ];
 
 const PRODUCTOS = [
-  ["Publicación", "Gratis", "Ficha completa de cada proyecto. Cada consulta te llega directo por mail o WhatsApp, sin intermediarios."],
-  ["Panel y reporte", "Gratis", "Impresiones, visitas, WhatsApp y leads por proyecto, comparación con tu barrio y qué mejorar."],
-  ["Insignia “Datos verificados”", "Gratis", "Confirmás tus datos y tus fichas muestran la insignia durante 6 meses."],
-  ["Destacados", "USD 99–149 por proyecto/mes", "Posición destacada y etiquetada en los listados de tu barrio y en la home."],
-  ["Amplificá tus leads", "Fee 15% · 12% · fijo USD 750", "Campañas en Meta y Google con nuestra data de demanda. La ficha es la landing. Setup USD 300."],
-  ["Directorio destacado", "USD 49–99/mes", "Tu empresa primera en su rubro del directorio, con la etiqueta “Destacado”."],
+  ["storefront", "Publicación", "Gratis", "Ficha completa con precio, entrega, tipologías y fotos. Cada consulta te llega directo.", "Estar donde se comparan proyectos en pozo, sin pagar por aviso."],
+  ["insights", "Panel y reporte", "Gratis", "Impresiones, visitas, WhatsApp y leads por proyecto, comparación con tu barrio y qué mejorar.", "Saber qué ficha rinde y qué cambiar para recibir más consultas."],
+  ["verified", "Insignia “Datos verificados”", "Gratis", "Confirmás tus datos y tus fichas muestran la insignia durante 6 meses.", "Más confianza del comprador en el primer contacto."],
+  ["star", "Destacado", "USD 149/mes · incluye USD 50 de campaña", "Posición etiquetada en tu barrio y en la home, más una campaña mínima en Meta hacia tu ficha.", "Visibilidad + tráfico pago garantizado aunque el sitio todavía esté creciendo."],
+  ["campaign", "Amplificá", "Pauta desde USD 300 + fee", "Campañas en Meta y Google con la demanda real del sitio. La ficha es la landing.", "Un volumen de leads predecible, con costo por lead medido."],
 ];
-
 const MEDIMOS = [
   ["Impresiones", "Cuántas veces tu proyecto se vio en un listado."],
   ["Visitas", "Aperturas de la ficha, comparadas con tu barrio."],
@@ -49,6 +51,7 @@ const PASOS = [
 
 const FAQ = [
   ["¿Publicar cuesta algo?", "No. Publicar tus proyectos, recibir las consultas y ver tu reporte es gratis. Solo se paga para destacar o para campañas gestionadas."],
+  ["¿Por qué cada plan trae campaña?", "Porque el sitio todavía está creciendo (unas 2.000 sesiones por mes). Para que lo que pagás tenga impacto real, una parte va a campañas en Meta o Google hacia tus fichas, y te mostramos el resultado en el reporte."],
   ["¿Puedo pagar para aparecer primero en el catálogo?", "No. El orden del catálogo no se vende. Los espacios pagos van etiquetados como “Destacado” y tienen un límite por página. Por eso los compradores confían en el sitio."],
   ["¿De dónde salen los números?", "Del tráfico propio del sitio (sin bots) y de Google Analytics. Si un dato no es confiable, no lo mostramos."],
   ["¿Hay permanencia?", "No. Destacados y directorio se pagan mes a mes. En Amplificá recomendamos 3 meses para que las campañas aprendan, y con ese compromiso el setup queda bonificado."],
@@ -59,24 +62,25 @@ export default function AnunciantesPage() {
   return (
     <main>
       <JsonLd data={schema} />
-      <section className="bg-[#0C1A36] text-white">
-        <Container className="py-14 md:py-20 max-w-5xl">
-          <p className="text-[12px] font-label-caps uppercase tracking-[0.18em] text-[#C9A04A]">Para desarrolladoras, inmobiliarias y proveedores</p>
-          <h1 className="font-headline-md text-headline-md md:text-display-lg leading-tight mt-3 max-w-3xl">Donde la gente compara proyectos en pozo antes de decidir</h1>
-          <p className="text-[17px] text-white/80 mt-5 max-w-2xl">Publicamos tu proyecto gratis, te mandamos cada consulta directo y te mostramos qué rinde cada ficha.</p>
-          <a href="#contacto" className="inline-block mt-7 rounded-lg bg-[#C9A04A] text-[#0C1A36] px-6 py-3 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Hablemos</a>
-        </Container>
-      </section>
+      <PageHeader
+        breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Anunciantes" }]}
+        eyebrow="Media kit · Desarrolladoras e inmobiliarias"
+        title="Donde la gente compara proyectos en pozo antes de decidir"
+        lead="Publicamos tu proyecto gratis, te mandamos cada consulta directo y te mostramos qué rinde cada ficha. Si querés más, cada plan pago trae su propia campaña para que el impacto sea real desde el primer mes."
+        aside={<a href="#contacto" className="inline-block rounded-lg bg-primary text-white px-6 py-3 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A04A]">Hablemos</a>}
+      >
+        <p className="text-[13px] mt-5"><a href="/anunciantes/directorios/" className="text-primary underline decoration-[#C9A04A] underline-offset-4">¿Sos proveedor, constructora o estudio? Mirá el media kit de directorios →</a></p>
+      </PageHeader>
 
-      <Container className="py-14 max-w-5xl">
+      <Container className="py-14 md:py-20 max-w-6xl">
         <section aria-labelledby="audiencia">
-          <h2 id="audiencia" className="font-headline-sm text-headline-sm text-primary">Audiencia real</h2>
-          <p className="text-[14px] text-on-surface-variant mt-1">Datos propios del sitio, sin bots · {FECHA_DATOS}</p>
-          <dl className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-6">
+          <p className="ds-eyebrow">Audiencia real · {FECHA_DATOS}</p>
+          <h2 id="audiencia" className="font-headline-sm text-headline-sm text-primary mt-2">Números propios, sin bots</h2>
+          <dl className="grid grid-cols-2 md:grid-cols-3 gap-px bg-outline-variant mt-8 rounded-2xl overflow-hidden border border-outline-variant">
             {KPIS.map(([v, t, f]) => (
-              <div key={t} className="rounded-xl border border-outline-variant p-5">
+              <div key={t} className="bg-white p-6">
                 <dt className="sr-only">{t}</dt>
-                <dd className="font-headline-sm text-[30px] leading-none text-primary">{v}</dd>
+                <dd className="font-headline-sm text-[34px] leading-none text-primary">{v}</dd>
                 <dd className="text-[14px] text-on-surface-variant mt-2">{t}</dd>
                 <dd className="text-[11px] uppercase tracking-wide text-[#8a6a22] mt-1">{f}</dd>
               </div>
@@ -84,48 +88,64 @@ export default function AnunciantesPage() {
           </dl>
         </section>
 
-        <section aria-labelledby="ofrecemos" className="mt-16">
-          <h2 id="ofrecemos" className="font-headline-sm text-headline-sm text-primary">Qué ofrecemos</h2>
-          <div className="grid md:grid-cols-2 gap-4 mt-6">
-            {PRODUCTOS.map(([n, p, d]) => (
-              <article key={n} className="rounded-xl border border-outline-variant p-5">
-                <div className="flex items-baseline justify-between gap-3 flex-wrap">
-                  <h3 className="text-[17px] font-semibold text-primary">{n}</h3>
-                  <span className="text-[13px] font-semibold text-[#8a6a22]">{p}</span>
-                </div>
-                <p className="text-[14.5px] text-on-surface-variant mt-2">{d}</p>
+        <section aria-labelledby="ofrecemos" className="mt-20">
+          <p className="ds-eyebrow">Productos</p>
+          <h2 id="ofrecemos" className="font-headline-sm text-headline-sm text-primary mt-2">Qué ofrecemos y qué lográs con cada cosa</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+            {PRODUCTOS.map(([ic, n, p, d, l]) => (
+              <article key={n} className="rounded-2xl border border-outline-variant bg-white p-6 flex flex-col">
+                <span className="material-symbols-outlined text-[28px] text-[#C9A04A]" aria-hidden="true">{ic}</span>
+                <h3 className="text-[18px] font-semibold text-primary mt-3">{n}</h3>
+                <p className="text-[12.5px] font-semibold text-[#8a6a22] mt-1">{p}</p>
+                <p className="text-[14.5px] text-on-surface-variant mt-3 flex-1">{d}</p>
+                <p className="text-[13.5px] text-primary mt-4 pt-4 border-t border-outline-variant"><span className="block text-[11px] uppercase tracking-wide font-semibold text-on-surface-variant mb-1">Qué lográs</span>{l}</p>
               </article>
             ))}
           </div>
-          <p className="mt-6 rounded-xl bg-surface-container-low border-l-4 border-[#C9A04A] p-5 text-[15px] text-primary">Nunca se paga para aparecer, <b>solo para destacar.</b> Todo lo pago va etiquetado.</p>
-          <p className="text-[14px] mt-3"><a href="/desarrolladoras/amplifica/" className="text-primary underline decoration-[#C9A04A] underline-offset-4">Ver cómo funciona Amplificá</a></p>
         </section>
 
-        <section aria-labelledby="medimos" className="mt-16">
-          <h2 id="medimos" className="font-headline-sm text-headline-sm text-primary">Qué medimos por proyecto</h2>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-6">
+        <section aria-labelledby="planes" className="mt-20">
+          <p className="ds-eyebrow">Planes</p>
+          <h2 id="planes" className="font-headline-sm text-headline-sm text-primary mt-2">Cada plan pago incluye campaña</h2>
+          <p className="ds-lead mt-3 max-w-3xl">Hoy el sitio recibe unas 2.000 sesiones por mes. Para que pagar tenga impacto real desde el día uno, una parte de cada plan va directo a una campaña que corremos nosotros hacia tus fichas. Te mostramos la división exacta.</p>
+          <div className="mt-10"><Planes planes={PLANES_DEV} destacado="destacado" nota="Sin permanencia. Destacado se paga mes a mes. En Amplificá recomendamos 3 meses para que las campañas aprendan (setup USD 300 bonificado)." /></div>
+          <p className="mt-6 rounded-xl bg-surface-container-low border-l-4 border-[#C9A04A] p-5 text-[15px] text-primary">Nunca se paga para aparecer, <b>solo para destacar.</b> Todo lo pago va etiquetado.</p>
+        </section>
+
+        <section aria-labelledby="estimador" className="mt-20">
+          <p className="ds-eyebrow">Estimador</p>
+          <h2 id="estimador" className="font-headline-sm text-headline-sm text-primary mt-2 mb-8">¿Cuántos leads podrías recibir?</h2>
+          <EstimadorLeads />
+          <p className="text-[14px] mt-4"><a href="/desarrolladoras/amplifica/" className="text-primary underline decoration-[#C9A04A] underline-offset-4">Ver cómo funciona Amplificá paso a paso →</a></p>
+        </section>
+
+        <section aria-labelledby="medimos" className="mt-20">
+          <p className="ds-eyebrow">Medición</p>
+          <h2 id="medimos" className="font-headline-sm text-headline-sm text-primary mt-2">Qué medimos por proyecto</h2>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-8">
             {MEDIMOS.map(([t, d]) => (
-              <li key={t} className="rounded-xl border border-outline-variant p-4"><p className="font-semibold text-primary text-[15px]">{t}</p><p className="text-[13.5px] text-on-surface-variant mt-1">{d}</p></li>
+              <li key={t} className="rounded-xl border border-outline-variant bg-white p-5"><p className="font-semibold text-primary text-[15px]">{t}</p><p className="text-[13.5px] text-on-surface-variant mt-1">{d}</p></li>
             ))}
           </ul>
         </section>
 
-        <section aria-labelledby="empezar" className="mt-16">
-          <h2 id="empezar" className="font-headline-sm text-headline-sm text-primary">Cómo empezar</h2>
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+        <section aria-labelledby="empezar" className="mt-20">
+          <p className="ds-eyebrow">Cómo empezar</p>
+          <h2 id="empezar" className="font-headline-sm text-headline-sm text-primary mt-2">Cuatro pasos</h2>
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
             {PASOS.map(([t, d], i) => (
-              <li key={t} className="border-t-2 border-[#C9A04A] pt-3"><span className="font-headline-sm text-[22px] text-[#C9A04A]">{i + 1}</span><p className="font-semibold text-primary mt-1">{t}</p><p className="text-[14px] text-on-surface-variant mt-1">{d}</p></li>
+              <li key={t} className="border-t border-[#C9A04A] pt-4"><span className="font-headline-sm text-[28px] text-[#C9A04A]">{String(i + 1).padStart(2, "0")}</span><p className="font-semibold text-primary mt-1">{t}</p><p className="text-[14px] text-on-surface-variant mt-1">{d}</p></li>
             ))}
           </ol>
-          <p className="text-[14px] text-on-surface-variant mt-6">Material que más ayuda: 10 o más fotos o renders, video vertical de 15–30 s, brochure, lista de precios, tipologías con m², entrega, forma de pago y un WhatsApp comercial.</p>
+          <p className="text-[14px] text-on-surface-variant mt-8 max-w-3xl">Material que más ayuda: 10 o más fotos o renders, video vertical de 15–30 s, brochure, lista de precios, tipologías con m², entrega, forma de pago y un WhatsApp comercial.</p>
         </section>
 
-        <section id="contacto" aria-labelledby="contacto-t" className="mt-16 scroll-mt-24 max-w-3xl">
+        <section id="contacto" aria-labelledby="contacto-t" className="mt-20 scroll-mt-24 max-w-3xl">
           <h2 id="contacto-t" className="font-headline-sm text-headline-sm text-primary mb-4">Hablemos</h2>
           <FormAnunciantes />
         </section>
 
-        <div className="max-w-3xl"><Faq items={FAQ} title="Preguntas frecuentes" className="mt-16" /></div>
+        <div className="max-w-3xl"><Faq items={FAQ} title="Preguntas frecuentes" className="mt-20" /></div>
       </Container>
     </main>
   );

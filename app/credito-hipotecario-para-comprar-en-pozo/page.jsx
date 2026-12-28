@@ -16,7 +16,7 @@ const BANCO = "https://bancociudad.com.ar/institucional/micrositio/Hipotecarios_
 export const metadata = {
   title: { absolute: "Crédito Hipotecario para Comprar en Pozo: cómo funciona (2026)" },
   description:
-    "La línea UVA del Banco Ciudad para comprar departamentos en pozo en CABA: cuánto financia, plazos, cómo se desembolsa durante la obra, requisitos y qué proyectos califican.",
+    "La línea UVA del Banco Ciudad para comprar departamentos en pozo en CABA: cuánto financia, plazos, cómo se desembolsa durante la obra, requisitos y qué…",
   alternates: { canonical: URL },
 };
 

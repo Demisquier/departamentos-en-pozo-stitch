@@ -20,16 +20,16 @@ function Card({ d }) {
           <div className="flex items-start justify-between gap-2">
             <h3 className="font-headline-sm text-[16px] leading-tight text-primary">{d.nombre}</h3>
             {d.badge ? (
-              <span className="shrink-0 text-[11px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2.5 py-1 rounded-lg">
+              <span className="shrink-0 text-[12px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2.5 py-1 rounded-lg">
                 {d.badge}
               </span>
             ) : d.destacada ? (
-              <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-label-caps uppercase tracking-wider bg-link-gold text-white px-2.5 py-1 rounded-md shadow-sm">★ Destacada</span>
+              <span className="shrink-0 inline-flex items-center gap-1 text-[12px] font-label-caps uppercase tracking-wider bg-link-gold text-white px-2.5 py-1 rounded-md shadow-sm">★ Destacada</span>
             ) : null}
           </div>
           {d.anios ? <p className="text-[13px] font-medium text-on-surface-variant mt-1">{d.anios}</p> : null}
           {d.obraActiva ? (
-            <span className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-label-caps uppercase tracking-wider bg-surface-container text-secondary px-2 py-0.5 rounded-md">
+            <span className="mt-1.5 inline-flex items-center gap-1 text-[12px] font-label-caps uppercase tracking-wider bg-surface-container text-secondary px-2 py-0.5 rounded-md">
               <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span> Obra activa
             </span>
           ) : null}
@@ -39,16 +39,16 @@ function Card({ d }) {
       {barrios.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mt-3">
           {barrios.slice(0, 4).map((b) => (
-            <span key={b} className="text-[11px] bg-surface-container text-primary rounded-md px-2 py-0.5">{b}</span>
+            <span key={b} className="text-[12px] bg-surface-container text-primary rounded-md px-2 py-0.5">{b}</span>
           ))}
         </div>
       )}
 
       {(d.proyecto || d.estructura || d.volumen) && (
         <dl className="mt-3 space-y-1.5 text-[13px]">
-          {d.proyecto && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[10px] shrink-0 w-16 pt-0.5">Proyecto</dt><dd className="text-primary flex-1">{d.proyecto}</dd></div>)}
-          {d.estructura && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[10px] shrink-0 w-16 pt-0.5">Estructura</dt><dd className="text-primary flex-1">{d.estructura}</dd></div>)}
-          {d.volumen && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[10px] shrink-0 w-16 pt-0.5">Volumen</dt><dd className="text-primary flex-1">{d.volumen}</dd></div>)}
+          {d.proyecto && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[12px] shrink-0 w-16 pt-0.5">Proyecto</dt><dd className="text-primary flex-1">{d.proyecto}</dd></div>)}
+          {d.estructura && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[12px] shrink-0 w-16 pt-0.5">Estructura</dt><dd className="text-primary flex-1">{d.estructura}</dd></div>)}
+          {d.volumen && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[12px] shrink-0 w-16 pt-0.5">Volumen</dt><dd className="text-primary flex-1">{d.volumen}</dd></div>)}
         </dl>
       )}
 

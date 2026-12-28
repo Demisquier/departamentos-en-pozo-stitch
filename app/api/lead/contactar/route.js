@@ -3,8 +3,9 @@
 //        creara el lead, la desarrolladora recibiría leads falsos). POST → crea el lead real.
 import { leerToken } from "../../../../lib/sugeridos";
 import { loadCatalogo } from "../../../../lib/ia";
-import { pipelineVercelActivo, procesarLead, SHEET_WEBHOOK } from "../../../../lib/leadPipeline";
+import { pipelineVercelActivo, procesarLead, SHEET_WEBHOOK, conSecreto } from "../../../../lib/leadPipeline";
 import { registrarMetricas } from "../../../../lib/metricas";
+import { guard } from "../../../../lib/seguridad";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,6 +48,7 @@ export async function GET(req) {
 }
 
 export async function POST(req) {
+  { const _rl = await guard(req, "lead-contactar", { limit: 8, windowMs: 60000 }); if (_rl) return _rl; }
   let k = "";
   try { const f = await req.formData(); k = String(f.get("k") || ""); } catch {}
   const ctx = await contexto(k);
@@ -72,7 +74,7 @@ export async function POST(req) {
     try { await procesarLead(lead); return ok(); } catch (e) { console.error("contactar", e && e.message); }
   }
   try {
-    await fetch(SHEET_WEBHOOK, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lead) });
+    await fetch(SHEET_WEBHOOK, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(conSecreto(lead)) });
   } catch {}
   return ok();
 }

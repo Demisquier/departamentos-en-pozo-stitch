@@ -49,7 +49,7 @@ export default async function NovedadesPage() {
   const title = (node) => (node?.title?.rendered || "").replace(/&amp;/g, "&");
 
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       {/* Index View: Editorial Grid */}
       <Container as="section" className="py-16 md:py-24" id="guides-index">
         <div className="mb-12 border-b border-outline-variant pb-8">
@@ -159,6 +159,6 @@ export default async function NovedadesPage() {
           </div>
         </div>
       </Container>
-    </main>
+    </div>
   );
 }

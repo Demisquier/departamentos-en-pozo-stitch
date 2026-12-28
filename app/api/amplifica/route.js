@@ -1,3 +1,4 @@
+import { guard } from "../../../lib/seguridad";
 // /api/amplifica — Nueva solicitud de Amplificá (campañas en Meta/Google desde nuestra cuenta, prepagas).
 // Valida, filtra bots (honeypot + tiempo mínimo), limita 1 envío / 30 s por IP, crea la solicitud con id y link privado firmado,
 // manda el mail de "Recibida" al cliente (copia oculta a contacto@) y el aviso interno a contacto@ con el link de gestión.
@@ -18,6 +19,7 @@ function links(txt) {
 }
 
 export async function POST(req) {
+  { const _rl = await guard(req, "amplifica", { limit: 5 }); if (_rl) return _rl; }
   let b = {};
   try { b = await req.json(); } catch (e) {}
   if (b.web) return Response.json({ ok: true, id: null }); // honeypot

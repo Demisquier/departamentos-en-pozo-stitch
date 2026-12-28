@@ -1,4 +1,5 @@
 import { notFound, permanentRedirect } from 'next/navigation';
+import { descSEO, tituloSEO } from '../../../lib/seo';
 import { BARRIO_CATALOGO } from '../../../lib/barrios';
 import Link from 'next/link';
 import { getDesarrollos, getDesarrolloBySlug, getDesarrolladoras, featuredImage, proxyImage, acf, stripHtml, SITE, fixImgs } from '../../../lib/wp';
@@ -24,6 +25,7 @@ import IntakeLauncher from '../../_ui/IntakeLauncher';
 import { SellosChips } from '../../_ui/SellosDev';
 import DatosVerificados from '../../_ui/DatosVerificados';
 import { sellosDeNombre, sellosInmoDeNombre, SELLOS_DEF, METODOLOGIA_URL } from '../../../lib/sellos';
+import { sanitizarHtml } from "../../../lib/sanitizar";
 
 export const dynamicParams = !process.env.EXPORT;
 // ISR: regenera la página como máximo cada 1h para tomar cambios de datos de WP sin redeploy manual.
@@ -115,9 +117,9 @@ export async function generateMetadata({ params }) {
       if (b && n0(nombre).includes(n0(b))) b = '';
       const base = `${nombre}${b ? ' en ' + b : ''}: precio y entrega en pozo`;
       const corto = base.length > 60 ? `${nombre}${b ? ' en ' + b : ''}: precio y entrega` : base;
-      return corto.length + 24 <= 62 ? `${corto} | Departamentos en Pozo` : corto;
+      return tituloSEO(corto.length + 24 <= 62 ? `${corto} | Departamentos en Pozo` : corto);
     })(),
-    description: desc.slice(0, 320),
+    description: descSEO(desc),
     alternates: { canonical: `${SITE}/desarrollos-inmobiliarios/${params.slug}/` },
   };
 }
@@ -530,10 +532,11 @@ export default async function FichaProyecto({ params }) {
                 <span className="material-symbols-outlined text-[18px] text-gold" aria-hidden="true">location_on</span>
                 {direccion}
               </p>
-              <div className="mt-8 flex flex-wrap items-end gap-x-10 gap-y-4">
+              {/* Precio una sola vez por viewport (auditoría 28/12): en desktop lo muestra el sidebar fijo; acá solo mobile/tablet. */}
+              <div className="mt-8 flex flex-wrap items-end gap-x-10 gap-y-4 lg:hidden">
                 <div>
                   <span className="ds-stat__label">Precio</span>
-                  <span id="precio-hero" className="block mt-1.5 font-headline-md text-[30px] md:text-[34px] leading-none text-primary">{precioHeroLabel}</span>
+                  <span id="precio-hero" className="block mt-1.5 font-headline-md text-[28px] leading-none text-primary">{precioHeroLabel}</span>
                 </div>
                 {cuotaEstim && (
                   <div>
@@ -554,7 +557,7 @@ export default async function FichaProyecto({ params }) {
               <p id="resumen-ia" className="mt-6 text-[15px] leading-relaxed text-on-surface-variant max-w-[68ch]">{resumenIA}</p>
               {sellosHero.length > 0 && (
                 <div className="mt-5 border-y border-outline-variant py-4">
-                  <p className="flex items-center gap-1.5 font-label-caps text-[11px] tracking-widest uppercase text-link-gold">
+                  <p className="flex items-center gap-1.5 font-label-caps text-[12px] tracking-widest uppercase text-link-gold">
                     <span className="material-symbols-outlined icon-fill text-[16px]">verified</span>
                     Verificado por Departamentos en Pozo
                   </p>
@@ -565,7 +568,7 @@ export default async function FichaProyecto({ params }) {
                           <span className="material-symbols-outlined text-[18px] text-link-gold">{SELLOS_DEF[x.tipo].icon}</span>
                         </span>
                         <span className="min-w-0 leading-tight">
-                          <span className="block font-label-caps text-[10px] tracking-widest uppercase text-on-surface-variant">{x.quien}</span>
+                          <span className="block font-label-caps text-[12px] tracking-widest uppercase text-on-surface-variant">{x.quien}</span>
                           <span className="block text-[14px] text-primary font-medium [overflow-wrap:anywhere]">{SELLOS_DEF[x.tipo].label}</span>
                         </span>
                       </li>
@@ -597,7 +600,7 @@ export default async function FichaProyecto({ params }) {
                       <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[13px] ${i <= etapaIdx ? 'bg-link-gold text-primary' : 'bg-surface-container-high text-on-surface-variant'}`}>
                         {i < etapaIdx ? <span className="material-symbols-outlined text-[15px]">check</span> : i + 1}
                       </span>
-                      <span className={`text-[11px] whitespace-nowrap ${i === etapaIdx ? 'text-primary font-medium' : 'text-on-surface-variant'}`}>{label}</span>
+                      <span className={`text-[12px] whitespace-nowrap ${i === etapaIdx ? 'text-primary font-medium' : 'text-on-surface-variant'}`}>{label}</span>
                     </div>
                     {i < 2 && <span className={`h-px flex-1 mx-1 -mt-4 ${i < etapaIdx ? 'bg-link-gold' : 'bg-outline-variant'}`} />}
                   </div>
@@ -674,7 +677,7 @@ export default async function FichaProyecto({ params }) {
                       </>);
                     })()}
                   </div>
-                  <div className="flex justify-between text-[11px] text-on-surface-variant mt-1.5">
+                  <div className="flex justify-between text-[12px] text-on-surface-variant mt-1.5">
                     <span>USD {precioCtx.min.toLocaleString('es-AR')}/m²</span>
                     <span>mediana {precioCtx.barrioLabel}</span>
                     <span>USD {precioCtx.max.toLocaleString('es-AR')}/m²</span>
@@ -808,7 +811,7 @@ export default async function FichaProyecto({ params }) {
                   <span className="material-symbols-outlined text-link-gold">verified_user</span> Estructura legal y seguridad
                 </h2>
                 {looksLikeHtml(legal) ? (
-                  <div className="font-body-md text-body-md text-on-surface-variant leading-relaxed prose max-w-none" dangerouslySetInnerHTML={{ __html: legal }} />
+                  <div className="font-body-md text-body-md text-on-surface-variant leading-relaxed prose max-w-none" dangerouslySetInnerHTML={{ __html: sanitizarHtml(legal) }} />
                 ) : (
                   <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">{legal}</p>
                 )}
@@ -820,7 +823,7 @@ export default async function FichaProyecto({ params }) {
                   <span className="material-symbols-outlined text-link-gold">trending_up</span> Proyección de rentabilidad
                 </h2>
                 {looksLikeHtml(rentabilidad) ? (
-                  <div className="font-body-md text-body-md text-on-surface-variant leading-relaxed prose max-w-none" dangerouslySetInnerHTML={{ __html: rentabilidad }} />
+                  <div className="font-body-md text-body-md text-on-surface-variant leading-relaxed prose max-w-none" dangerouslySetInnerHTML={{ __html: sanitizarHtml(rentabilidad) }} />
                 ) : (
                   <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">{rentabilidad}</p>
                 )}

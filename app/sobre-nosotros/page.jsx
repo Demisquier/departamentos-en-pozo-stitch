@@ -1,9 +1,11 @@
+import { ORG_SCHEMA, ORG_REF } from "../../lib/entidad";
 import Link from "next/link";
 import { getPageBySlug, getDesarrollos, getDesarrolladoras } from "../../lib/wp";
 import { BARRIO_ORDEN } from "../../lib/barrios";
 import { SITE, LOGO_URL } from "../../lib/constants";
 import Button from "../_ui/Button";
 import JsonLd from "../_ui/JsonLd";
+import { sanitizarInline } from "../../lib/sanitizar";
 
 // E-E-A-T: identidad y autoridad del equipo detrás del análisis. Líder real con perfil verificable.
 const LINKEDIN_LIDER = "https://ar.linkedin.com/in/demiansquiersky";
@@ -19,13 +21,9 @@ const PERSONA_LIDER = {
 };
 const SCHEMA = [
   { "@context": "https://schema.org", "@type": "AboutPage", name: "Sobre nosotros — Departamentos en Pozo", url: `${SITE}/sobre-nosotros/` },
-  {
-    "@context": "https://schema.org", "@type": "Organization", "@id": `${SITE}/#org`,
-    name: "Departamentos en Pozo", url: SITE, logo: LOGO_URL,
-    description: "Portal de análisis independiente de inversión en departamentos en pozo (preventa) en CABA.",
-    founder: PERSONA_LIDER, sameAs: [LINKEDIN_LIDER],
-  },
-  { "@context": "https://schema.org", ...PERSONA_LIDER, worksFor: { "@type": "Organization", "@id": `${SITE}/#org`, name: "Departamentos en Pozo", url: SITE } },
+  // Misma entidad que el resto del sitio (lib/entidad.js): mismo @id y sameAs de la marca.
+  { ...ORG_SCHEMA, founder: { "@id": PERSONA_LIDER["@id"] } },
+  { "@context": "https://schema.org", ...PERSONA_LIDER, worksFor: ORG_REF },
 ];
 
 export const metadata = {
@@ -83,7 +81,7 @@ export default async function SobreNosotrosPage() {
             </span>
             <h1
               className="text-white font-display-lg text-display-lg mb-6 leading-tight"
-              dangerouslySetInnerHTML={{ __html: titulo }}
+              dangerouslySetInnerHTML={{ __html: sanitizarInline(titulo) }}
             />
             <p className="text-on-primary-container font-body-lg text-body-lg max-w-xl">
               Somos un portal de análisis independiente de departamentos en pozo en CABA. No vendemos, no

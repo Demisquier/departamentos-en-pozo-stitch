@@ -3,7 +3,7 @@ import Link from "next/link";
 // Página 404 — diseño Stitch portado (estética navy/bronce, mensaje + volver al inicio).
 export default function NotFound() {
   return (
-    <main className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+    <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
       <section className="min-h-[60vh] flex flex-col items-center justify-center text-center space-y-8">
         <div className="space-y-4">
           <h1 className="font-display-lg text-display-lg text-primary tracking-tight">404</h1>
@@ -47,6 +47,6 @@ export default function NotFound() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

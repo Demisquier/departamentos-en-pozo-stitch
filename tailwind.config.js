@@ -99,7 +99,7 @@ module.exports = {
         "display-lg": ["52px", { lineHeight: "1.08", letterSpacing: "-0.022em", fontWeight: "400" }],
         "headline-sm": ["23px", { lineHeight: "1.35", letterSpacing: "-0.006em", fontWeight: "400" }],
         "display-lg-mobile": ["36px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "400" }],
-        "label-caps": ["11.5px", { lineHeight: "1.0", letterSpacing: "0.14em", fontWeight: "600" }],
+        "label-caps": ["12px", { lineHeight: "1.0", letterSpacing: "0.14em", fontWeight: "600" }],
         "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
         "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
       },

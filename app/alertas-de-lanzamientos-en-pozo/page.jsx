@@ -8,7 +8,7 @@ import AlertasForm from "./AlertasForm";
 export const metadata = {
   title: "Alertas de lanzamientos en pozo en CABA | Acceso anticipado",
   description:
-    "Recibi por email los nuevos proyectos en pozo que encajan con tu barrio, presupuesto y etapa de obra. Acceso anticipado antes de que salgan a los portales. Gratis.",
+    "Recibi por email los nuevos proyectos en pozo que encajan con tu barrio, presupuesto y etapa de obra.",
   alternates: { canonical: `${SITE}/alertas-de-lanzamientos-en-pozo/` },
 };
 
@@ -92,7 +92,7 @@ export default function AlertasPage() {
             <Faq items={FAQ} className="!mt-4" />
 
             <p className="mt-8">
-              Mientras tanto, revisa el <Link href="/desarrollos-inmobiliarios/">catalogo de desarrollos en pozo</Link>, el <Link href="/indice-precios-pozo-caba-por-barrio/">indice de precios por barrio</Link> y el <Link href="/simulador-cuota-cac-pozo/">simulador de cuota con ajuste CAC</Link>.
+              Mientras tanto, revisa el <Link href="/desarrollos-inmobiliarios/">catalogo de desarrollos en pozo</Link>, el <Link href="/precio-departamentos-en-pozo-caba/">indice de precios por barrio</Link> y el <Link href="/simulador-cuota-cac-pozo/">simulador de cuota con ajuste CAC</Link>.
             </p>
 
             <p className="aviso">

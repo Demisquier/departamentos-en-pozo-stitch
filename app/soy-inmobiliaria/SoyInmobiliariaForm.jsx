@@ -52,7 +52,7 @@ export default function SoyInmobiliariaForm() {
       <input value={gotcha} onChange={(e) => setGotcha(e.target.value)} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       {fase === "error" && <p className="text-[13px] text-red-600">Necesitamos el nombre de la inmobiliaria y un email válido.</p>}
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <p className="text-[11px] text-on-surface-variant max-w-xs">Usamos estos datos solo para derivarte consultas de tus proyectos. Ver <a href="/politica-de-privacidad/" className="underline">privacidad</a>.</p>
+        <p className="text-[12px] text-on-surface-variant max-w-xs">Usamos estos datos solo para derivarte consultas de tus proyectos. Ver <a href="/politica-de-privacidad/" className="underline">privacidad</a>.</p>
         <button type="submit" disabled={fase === "enviando"} className="inline-flex items-center justify-center gap-2 rounded bg-primary-container text-on-primary px-6 py-3 font-label-caps text-label-caps uppercase tracking-wider hover:opacity-90 disabled:opacity-60">
           {fase === "enviando" ? "Enviando…" : "Quiero recibir los leads"}
         </button>

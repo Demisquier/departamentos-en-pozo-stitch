@@ -2,12 +2,12 @@
 // Formulario comercial del media kit. Envía a /api/anunciantes/ (sólo llega a contacto@).
 import { useState, useId } from "react";
 
-const TIPOS = ["Desarrolladora", "Inmobiliaria", "Proveedor / servicio", "Otro"];
-const INTERESES = ["Publicar proyectos", "Reporte / panel", "Destacados", "Amplificá (Meta/Google)", "Directorio destacado", "Otro"];
+const TIPOS = ["Desarrolladora", "Inmobiliaria", "Proveedor / servicio", "Constructora", "Estudio de arquitectura", "Otro"];
+const INTERESES = ["Publicar proyectos", "Reporte / panel", "Destacados", "Amplificá (Meta/Google)", "Directorio: perfil premium", "Directorio destacado", "Otro"];
 
-export default function FormAnunciantes() {
+export default function FormAnunciantes({ tipoInicial = "Desarrolladora", interesInicial = "Publicar proyectos" }) {
   const id = useId();
-  const [f, setF] = useState({ empresa: "", nombre: "", email: "", whatsapp: "", tipo: "Desarrolladora", interes: "Publicar proyectos", mensaje: "", web: "" });
+  const [f, setF] = useState({ empresa: "", nombre: "", email: "", whatsapp: "", tipo: tipoInicial, interes: interesInicial, mensaje: "", web: "" });
   const [estado, setEstado] = useState("");
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const enviar = async (e) => {

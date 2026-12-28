@@ -9,6 +9,7 @@ import AlertaCTA from "../_ui/AlertaCTA";
 import { SITE } from "../../lib/wp";
 import { catalogoConSellos, statsPorBarrio, usd, mesAnio } from "../../lib/statsPozo";
 import { MERCADO } from "../../lib/mercadoExterno";
+import { descSEO } from "../../lib/seo";
 
 export const revalidate = 86400;
 const URL = `${SITE}/monoambientes-en-pozo/`;
@@ -26,7 +27,7 @@ export async function generateMetadata() {
   const { items, min } = await datos();
   return {
     title: { absolute: `Monoambientes en Pozo en CABA: ${items.length} Proyectos desde ${usd(min)}` },
-    description: `${items.length} proyectos en pozo con monoambientes en CABA y GBA, desde ${usd(min)}. Precio, entrega, cuotas y cuánto renta un monoambiente hoy. Consultá directo a la desarrolladora.`,
+    description: descSEO(`${items.length} proyectos en pozo con monoambientes en CABA y GBA, desde ${usd(min)}. Precio, entrega, cuotas y cuánto renta un monoambiente hoy. Consultá directo a la desarrolladora.`),
     alternates: { canonical: URL },
   };
 }

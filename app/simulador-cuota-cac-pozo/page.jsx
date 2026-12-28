@@ -9,7 +9,7 @@ import SimuladorCAC from "./SimuladorCAC";
 export const metadata = {
   title: "Simulador de cuota con ajuste CAC en pozo | Departamentos en Pozo",
   description:
-    "Simulá cómo evoluciona tu cuota en pozo si ajusta por CAC/ICC: monto financiado, cantidad de cuotas y ajuste mensual estimado. Estimación direccional, no una cotización.",
+    "Simulá cómo evoluciona tu cuota en pozo si ajusta por CAC/ICC: monto financiado, cantidad de cuotas y ajuste mensual estimado.",
   alternates: { canonical: `${SITE}/simulador-cuota-cac-pozo/` },
 };
 

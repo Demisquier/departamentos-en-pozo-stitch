@@ -1,5 +1,7 @@
+import { tituloSEO } from "../../lib/seo";
 import { getPageBySlug } from "../../lib/wp";
 import { SITE } from "../../lib/constants";
+import { sanitizarHtml, sanitizarInline } from "../../lib/sanitizar";
 
 const SLUG = "indice-precios-pozo-caballito-2026";
 
@@ -8,7 +10,7 @@ export async function generateMetadata() {
   const clean = (page?.title?.rendered || "Índice de precios Caballito 2026")
     .replace(/<[^>]*>/g, "")
     .replace(/&amp;/g, "&");
-  return { title: `${clean} — Departamentos en Pozo`, alternates: { canonical: `${SITE}/indice-precios-pozo-caballito-2026/` } };
+  return { title: tituloSEO(`${clean} — Departamentos en Pozo`), alternates: { canonical: `${SITE}/indice-precios-pozo-caballito-2026/` } };
 }
 
 export default async function IndicePreciosPage() {
@@ -23,7 +25,7 @@ export default async function IndicePreciosPage() {
   const bodyHtml = page?.content?.rendered || "";
 
   return (
-    <main className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-20">
+    <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-20">
       {/* Header Section */}
       <section className="mb-16 border-b border-outline-variant pb-12">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
@@ -33,7 +35,7 @@ export default async function IndicePreciosPage() {
             </span>
             <h1
               className="text-display-lg-mobile md:text-display-lg font-display-lg text-primary mb-4 leading-tight"
-              dangerouslySetInnerHTML={{ __html: titleHtml }}
+              dangerouslySetInnerHTML={{ __html: sanitizarInline(titleHtml) }}
             />
             <div className="flex flex-wrap gap-6 text-on-surface-variant">
               <div className="flex items-center gap-2">
@@ -80,7 +82,7 @@ export default async function IndicePreciosPage() {
             prose-td:px-6 prose-td:py-5 prose-td:text-on-surface-variant prose-td:border-t prose-td:border-outline-variant
             prose-li:font-body-md prose-li:text-body-md prose-li:mb-2
             prose-img:my-8"
-          dangerouslySetInnerHTML={{ __html: bodyHtml }}
+          dangerouslySetInnerHTML={{ __html: sanitizarHtml(bodyHtml) }}
         />
       </section>
 
@@ -110,6 +112,6 @@ export default async function IndicePreciosPage() {
           </p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

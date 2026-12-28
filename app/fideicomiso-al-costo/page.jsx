@@ -23,7 +23,7 @@ async function proyectos() {
 
 export const metadata = {
   title: { absolute: `Fideicomiso al Costo: Qué Es, Riesgos y Proyectos en CABA (${new Date().getFullYear()})` },
-  description: "Qué es un fideicomiso al costo, diferencias con precio cerrado, 5 riesgos reales (aportes extra, demoras, fiduciario) y checklist para verificar antes de entrar. Con proyectos en CABA.",
+  description: "Qué es un fideicomiso al costo, diferencias con precio cerrado, 5 riesgos reales (aportes extra, demoras, fiduciario) y checklist para verificar antes de…",
   alternates: { canonical: URL },
 };
 

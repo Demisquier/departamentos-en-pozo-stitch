@@ -1,0 +1,702 @@
+{
+ "_doc": "Entradas reales de los rubros del directorio sin fuente propia. Solo datos públicos/verificables; 'fuente' indica de dónde sale cada dato. No inventar empresas. proyectosCatalogo = proyectos de nuestro catálogo que citan a la empresa.",
+ "constructoras": [
+  {
+   "nombre": "CRIBA",
+   "zona": "CABA · AMBA · Uruguay",
+   "zonaKeys": [
+    "caba",
+    "gba"
+   ],
+   "servicios": [
+    "Construcción",
+    "Gerenciamiento",
+    "BIM"
+   ],
+   "web": "https://www.criba.com.ar",
+   "proyectosCatalogo": [
+    {
+     "slug": "boreas-almagro-almagro",
+     "nombre": "Boreas Almagro — Almagro"
+    }
+   ],
+   "desc": "Constructora con más de 70 años de trayectoria; obra viviendas en altura, oficinas y edificios especiales.",
+   "fuente": "criba.com.ar"
+  },
+  {
+   "nombre": "Caputo S.A.I.C. y F.",
+   "zona": "CABA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Construcción",
+    "Desarrollo inmobiliario"
+   ],
+   "desc": "Constructora fundada en 1938 con domicilio en la Ciudad de Buenos Aires.",
+   "fuente": "Registro empresarial (indicadores.ar)"
+  },
+  {
+   "nombre": "Riva S.A.",
+   "zona": "CABA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Construcción",
+    "Obra pública y privada"
+   ],
+   "desc": "Constructora fundada en 1967 con domicilio en la Ciudad de Buenos Aires.",
+   "fuente": "Registro empresarial (indicadores.ar)"
+  },
+  {
+   "nombre": "Obring (Grupo Gagliardo)",
+   "zona": "Rosario · Santa Fe",
+   "zonaKeys": [
+    "rosario"
+   ],
+   "servicios": [
+    "Construcción",
+    "Torres residenciales",
+    "Infraestructura"
+   ],
+   "web": "https://obring.com.ar",
+   "desc": "Constructora fundada en 1968; más de 60 obras de arquitectura, incluidas torres residenciales.",
+   "fuente": "grupogagliardo.com.ar"
+  },
+  {
+   "nombre": "Constructora Nocito",
+   "zona": "CABA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Construcción residencial"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "melincue-3256-villa-del-parque",
+     "nombre": "Melincué 3256 — Villa del Parque"
+    },
+    {
+     "slug": "melincue-3200-villa-del-parque",
+     "nombre": "Melincué 3200 — Villa del Parque"
+    },
+    {
+     "slug": "zapata-239-palermo-hollywood",
+     "nombre": "Zapata 239 — Palermo Hollywood"
+    },
+    {
+     "slug": "cuenca-2505-villa-del-parque",
+     "nombre": "Cuenca 2505 — Villa del Parque"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo"
+  },
+  {
+   "nombre": "TSF Desarrollos",
+   "zona": "Zona Norte GBA",
+   "zonaKeys": [
+    "gba-norte"
+   ],
+   "servicios": [
+    "Construcción residencial"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "barlovento-puerto-de-olivos-olivos-puerto-de-olivos-zona-rio",
+     "nombre": "Barlovento Puerto de Olivos — Olivos (Puerto de Olivos, zona río)"
+    },
+    {
+     "slug": "one-vicente-lopez-one-residential-tower-one-maipu-1272-vicente-lopez",
+     "nombre": "ONE Vicente López (One Residential Tower / One Maipú 1272) — Vicente López"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo"
+  },
+  {
+   "nombre": "Di Muro",
+   "zona": "Zona Norte GBA",
+   "zonaKeys": [
+    "gba-norte"
+   ],
+   "servicios": [
+    "Construcción residencial"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "complejo-juan-b-justo-olivos",
+     "nombre": "Complejo Juan B Justo — Olivos"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo"
+  },
+  {
+   "nombre": "COINSA",
+   "zona": "CABA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Construcción residencial"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "zeta-belgrano",
+     "nombre": "ZETA — Belgrano"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo"
+  }
+ ],
+ "estudios-de-arquitectura": [
+  {
+   "nombre": "Estudio Kohon",
+   "zona": "CABA y GBA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Arquitectura residencial",
+    "Edificios en altura"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "godoy-palermo",
+     "nombre": "Godoy — Palermo"
+    },
+    {
+     "slug": "paseo-chacabuco-monserrat",
+     "nombre": "Paseo Chacabuco — Monserrat"
+    },
+    {
+     "slug": "cgr-2714-belgrano",
+     "nombre": "CGR 2714 — Belgrano"
+    },
+    {
+     "slug": "rivera-mystic-villa-urquiza",
+     "nombre": "Rivera Mystic — Villa Urquiza"
+    },
+    {
+     "slug": "rio4-caballito",
+     "nombre": "Rio4 — Caballito"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo (proyectos que lo citan como estudio de arquitectura)"
+  },
+  {
+   "nombre": "Estudio Aisenson",
+   "zona": "CABA y GBA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Arquitectura residencial",
+    "Edificios en altura"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "polo-garden-las-canitas",
+     "nombre": "Polo Garden — Las Cañitas"
+    },
+    {
+     "slug": "dome-cabello-residence-palermo-chico",
+     "nombre": "Dome Cabello Residence — Palermo Chico"
+    },
+    {
+     "slug": "nice-delta-nordelta",
+     "nombre": "Nice Delta — Nordelta (Tigre)"
+    },
+    {
+     "slug": "nice-plaza-palermo-botanico",
+     "nombre": "Nice Plaza — Palermo Botánico"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo (proyectos que lo citan como estudio de arquitectura)",
+   "desc": "Estudio con trayectoria en vivienda en altura en Buenos Aires; participó en Le Parc Puerto Madero."
+  },
+  {
+   "nombre": "Estudio RCR",
+   "zona": "CABA y GBA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Arquitectura residencial",
+    "Edificios en altura"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "dorrego-place-palermo",
+     "nombre": "Dorrego Place — Palermo"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo (proyectos que lo citan como estudio de arquitectura)"
+  },
+  {
+   "nombre": "Estudio Bagdadi",
+   "zona": "CABA y GBA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Arquitectura residencial",
+    "Edificios en altura"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "suka-caballito",
+     "nombre": "Suka — Caballito"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo (proyectos que lo citan como estudio de arquitectura)"
+  },
+  {
+   "nombre": "Estudio Abramzon",
+   "zona": "CABA y GBA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Arquitectura residencial",
+    "Edificios en altura"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "serena-arredondo-colegiales",
+     "nombre": "Serena Arredondo — Colegiales"
+    },
+    {
+     "slug": "laprida-1432-recoleta",
+     "nombre": "Laprida 1432 — Recoleta"
+    },
+    {
+     "slug": "haaus-ii-palermo-soho",
+     "nombre": "HAAUS II — Palermo Soho"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo (proyectos que lo citan como estudio de arquitectura)"
+  },
+  {
+   "nombre": "Estudio ABS",
+   "zona": "CABA y GBA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Arquitectura residencial",
+    "Edificios en altura"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "livegot-bogota-2636-flores",
+     "nombre": "LiveGot! Bogotá 2636 — Flores"
+    },
+    {
+     "slug": "livegot-aguirre-1317-villa-crespo",
+     "nombre": "LiveGot! Aguirre 1317 — Villa Crespo"
+    },
+    {
+     "slug": "livegot-fragata-sarmiento-1840-la-paternal",
+     "nombre": "LiveGot! Fragata Sarmiento 1840 — La Paternal"
+    },
+    {
+     "slug": "livegot-brasil-2689-parque-patricios",
+     "nombre": "LiveGot! Brasil 2689 — Parque Patricios"
+    },
+    {
+     "slug": "livegot-gascon-737-almagro",
+     "nombre": "LiveGot! Gascón 737 — Almagro"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo (proyectos que lo citan como estudio de arquitectura)"
+  },
+  {
+   "nombre": "Estudio Juárez Ocampo",
+   "zona": "CABA y GBA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Arquitectura residencial",
+    "Edificios en altura"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "edificio-66-e-30-y-31-la-plata",
+     "nombre": "Edificio 66 e/ 30 y 31 — La Plata"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo (proyectos que lo citan como estudio de arquitectura)"
+  },
+  {
+   "nombre": "Estudio Caffarini Vainstein",
+   "zona": "CABA y GBA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Arquitectura residencial",
+    "Edificios en altura"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "cramer-2631-belgrano",
+     "nombre": "Cramer 2631 — Belgrano"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo (proyectos que lo citan como estudio de arquitectura)"
+  },
+  {
+   "nombre": "Estudio Rafael H. Blanca",
+   "zona": "CABA y GBA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Arquitectura residencial",
+    "Edificios en altura"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "abre-mansilla-recoleta",
+     "nombre": "Abre Mansilla — Recoleta"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo (proyectos que lo citan como estudio de arquitectura)"
+  },
+  {
+   "nombre": "Estudio Bulla",
+   "zona": "CABA y GBA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Arquitectura residencial",
+    "Edificios en altura"
+   ],
+   "proyectosCatalogo": [
+    {
+     "slug": "central-acuna-palermo",
+     "nombre": "Central Acuña — Palermo"
+    }
+   ],
+   "fuente": "Catálogo de Departamentos en Pozo (proyectos que lo citan como estudio de arquitectura)"
+  }
+ ],
+ "pisos-y-revestimientos": [
+  {
+   "nombre": "Cerámica Alberdi",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Porcelanato",
+    "Revestimientos",
+    "Pisos esmaltados"
+   ],
+   "web": "https://www.ceramicaalberdi.com.ar",
+   "fuente": "CNCE 2024 / directorio de fábricas"
+  },
+  {
+   "nombre": "Cerámica San Lorenzo",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Porcelanato",
+    "Pisos",
+    "Revestimientos"
+   ],
+   "web": "https://www.ceramicasanlorenzo.com.ar",
+   "fuente": "CNCE 2024 / directorio de fábricas"
+  },
+  {
+   "nombre": "Canteras Cerro Negro",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Pisos y revestimientos",
+    "Ladrillos"
+   ],
+   "web": "https://www.cerronegro.com.ar",
+   "fuente": "CNCE 2024 / ARQA"
+  },
+  {
+   "nombre": "ILVA",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Porcelanato",
+    "Revestimientos"
+   ],
+   "web": "https://www.ilva.com.ar",
+   "fuente": "CNCE 2024"
+  },
+  {
+   "nombre": "Cortines",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Revestimientos",
+    "Cerámicos esmaltados"
+   ],
+   "web": "https://www.cortines.com.ar",
+   "fuente": "Directorio de fábricas"
+  }
+ ],
+ "proveedores-de-obra": [
+  {
+   "nombre": "Aluar",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Aberturas",
+    "Perfiles de aluminio"
+   ],
+   "web": "https://www.aluar.com.ar"
+  },
+  {
+   "nombre": "Ferrum",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Sanitarios",
+    "Griferías"
+   ],
+   "web": "https://www.ferrum.com"
+  },
+  {
+   "nombre": "Durlock",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Construcción en seco",
+    "Placas de yeso"
+   ],
+   "web": "https://www.durlock.com"
+  },
+  {
+   "nombre": "Peisa",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Calefacción",
+    "Climatización"
+   ],
+   "web": "https://www.peisa.com.ar"
+  },
+  {
+   "nombre": "Schindler Argentina",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Ascensores",
+    "Escaleras mecánicas"
+   ],
+   "web": "https://www.schindler.com"
+  },
+  {
+   "nombre": "Otis Argentina",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Ascensores"
+   ],
+   "web": "https://www.otis.com"
+  }
+ ],
+ "financiacion-y-creditos": [
+  {
+   "nombre": "Banco Nación",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Crédito hipotecario",
+    "Consultá condiciones vigentes"
+   ],
+   "web": "https://www.bna.com.ar"
+  },
+  {
+   "nombre": "Banco Provincia",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Crédito hipotecario",
+    "Consultá condiciones vigentes"
+   ],
+   "web": "https://www.bancoprovincia.com.ar"
+  },
+  {
+   "nombre": "Banco Ciudad",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Crédito hipotecario",
+    "Consultá condiciones vigentes"
+   ],
+   "web": "https://www.bancociudad.com.ar"
+  },
+  {
+   "nombre": "Banco Hipotecario",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Crédito hipotecario",
+    "Consultá condiciones vigentes"
+   ],
+   "web": "https://www.hipotecario.com.ar"
+  },
+  {
+   "nombre": "Banco Santander",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Crédito hipotecario",
+    "Consultá condiciones vigentes"
+   ],
+   "web": "https://www.santander.com.ar"
+  },
+  {
+   "nombre": "BBVA Argentina",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Crédito hipotecario",
+    "Consultá condiciones vigentes"
+   ],
+   "web": "https://www.bbva.com.ar"
+  },
+  {
+   "nombre": "Banco Galicia",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Crédito hipotecario",
+    "Consultá condiciones vigentes"
+   ],
+   "web": "https://www.bancogalicia.com"
+  },
+  {
+   "nombre": "Banco Macro",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Crédito hipotecario",
+    "Consultá condiciones vigentes"
+   ],
+   "web": "https://www.macro.com.ar"
+  },
+  {
+   "nombre": "ICBC Argentina",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Crédito hipotecario",
+    "Consultá condiciones vigentes"
+   ],
+   "web": "https://www.icbc.com.ar"
+  },
+  {
+   "nombre": "Banco Supervielle",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Crédito hipotecario",
+    "Consultá condiciones vigentes"
+   ],
+   "web": "https://www.supervielle.com.ar"
+  },
+  {
+   "nombre": "Banco Patagonia",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Crédito hipotecario",
+    "Consultá condiciones vigentes"
+   ],
+   "web": "https://www.bancopatagonia.com.ar"
+  },
+  {
+   "nombre": "Banco Credicoop",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Crédito hipotecario",
+    "Consultá condiciones vigentes"
+   ],
+   "web": "https://www.bancocredicoop.coop"
+  }
+ ],
+ "escribanias": [
+  {
+   "nombre": "Colegio de Escribanos de la Ciudad de Buenos Aires",
+   "zona": "CABA",
+   "zonaKeys": [
+    "caba"
+   ],
+   "servicios": [
+    "Buscador de escribanos",
+    "Información al comprador"
+   ],
+   "web": "https://www.colegio-escribanos.org.ar",
+   "desc": "Entidad que agrupa a los escribanos de CABA. Útil para encontrar un escribano matriculado."
+  },
+  {
+   "nombre": "Colegio de Escribanos de la Provincia de Buenos Aires",
+   "zona": "Provincia de Buenos Aires",
+   "zonaKeys": [
+    "gba"
+   ],
+   "servicios": [
+    "Buscador de escribanos"
+   ],
+   "web": "https://www.colescba.org.ar",
+   "desc": "Entidad que agrupa a los escribanos de la Provincia de Buenos Aires."
+  }
+ ]
+}

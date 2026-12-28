@@ -58,7 +58,7 @@ export default function RankingDevsView({ tipo = null, path, h1, intro, faq = []
       <Breadcrumb tone="light" sep="/" className="mb-6"
         items={[{ name: "Inicio", href: "/" }, { name: "Desarrolladoras", href: "/desarrolladoras-inmobiliarias-en-capital-federal/" }, { name: h1 }]} />
 
-      <h1 className="font-headline-md text-headline-md md:text-display-lg text-primary leading-tight mb-3">{h1}</h1>
+      <h1 className="ds-title mb-3">{h1}</h1>
       <p className="text-[13px] text-on-surface-variant mb-5">
         Actualizado: {fechaLarga(verif || "2026-11-13")} · Próxima revisión cada 6 meses · {lista.length} desarrolladora{lista.length === 1 ? "" : "s"} con datos verificados
       </p>

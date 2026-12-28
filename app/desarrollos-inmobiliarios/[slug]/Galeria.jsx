@@ -31,7 +31,7 @@ export default function Galeria({ images = [], nombre = "Proyecto" }) {
   const Tile = ({ src, alt, i }) =>
     src ? (
       <button type="button" onClick={() => show(i)} className="group w-full h-full block relative overflow-hidden cursor-zoom-in" aria-label={`Ampliar foto ${i + 1}`}>
-        <img src={src} alt={alt} loading={i === 0 ? "eager" : "lazy"} referrerPolicy="no-referrer" onError={() => marcarRota(src)} data-own-fallback="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        <img src={src} alt={alt} width={1200} height={800} decoding="async" loading={i === 0 ? "eager" : "lazy"} referrerPolicy="no-referrer" onError={() => marcarRota(src)} data-own-fallback="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         <span className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
       </button>
     ) : (
@@ -100,7 +100,7 @@ export default function Galeria({ images = [], nombre = "Proyecto" }) {
             <div className="shrink-0 flex gap-2 justify-center p-3 overflow-x-auto" onClick={(e) => e.stopPropagation()}>
               {imgs.map((src, i) => (
                 <button key={i} type="button" onClick={() => { setZoom(false); setIdx(i); }} className={`h-14 w-20 rounded overflow-hidden shrink-0 border-2 transition-all ${i === idx ? "border-link-gold" : "border-transparent opacity-60 hover:opacity-100"}`}>
-                  <img src={src} alt={`Miniatura ${i + 1}`} className="w-full h-full object-cover" />
+                  <img src={src} alt={`Miniatura ${i + 1}`} width={160} height={120} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>

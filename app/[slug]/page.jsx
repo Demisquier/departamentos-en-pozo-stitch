@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { getPageBySlug, getPostBySlug, getAllPages, getPosts, featuredImage, buildMeta, getRankMathSchema, fixImgs, stripEmbeddedSchema, getDesarrolladoras, getInmobiliarias, getDesarrollos, SITE } from "../../lib/wp";
 import { BARRIO_CPT, ZONA_INMO_LABEL, BARRIO_CATALOGO, matchBarrioCatalogo } from "../../lib/barrios";
 import { mapDesarrollos } from "../../lib/catalogo";
+import { descSEO, tituloSEO } from "../../lib/seo";
+import { MIN_PROYECTOS_BARRIO } from "../../lib/indexabilidad";
 import { conSellos } from '../../lib/sellos';
 import { CATALOGO_BARRIO_INTRO } from "../../lib/catalogoBarrioIntros";
 import PostView from "../_views/PostView";
@@ -82,7 +84,7 @@ export async function generateMetadata({ params }) {
   if (im && ZONA_INMO_LABEL[im[1]]) {
     const label = ZONA_INMO_LABEL[im[1]];
     return {
-      title: `Inmobiliarias en ${label}: Verificadas y con Proyectos (2026)`,
+      title: tituloSEO(`Inmobiliarias en ${label}: Verificadas y con Proyectos (2026)`),
       description: `Inmobiliarias que operan en ${label}: matrícula CUCICBA verificada, proyectos en pozo que comercializan y contacto directo. Sin ranking pago.`,
       alternates: { canonical: `${SITE}/${params.slug}/` },
     };
@@ -105,7 +107,9 @@ export async function generateMetadata({ params }) {
     return {
       // Title ≤60c orientado a la búsqueda real ("departamentos en pozo {barrio}").
       title: { absolute: (() => { if (nB < 3) return `Departamentos en Pozo en ${label} (2026)`; const conPrecio = minDesde ? `Departamentos en Pozo en ${label}: ${nB} Proyectos desde ${usd(minDesde)}` : ""; return conPrecio && conPrecio.length <= 64 ? conPrecio : `Departamentos en Pozo en ${label}: ${nB} Proyectos 2026`; })() },
-      description: `${nB >= 3 ? nB + " departamentos" : "Departamentos"} en pozo en ${label}${partes ? " " + partes : ""}: cuotas, entrega y desarrolladora. Compará desarrollos y consultá directo.`,
+      description: descSEO(`${nB >= 3 ? nB + " departamentos" : "Departamentos"} en pozo en ${label}${partes ? " " + partes : ""}: cuotas, entrega y desarrolladora. Compará desarrollos y consultá directo.`),
+      // Thin: menos de 3 proyectos → noindex, follow (no está en el sitemap; auditoría 28/12).
+      robots: nB < MIN_PROYECTOS_BARRIO ? { index: false, follow: true } : undefined,
       alternates: { canonical: `${SITE}/${params.slug}/` },
     };
   }
