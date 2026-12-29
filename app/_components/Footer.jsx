@@ -72,10 +72,10 @@ export default function Footer() {
 
         <div className="mt-16 pt-8 border-t border-white/10 text-[#9AA3B8] text-[12px] flex flex-col md:flex-row justify-between gap-3">
           <span>© {new Date().getFullYear()} Departamentos en Pozo. Todos los derechos reservados.</span>
-          <nav aria-label="Legales" className="flex flex-wrap gap-x-5 gap-y-1">
-            <Link href="/politica-de-privacidad/" className="hover:text-white transition-colors">Privacidad</Link>
-            <Link href="/terminos-y-condiciones/" className="hover:text-white transition-colors">Términos</Link>
-            <Link href="/creditos-y-fuentes/" className="hover:text-white transition-colors">Créditos y fuentes</Link>
+          <nav aria-label="Legales" className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <Link href="/politica-de-privacidad/" className="inline-block py-2 hover:text-white transition-colors">Privacidad</Link>
+            <Link href="/terminos-y-condiciones/" className="inline-block py-2 hover:text-white transition-colors">Términos</Link>
+            <Link href="/creditos-y-fuentes/" className="inline-block py-2 hover:text-white transition-colors">Créditos y fuentes</Link>
             <span>Contenido informativo · No constituye asesoramiento financiero.</span>
           </nav>
         </div>
@@ -88,13 +88,13 @@ function FootCol({ title, links }) {
   return (
     <div>
       <h2 className="text-label-caps font-label-caps uppercase text-gold-light mb-5 leading-snug">{title}</h2>
-      <ul className="space-y-3">
+      <ul className="space-y-1">
         {links.map(([label, href]) => (
           <li key={href}>
             {href.startsWith("mailto:") ? (
-              <a href={href} className="text-[13.5px] hover:text-white transition-colors break-all">{label}</a>
+              <a href={href} className="inline-block py-1.5 text-[13.5px] hover:text-white transition-colors break-all">{label}</a>
             ) : (
-              <Link href={href} className="text-[13.5px] leading-snug hover:text-white transition-colors">{label}</Link>
+              <Link href={href} className="inline-block py-1.5 text-[13.5px] leading-snug hover:text-white transition-colors">{label}</Link>
             )}
           </li>
         ))}

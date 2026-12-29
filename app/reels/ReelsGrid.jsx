@@ -75,14 +75,25 @@ function ReelCard({ r }) {
             {r.proyecto ? r.proyecto : ""}{r.proyecto && r.dev ? " · " : ""}{r.dev ? `${r.dev}` : ""}
           </p>
         )}
-        <a
-          href={r.url}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          className="mt-3 pt-3 border-t border-outline-variant text-secondary font-label-caps text-[12px] tracking-widest inline-flex items-center gap-1 hover:gap-2 transition-all"
-        >
-          VER EN {PLAT_LABEL[r.platform]?.toUpperCase() || "LA FUENTE"} <span className="material-symbols-outlined text-[16px]">open_in_new</span>
-        </a>
+        <div className="mt-auto pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-x-4 gap-y-2" style={{ marginTop: "auto" }}>
+          {r.ficha ? (
+            <a
+              href={r.ficha}
+              onClick={() => track("reel_ficha", { videoId: r.videoId, ficha: r.ficha })}
+              className="text-primary font-label-caps text-[12px] tracking-widest inline-flex items-center gap-1 hover:gap-2 transition-all"
+            >
+              VER FICHA Y CONSULTAR <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          ) : null}
+          <a
+            href={r.url}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            className="text-secondary font-label-caps text-[12px] tracking-widest inline-flex items-center gap-1 hover:gap-2 transition-all"
+          >
+            VER EN {PLAT_LABEL[r.platform]?.toUpperCase() || "LA FUENTE"} <span className="material-symbols-outlined text-[16px]">open_in_new</span>
+          </a>
+        </div>
       </div>
     </div>
   );

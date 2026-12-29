@@ -8,7 +8,7 @@ export default function EsquemaPago({ pasos, textoLibre }) {
   if (!tienePasos && !textoLibre) return null;
 
   return (
-    <div className="mb-8">
+    <div id="ficha-plan-pago" className="mb-14">
       <h2 className="font-headline-sm text-headline-sm text-primary mb-4 flex items-center gap-2">
         <span className="material-symbols-outlined text-link-gold">payments</span> Plan de pago
       </h2>

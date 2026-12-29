@@ -191,16 +191,17 @@ export default async function HomePage() {
       <MiPlanHome />
 
       {/* Proyectos Destacados */}
-      <Container as="section" className="py-16 md:py-20">
+      <Container as="section" className="ds-section">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <h2 className="font-headline-md text-headline-md text-primary mb-2">Proyectos destacados</h2>
-            <p className="text-on-surface-variant max-w-xl text-body-lg font-body-lg">
+            <p className="ds-eyebrow flex items-center gap-3 mb-3"><span className="ds-rule" aria-hidden="true" />Selección</p>
+            <h2 className="ds-h2 mb-2">Proyectos destacados</h2>
+            <p className="ds-lead">
               Una selección de oportunidades en pozo con precio de referencia, desarrolladora y ubicación.
             </p>
           </div>
-          <Link className="text-secondary font-bold flex items-center gap-2 hover:underline font-label-caps whitespace-nowrap" href="/desarrollos-inmobiliarios/">
-            VER TODOS <span className="material-symbols-outlined">arrow_forward</span>
+          <Link className="inline-flex items-center gap-2 min-h-[44px] text-[13px] font-semibold tracking-[0.14em] uppercase text-secondary border-b border-gold/60 hover:border-secondary whitespace-nowrap" href="/desarrollos-inmobiliarios/">
+            Ver todos <span className="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
           </Link>
         </div>
         <DestacadosHome
@@ -214,14 +215,15 @@ export default async function HomePage() {
 
 
       {/* Departamentos en pozo por barrio: tabla con datos propios (señal de contenido único) */}
-      <Container as="section" className="py-16 md:py-20">
-        <h2 className="font-headline-md text-headline-md text-primary mb-3">Departamentos en pozo en CABA por barrio: precios 2026</h2>
+      <Container as="section" className="ds-section">
+        <p className="ds-eyebrow flex items-center gap-3 mb-3"><span className="ds-rule" aria-hidden="true" />Datos propios</p>
+        <h2 className="ds-h2 mb-3">Departamentos en pozo en CABA por barrio: precios 2026</h2>
         <p className="text-on-surface-variant max-w-3xl text-body-lg font-body-lg mb-6">
           Un departamento en pozo se compra antes o durante la construcción: pagás un anticipo y el saldo en cuotas hasta la entrega, normalmente a un precio por m² menor que el de una unidad terminada.
           Si recién empezás, leé <Link href="/invertir-en-pozo-que-es-un-departamento-en-pozo-y-que-significa-en-la-practica/" className="text-secondary underline underline-offset-2">qué significa comprar un departamento en pozo</Link> y
           {" "}<Link href="/anticipo-sena-y-reserva-en-pozo-cuanto-se-paga-al-inicio/" className="text-secondary underline underline-offset-2">cuánto se paga de anticipo</Link>. Estos son los barrios con más proyectos relevados:
         </p>
-        <div className="overflow-x-auto border border-outline-variant rounded-xl">
+        <div className="overflow-x-auto">
           <table className="w-full text-left text-body-md">
             <thead className="bg-surface-container-low text-primary">
               <tr><th className="px-4 py-3">Barrio</th><th className="px-4 py-3">Proyectos en pozo</th><th className="px-4 py-3">Precio desde</th><th className="px-4 py-3">Mediana USD/m²</th></tr>
@@ -242,15 +244,16 @@ export default async function HomePage() {
       </Container>
 
       {/* Desarrollos por barrio: catálogo de PROYECTOS por barrio */}
-      <section id="por-barrio" className="py-16 md:py-20 bg-surface-container-low scroll-mt-20">
+      <section id="por-barrio" className="ds-section bg-surface-container-low scroll-mt-20">
         <Container>
-          <h2 className="font-headline-md text-headline-md text-primary mb-2 text-center">Desarrollos por barrio</h2>
-          <p className="text-on-surface-variant text-center max-w-2xl mx-auto mb-10 text-body-lg font-body-lg">
+          <p className="ds-eyebrow flex items-center justify-center gap-3 mb-3"><span className="ds-rule" aria-hidden="true" />Catálogo</p>
+          <h2 className="ds-h2 mb-2 text-center">Desarrollos por barrio</h2>
+          <p className="ds-lead text-center mx-auto mb-10">
             Explorá el catálogo de proyectos en pozo barrio por barrio, con precio, desarrolladora y entrega.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             {catTiles.map((b) => (
-              <Link key={b.slug} href={`/desarrollos-inmobiliarios-en-${b.slug}/`} className="relative group h-44 md:h-56 rounded-xl overflow-hidden block">
+              <Link key={b.slug} href={`/desarrollos-inmobiliarios-en-${b.slug}/`} className="relative group h-44 md:h-56 rounded-md overflow-hidden block">
                 <div className="absolute inset-0 bg-primary-container" />
                 <SafeImg srcs={b.imgs} alt={b.name} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-primary/55 group-hover:bg-primary/40 transition-all duration-300" />
@@ -265,15 +268,16 @@ export default async function HomePage() {
       </section>
 
       {/* Desarrolladoras por barrio: directorios de EMPRESAS por barrio */}
-      <section className="py-16 md:py-20">
+      <section className="ds-section">
         <Container>
-          <h2 className="font-headline-md text-headline-md text-primary mb-2 text-center">Desarrolladoras por barrio</h2>
-          <p className="text-on-surface-variant text-center max-w-2xl mx-auto mb-10 text-body-lg font-body-lg">
+          <p className="ds-eyebrow flex items-center justify-center gap-3 mb-3"><span className="ds-rule" aria-hidden="true" />Directorio</p>
+          <h2 className="ds-h2 mb-2 text-center">Desarrolladoras por barrio</h2>
+          <p className="ds-lead text-center mx-auto mb-10">
             Directorio de las desarrolladoras con obra en cada barrio, para revisar quién construye antes de comprar.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             {tiles.map((b) => (
-              <Link key={b.name} href={b.href} className="relative group h-44 md:h-56 rounded-xl overflow-hidden block">
+              <Link key={b.name} href={b.href} className="relative group h-44 md:h-56 rounded-md overflow-hidden block">
                 <div className="absolute inset-0 bg-primary-container" />
                 <SafeImg srcs={b.imgs} alt={b.name} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-primary/55 group-hover:bg-primary/40 transition-all duration-300" />
@@ -288,15 +292,16 @@ export default async function HomePage() {
       </section>
 
       {/* Herramientas y directorios */}
-      <section id="herramientas" className="py-16 md:py-20 scroll-mt-24">
+      <section id="herramientas" className="ds-section scroll-mt-24">
         <Container>
-          <h2 className="font-headline-md text-headline-md text-primary mb-2 text-center">Comprá en pozo con información verificada</h2>
-          <p className="text-on-surface-variant max-w-2xl mx-auto text-center mb-10 text-body-lg">
+          <p className="ds-eyebrow flex items-center justify-center gap-3 mb-3"><span className="ds-rule" aria-hidden="true" />Herramientas</p>
+          <h2 className="ds-h2 mb-2 text-center">Comprá en pozo con información verificada</h2>
+          <p className="ds-lead text-center mx-auto mb-10">
             Antes de señar, mirá quién construye y quién vende. Lo verificamos con fuentes públicas, sin pauta.
           </p>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {/* Protagonista: el diferencial del sitio */}
-            <Link href="/ranking-desarrolladoras-confiables/" className="group lg:col-span-2 lg:row-span-2 flex flex-col justify-between rounded-2xl p-7 md:p-9 bg-primary-container text-on-primary hover:opacity-95 transition-opacity">
+            <Link href="/ranking-desarrolladoras-confiables/" className="group sm:col-span-2 lg:col-span-2 lg:row-span-3 flex flex-col justify-between rounded-md p-7 md:p-9 bg-primary-container text-on-primary hover:opacity-95 transition-opacity">
               <div>
                 <span className="inline-flex items-center gap-1.5 text-[12px] font-label-caps uppercase tracking-widest text-link-gold"><span className="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>Lo más consultado</span>
                 <h3 className="font-headline-md text-[26px] md:text-[32px] serif mt-3 leading-tight">Ranking de desarrolladoras confiables</h3>
@@ -307,8 +312,9 @@ export default async function HomePage() {
             {[
               ["verified_user", "Inmobiliarias confiables", "Matrícula verificada en el padrón oficial y reconocimientos del sector.", "/ranking-inmobiliarias-confiables/"],
               ["notifications_active", "Alertas de lanzamientos", "Te avisamos por email cuando aparece un proyecto que encaja con tu búsqueda.", "/alertas-de-lanzamientos-en-pozo/"],
+              ["location_on", "Terrenos para desarrollar", "Lotes en venta en CABA y GBA con superficie, zona y potencial constructivo.", "/terrenos/"],
             ].map(([ic, h, p, href]) => (
-              <Link key={href} href={href} className="group block border border-outline-variant rounded-xl p-6 hover:border-secondary transition-colors">
+              <Link key={href} href={href} className="group block bg-white border border-outline-variant rounded-md p-6 hover:border-secondary transition-colors">
                 <span className="material-symbols-outlined text-3xl text-link-gold">{ic}</span>
                 <h3 className="font-headline-sm text-[19px] text-primary mt-3 group-hover:text-secondary transition-colors flex items-center gap-2">
                   {h}
@@ -330,19 +336,20 @@ export default async function HomePage() {
               ["Rentabilidad por barrio", "/rentabilidad-alquiler-caba-por-barrio/"],
               ["Invertir en ladrillo", "/invertir-en-ladrillo/"],
               ["Simulador de cuota CAC", "/simulador-cuota-cac-pozo/"],
+              ["Terrenos en venta", "/terrenos/"],
               ["Desarrolladoras en CABA", "/desarrolladoras-inmobiliarias-en-capital-federal/"],
               ["Inmobiliarias en CABA", "/mejores-inmobiliarias-caba/"],
               ["Invertir desde el exterior", "/invertir-desde-el-exterior/"],
               ["Guías para comprar en pozo", "/novedades/"],
             ].map(([t, href]) => (
-              <Link key={href} href={href} className="px-4 py-2 rounded-full border border-outline-variant text-primary text-[14px] hover:border-secondary hover:text-secondary">{t}</Link>
+              <Link key={href} href={href} className="inline-flex items-center min-h-[44px] px-4 rounded-full border border-outline-variant bg-white text-primary text-[14px] hover:border-secondary hover:text-secondary">{t}</Link>
             ))}
           </nav>
         </Container>
       </section>
 
       {/* Value Props */}
-      <Container as="section" className="py-20 md:py-24">
+      <Container as="section" className="ds-section border-t border-outline-variant">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 text-center md:text-left">
           {[
             ["verified_user", "Análisis independiente", "No somos inmobiliaria. Evaluamos proyectos con datos y track record real."],
@@ -360,8 +367,9 @@ export default async function HomePage() {
       </Container>
 
       {/* FAQ visible (respuestas directas, citables por buscadores e IA) — misma fuente que FAQPage y /ai/faq.json */}
-      <Container as="section" className="pb-20 md:pb-24">
-        <h2 className="font-headline-md text-headline-md text-primary mb-6">Preguntas frecuentes sobre comprar en pozo</h2>
+      <Container as="section" className="pb-16 md:pb-24">
+        <p className="ds-eyebrow flex items-center gap-3 mb-3"><span className="ds-rule" aria-hidden="true" />Preguntas frecuentes</p>
+        <h2 className="ds-h2 mb-6">Preguntas frecuentes sobre comprar en pozo</h2>
         <div className="divide-y divide-outline-variant border-y border-outline-variant">
           {AI_FAQ.map((f) => (
             <details key={f.q} className="group py-4">

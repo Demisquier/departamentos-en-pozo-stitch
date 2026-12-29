@@ -1,4 +1,5 @@
 import { notFound, permanentRedirect } from "next/navigation";
+import { inmoIndexable } from "../../../lib/indexabilidad";
 import { tituloSEO, descSEO } from "../../../lib/seo";
 import Link from "next/link";
 import { getInmobiliariaBySlug, getInmobiliarias, getInmobiliariasExtra, featuredImage, acf } from "../../../lib/wp";
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }) {
     description: descSEO(n > 0
       ? `${nombre} inmobiliaria: matrícula CUCICBA, barrios donde opera${enB ? " (" + barrios.join(", ") + ")" : ""} y ${n} proyecto${n === 1 ? "" : "s"} en pozo que comercializa. Consultá directo.`
       : `${nombre}: inmobiliaria en Capital Federal. Matrícula CUCICBA verificable. Análisis independiente, sin pauta.`),
-    robots: (r?.inmo?.sintetica && (r?.proyectos?.length || 0) < 2) ? { index: false, follow: true } : undefined,
+    robots: inmoIndexable(params.slug, r?.inmo?.sintetica, r?.proyectos?.length || 0) ? undefined : { index: false, follow: true },
     alternates: { canonical: `/inmobiliaria/${params.slug}/` },
   };
 }

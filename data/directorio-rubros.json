@@ -9,9 +9,11 @@
     "gba"
    ],
    "servicios": [
+    "Preconstrucción",
     "Construcción",
     "Gerenciamiento",
-    "BIM"
+    "BIM",
+    "Viviendas en altura"
    ],
    "web": "https://www.criba.com.ar",
    "proyectosCatalogo": [
@@ -21,7 +23,19 @@
     }
    ],
    "desc": "Constructora con más de 70 años de trayectoria; obra viviendas en altura, oficinas y edificios especiales.",
-   "fuente": "criba.com.ar"
+   "fuente": "criba.com.ar (sitio oficial, 29/12/2026)",
+   "obras": [
+    "MALBA Puertos",
+    "Le Parc (PDE)",
+    "Sede Corporativa YPF"
+   ],
+   "cifras": [
+    [
+     "+70 años",
+     "de trayectoria"
+    ]
+   ],
+   "actualizado": "29/12/2026"
   },
   {
    "nombre": "Caputo S.A.I.C. y F.",
@@ -62,7 +76,31 @@
    ],
    "web": "https://obring.com.ar",
    "desc": "Constructora fundada en 1968; más de 60 obras de arquitectura, incluidas torres residenciales.",
-   "fuente": "grupogagliardo.com.ar"
+   "fuente": "grupogagliardo.com.ar (29/12/2026)",
+   "fundacion": 1968,
+   "certificaciones": [
+    "ISO 9001"
+   ],
+   "obras": [
+    "Torres Costavia (Rosario, 52.000 m²)",
+    "Muelle Parque España",
+    "Aeropuerto de Rosario"
+   ],
+   "cifras": [
+    [
+     "+200.000 m²",
+     "de arquitectura"
+    ],
+    [
+     "+60",
+     "obras de arquitectura"
+    ],
+    [
+     "+300",
+     "equipos propios"
+    ]
+   ],
+   "actualizado": "29/12/2026"
   },
   {
    "nombre": "Constructora Nocito",
@@ -400,8 +438,10 @@
     "Madera",
     "Porcelanato",
     "Revestimientos de pared y techo",
+    "Novel Wall Panel®",
     "Decks y exterior",
-    "Terminaciones"
+    "Terminaciones",
+    "Importación a pedido (TFC Trade)"
    ],
    "web": "https://theflooringco.com.ar",
    "showroom": "Belgrano (Olazábal 1458) y Paternal (Boyacá 2030), CABA",
@@ -411,11 +451,87 @@
    "desc": "Importa, fabrica y tiene stock propio de pisos, revestimientos y exteriores desde 2011: más de 700 productos en 16 categorías, centro de distribución de 3.200 m² en Don Torcuato y dos showrooms en CABA. Marca propia Novel Wall Panel® (revestimiento decorativo interior). Envíos a todo el país y tienda online.",
    "galeria": [
     {
-     "src": "https://theflooringco.com.ar/og.jpg",
-     "alt": "The Flooring Company — ambiente con piso, revestimiento de pared y techo de madera"
+     "src": "https://theflooringco.com.ar/_next/image?url=%2Ffotos%2Fobras%2Fwall-panel-1181.jpg&w=1200&q=75",
+     "alt": "Revestimiento Novel Wall Panel en pared y cielorraso"
+    },
+    {
+     "src": "https://theflooringco.com.ar/_next/image?url=%2Ffotos%2Fobras%2Fdeck-0223.jpg&w=1200&q=75",
+     "alt": "Terraza con deck"
+    },
+    {
+     "src": "https://theflooringco.com.ar/_next/image?url=%2Ffotos%2Fobras%2Fpisos-0011.jpg&w=1200&q=75",
+     "alt": "Living comedor con piso de madera"
+    },
+    {
+     "src": "https://theflooringco.com.ar/_next/image?url=%2Ffotos%2Fobras%2Fwall-panel-1186.jpg&w=1200&q=75",
+     "alt": "Pared varillada en nogal"
+    },
+    {
+     "src": "https://theflooringco.com.ar/_next/image?url=%2Ffotos%2Fshowrooms%2Fpremium-store-salon.jpg&w=1200&q=75",
+     "alt": "Interior del Premium Store en Belgrano"
+    },
+    {
+     "src": "https://theflooringco.com.ar/_next/image?url=%2Ffotos%2Fshowrooms%2Ffactory-store-interior.jpg&w=1200&q=75",
+     "alt": "Factory Store en Paternal"
     }
    ],
-   "fuente": "theflooringco.com.ar (sitio oficial, 29/12/2026)"
+   "fuente": "theflooringco.com.ar (sitio oficial, 29/12/2026)",
+   "telefono": "011 5263-3798",
+   "fundacion": 2011,
+   "portada": "https://theflooringco.com.ar/_next/image?url=%2Ffotos%2Fhero-ambiente-oscuro.jpg&w=1200&q=75",
+   "cifras": [
+    [
+     "15 años",
+     "en el mercado"
+    ],
+    [
+     "+700",
+     "productos"
+    ],
+    [
+     "16",
+     "categorías"
+    ],
+    [
+     "3.200 m²",
+     "de depósito propio"
+    ],
+    [
+     "2",
+     "showrooms en CABA"
+    ]
+   ],
+   "showrooms": [
+    {
+     "nombre": "Premium Store · Belgrano",
+     "direccion": "Olazábal 1458, CABA",
+     "horarios": "Lun a vie 9 a 18:30 h · Sáb 9 a 12 h",
+     "mapa": "https://www.google.com/maps/search/?api=1&query=Olazábal+1458,+Buenos+Aires"
+    },
+    {
+     "nombre": "Factory Store · Paternal",
+     "direccion": "Boyacá 2030, CABA",
+     "horarios": "Lun a vie 8:30 a 18 h · Sáb 9 a 12 h",
+     "mapa": "https://www.google.com/maps/search/?api=1&query=Boyacá+2030,+Buenos+Aires"
+    },
+    {
+     "nombre": "Centro de distribución · Don Torcuato",
+     "direccion": "Leopoldo Lugones 1872, Nave A3",
+     "horarios": "Retiros coordinados",
+     "mapa": "https://www.google.com/maps/search/?api=1&query=Leopoldo+Lugones+1872,+Don+Torcuato"
+    }
+   ],
+   "certificaciones": [
+    "INTI (Novel Wall Panel ignífugo)",
+    "NWFA",
+    "FSC",
+    "PEFC"
+   ],
+   "paraObras": "TFC Trade: importación a pedido para empresas, arquitectos, desarrolladores y distribuidores. Stock propio, precio de lista y envíos a todo el país.",
+   "redes": {
+    "tienda": "https://flooring.odoo.com/shop"
+   },
+   "actualizado": "29/12/2026"
   },
   {
    "nombre": "Cerámica Alberdi",
@@ -461,7 +577,16 @@
    ],
    "web": "https://cerronegro.com.ar",
    "fuente": "sitio oficial (verificado 28/12/2026)",
-   "desc": "Fabricante de cerámicos y porcellanatos con showroom, Club de Arquitectos y acceso para clientes. Líneas símil madera, cemento, mármoles y exterior con grip."
+   "desc": "Fabricante de cerámicos y porcellanatos con showroom, Club de Arquitectos y acceso para clientes. Líneas símil madera, cemento, mármoles y exterior con grip.",
+   "telefono": "011 2152-6030",
+   "showrooms": [
+    {
+     "nombre": "Showroom (tel. 011 2152-6037)",
+     "direccion": "Ver ubicación en su sitio",
+     "mapa": "https://showroom.cerronegro.com.ar/"
+    }
+   ],
+   "actualizado": "29/12/2026"
   },
   {
    "nombre": "ILVA",
@@ -506,7 +631,54 @@
    "showroom": "Av. del Libertador 6699, Núñez (CABA) · Puerto Madero · Pilar",
    "mayorista": true,
    "desc": "Pisos de madera natural, multiestrato y de ingeniería, pisos SPC, decks y revestimientos. Colocación con equipos propios y obras en edificios residenciales de Puerto Madero.",
-   "fuente": "sitio oficial (verificado 28/12/2026)"
+   "fuente": "patagoniaflooring.com (sitio oficial, 29/12/2026)",
+   "telefono": "011 5498-1111",
+   "whatsapp": "541154981111",
+   "email": "info@patagoniaflooring.com",
+   "horarios": "Lun a vie 8 a 17 h",
+   "showrooms": [
+    {
+     "nombre": "Showroom Libertador (flagship)",
+     "direccion": "Av. del Libertador 6699, Núñez, CABA",
+     "mapa": "https://www.google.com/maps/search/?api=1&query=Av.+del+Libertador+6699,+Buenos+Aires"
+    },
+    {
+     "nombre": "Design Space Madero",
+     "direccion": "Juana Manso 1600, Puerto Madero, CABA",
+     "mapa": "https://www.google.com/maps/search/?api=1&query=Juana+Manso+1600,+Buenos+Aires"
+    },
+    {
+     "nombre": "Showroom Pilar Design",
+     "direccion": "Panamericana Km 50, Bureau Pilar",
+     "mapa": "https://www.google.com/maps/search/?api=1&query=Panamericana+Km+50+Pilar"
+    }
+   ],
+   "certificaciones": [
+    "FSC®"
+   ],
+   "obras": [
+    "Teatro Colón",
+    "Torres SLS Puerto Madero",
+    "Mercado Libre Polo Dot",
+    "Usina del Arte"
+   ],
+   "portada": "https://patagoniaflooring.com/wp-content/uploads/2026/07/patagonia-flooring-og-1200x630.jpg",
+   "fundacion": 2001,
+   "cifras": [
+    [
+     "25 años",
+     "de trayectoria"
+    ],
+    [
+     "+60",
+     "puntos de venta"
+    ],
+    [
+     "3",
+     "showrooms propios"
+    ]
+   ],
+   "actualizado": "29/12/2026"
   },
   {
    "nombre": "Interfloor Argentina",
@@ -523,7 +695,32 @@
    "web": "https://interfloor.com.ar",
    "mayorista": true,
    "desc": "Más de 30 años en venta y colocación de pisos técnicos, vinílicos y alfombras para empresas, constructoras y obras corporativas. Base en Castelar.",
-   "fuente": "sitio oficial (verificado 28/12/2026)"
+   "fuente": "interfloor.com.ar (sitio oficial, 29/12/2026)",
+   "telefono": "011 4828-9334",
+   "whatsapp": "5491151191218",
+   "showroom": "Cañada de Juan Ruiz 1182, Castelar",
+   "showrooms": [
+    {
+     "nombre": "Oficina y depósito",
+     "direccion": "Cañada de Juan Ruiz 1182, Castelar",
+     "mapa": "https://www.google.com/maps/search/?api=1&query=Cañada+de+Juan+Ruiz+1182,+Castelar"
+    }
+   ],
+   "obras": [
+    "Constructora Sudamericana",
+    "Contract Workplaces",
+    "Foster & Partners",
+    "GCBA",
+    "OSDE"
+   ],
+   "portada": "https://interfloor.com.ar/wp-content/uploads/interfloor-argentina.png",
+   "cifras": [
+    [
+     "+30 años",
+     "de trayectoria"
+    ]
+   ],
+   "actualizado": "29/12/2026"
   },
   {
    "nombre": "Blangino",

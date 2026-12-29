@@ -5,10 +5,11 @@ import PageHeader from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import { barrioNombre } from "../../lib/barrios";
-import reelsData from "../../data/reels.json";
 import ReelsGrid from "../reels/ReelsGrid";
+import { getVideos } from "../../lib/videos";
 
-const REELS = Array.isArray(reelsData?.reels) ? reelsData.reels : [];
+// Se regenera sola: suma los videos curados + los de cualquier ficha del catálogo con video.
+export const revalidate = 86400;
 const URL_PATH = "/videos-de-emprendimientos-en-pozo/";
 
 export const metadata = {
@@ -27,8 +28,16 @@ const FAQ = [
   ["¿Cómo sumo el video de mi emprendimiento?", "Si sos desarrolladora o broker y querés que sumemos el video de tu proyecto en pozo, escribinos desde la sección de contacto con el link y el barrio."],
 ];
 
-export default function VideosPage() {
+function fechaLarga(iso) {
+  if (!iso) return null;
+  const d = new Date(iso + "T12:00:00");
+  return isNaN(d) ? null : d.toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" });
+}
+
+export default async function VideosPage() {
+  const { videos: REELS, actualizado } = await getVideos();
   const zonasConVideo = [...new Set(REELS.map((r) => barrioNombre(r.barrio)))];
+  const fechaAct = fechaLarga(actualizado);
 
   const schema = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -39,6 +48,8 @@ export default function VideosPage() {
       name: "Videos de emprendimientos en pozo en CABA",
       description: "Videos de desarrollos en pozo en CABA, filtrables por barrio: avances de obra, recorridos y renders.",
       url: `${SITE}${URL_PATH}`,
+      ...(actualizado ? { dateModified: actualizado } : {}),
+      mainEntity: { "@type": "ItemList", numberOfItems: REELS.length, itemListElement: REELS.slice(0, 30).map((r, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "VideoObject", name: r.title, embedUrl: r.platform === "youtube" ? `https://www.youtube.com/embed/${r.videoId}` : r.url, ...(r.platform === "youtube" ? { thumbnailUrl: `https://i.ytimg.com/vi/${r.videoId}/hqdefault.jpg` } : {}), ...(r.fecha ? { uploadDate: r.fecha } : {}), description: `${r.title}${r.proyecto ? " · " + r.proyecto : ""}` } })) },
     },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
@@ -53,6 +64,9 @@ export default function VideosPage() {
         </h1>
         <p className="text-on-primary-fixed-variant text-body-lg mt-4 max-w-2xl">
           Recorridos, avances de obra y renders de desarrollos en preventa. Filtrá por barrio y mirá el video directo, sin salir del sitio.
+        </p>
+        <p className="text-on-primary-fixed-variant text-[13px] mt-3 opacity-80">
+          {REELS.length} videos{fechaAct ? <> · Actualizado el {fechaAct}</> : null} · Se suman solos cuando una ficha del catálogo publica un video.
         </p>
       </PageHeader>
 

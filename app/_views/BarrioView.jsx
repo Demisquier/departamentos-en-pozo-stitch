@@ -32,7 +32,7 @@ export default function BarrioView({
         <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
           {!contenidoTieneH1 && (
             <h1 className="ds-title mb-4">
-              Desarrolladoras en {BARRIO_NOMBRE[barrioSlug] || barrioSlug}
+              Desarrolladoras inmobiliarias en {BARRIO_NOMBRE[barrioSlug] || barrioSlug}
             </h1>
           )}
           {usaDirectorioBarrio && (

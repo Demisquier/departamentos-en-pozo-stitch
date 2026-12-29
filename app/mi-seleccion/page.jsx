@@ -26,10 +26,11 @@ export default async function MiSeleccionPage() {
   } catch (e) { catalogo = []; }
 
   return (
-    <Container as="main" className="py-10 md:py-14">
-      <h1 className="font-headline-md text-headline-md md:text-display-lg text-primary leading-tight mb-2">Mi Plan</h1>
-      <p className="text-on-surface-variant font-body-lg text-body-lg mb-8 max-w-2xl">
-        Acá te guiamos en tu búsqueda: lo que te gustó, lo que te puede gustar, y desde dónde te acompañamos y asesoramos.
+    <Container className="pt-8 pb-16 md:pt-12 md:pb-24">
+      <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Tu espacio</p>
+      <h1 className="ds-title mt-3">Mi Plan</h1>
+      <p className="ds-lead mt-3 mb-8">
+        Lo que te gustó, lo que te puede gustar y desde dónde te acompañamos en tu búsqueda.
       </p>
       <MiSeleccion catalogo={catalogo} />
     </Container>

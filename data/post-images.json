@@ -1,323 +1,605 @@
 {
- "hipotecas-divisibles-credito-para-comprar-en-pozo-20-anos": {"url": "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg", "credit": "Foto: Expect Best / Pexels", "credit_url": ""},
- "renta-5-89-17-anos-recupero-donde-rinde-mas-comprar-pozo-para-alquilar-ranking-barrios": {"url": "https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg", "credit": "Foto: Pixabay / Pexels", "credit_url": ""},
- "saavedra-parque-chas-agronomia-barrios-que-mas-subieron-2026-pozo": {"url": "https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg", "credit": "Foto: Binyamin Mellish / Pexels", "credit_url": ""},
- "brecha-usado-vs-a-estrenar-record-37-conviene-entrar-en-pozo": {"url": "https://images.pexels.com/photos/210617/pexels-photo-210617.jpeg", "credit": "Foto: Pixabay / Pexels", "credit_url": ""},
- "inocencia-fiscal-blanqueo-2026-comprar-departamento-en-pozo": {"url": "https://images.pexels.com/photos/6863183/pexels-photo-6863183.jpeg", "credit": "Foto: Nataliya Vaitkevich / Pexels", "credit_url": ""},
- "construir-cuesta-1629-dolares-m2-que-significa-precio-pozo": {"url": "https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg", "credit": "Foto: Anamul Rezwan / Pexels", "credit_url": ""},
- "dolar-planchado-reactivo-consultas-estabilidad-pozo-2026": {"url": "https://images.pexels.com/photos/259027/pexels-photo-259027.jpeg", "credit": "Foto: Pixabay / Pexels", "credit_url": ""},
- "escrituras-suben-hipotecas-caen-37-junio-2026-que-significa-para-el-pozo": {"url": "https://images.pexels.com/photos/210607/pexels-photo-210607.jpeg", "credit": "Foto: Pixabay / Pexels", "credit_url": ""},
- "nuevo-codigo-urbanistico-caba-alturas-pulmones-manzana-barrios": {"url": "https://images.pexels.com/photos/323705/pexels-photo-323705.jpeg", "credit": "Foto: Expect Best / Pexels", "credit_url": ""},
- "desarrolladores-frenan-lanzamientos-todo-se-concentra-en-9-barrios-que-implica-para-el-que-compra-hoy": {"url": "https://images.pexels.com/photos/1546168/pexels-photo-1546168.jpeg", "credit": "Foto: David McBee / Pexels", "credit_url": ""},
-  "_assets": [
-    {
-      "tema": "obra en construccion / grua / edificio en pozo",
-      "url": "https://images.pexels.com/photos/2934280/pexels-photo-2934280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-      "autor": "Pepe Caspers",
-      "fuente": "https://www.pexels.com/photo/construction-crane-on-building-2934280/",
-      "licencia": "Pexels License"
-    },
-    {
-      "tema": "planos / blueprint / arquitectura",
-      "url": "https://images.pexels.com/photos/271667/pexels-photo-271667.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-      "autor": "Pixabay",
-      "fuente": "https://www.pexels.com/photo/house-floor-plan-271667/",
-      "licencia": "Pexels License (CC0)"
-    },
-    {
-      "tema": "llaves de departamento / entrega",
-      "url": "https://images.pexels.com/photos/8815915/pexels-photo-8815915.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-      "autor": "Kampus Production",
-      "fuente": "https://www.pexels.com/photo/real-estate-agent-handing-house-keys-8815915/",
-      "licencia": "Pexels License"
-    },
-    {
-      "tema": "firma de contrato / documento legal",
-      "url": "https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-      "autor": "Pixabay",
-      "fuente": "https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/",
-      "licencia": "Pexels License (CC0)"
-    },
-    {
-      "tema": "escribano / notario / sellos",
-      "url": "https://images.pexels.com/photos/5425649/pexels-photo-5425649.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-      "autor": "Anna Tarazevich",
-      "fuente": "https://www.pexels.com/photo/close-up-photo-of-a-stamp-on-a-paper-5425649/",
-      "licencia": "Pexels License"
-    },
-    {
-      "tema": "dinero / dolares / billetes",
-      "url": "https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-      "autor": "Kaboompics.com",
-      "fuente": "https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/",
-      "licencia": "Pexels License"
-    },
-    {
-      "tema": "calculadora + finanzas / planilla",
-      "url": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-      "autor": "Tima Miroshnichenko",
-      "fuente": "https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/",
-      "licencia": "Pexels License"
-    },
-    {
-      "tema": "fachada de edificio moderno / departamentos",
-      "url": "https://images.pexels.com/photos/16939462/pexels-photo-16939462.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-      "autor": "Juan Fam",
-      "fuente": "https://www.pexels.com/photo/facade-of-a-modern-apartment-building-16939462/",
-      "licencia": "Pexels License"
-    },
-    {
-      "tema": "oficina o local comercial",
-      "url": "https://images.pexels.com/photos/8477444/pexels-photo-8477444.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-      "autor": "Gustavo Galeano Maz",
-      "fuente": "https://www.pexels.com/photo/an-empty-office-8477444/",
-      "licencia": "Pexels License"
-    },
-    {
-      "tema": "cartel en venta / real estate sign",
-      "url": "https://images.pexels.com/photos/7578855/pexels-photo-7578855.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-      "autor": "Kindel Media",
-      "fuente": "https://www.pexels.com/photo/for-sale-sign-in-front-of-a-house-7578855/",
-      "licencia": "Pexels License"
-    },
-    {
-      "tema": "skyline / ciudad Buenos Aires",
-      "url": "https://images.pexels.com/photos/20985696/pexels-photo-20985696.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-      "autor": "Andres Idda Bianchi",
-      "fuente": "https://www.pexels.com/photo/skyscrapers-in-skyline-of-buenos-aires-argentina-20985696/",
-      "licencia": "Pexels License"
-    },
-    {
-      "tema": "manos con maqueta de edificio / inversion inmobiliaria",
-      "url": "https://images.pexels.com/photos/3831828/pexels-photo-3831828.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-      "autor": "Andrea Piacquadio",
-      "fuente": "https://www.pexels.com/photo/man-in-black-suit-holding-miniature-house-3831828/",
-      "licencia": "Pexels License"
-    },
-    {
-      "tema": "mudanza / cajas / nuevo hogar",
-      "url": "https://images.pexels.com/photos/4246045/pexels-photo-4246045.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-      "autor": "Ketut Subiyanto",
-      "fuente": "https://www.pexels.com/photo/diverse-couple-unpacking-cardboard-boxes-while-moving-in-new-home-4246045/",
-      "licencia": "Pexels License"
-    }
-  ],
-
-  "seguro-de-caucion-y-garantia-de-entrega-en-pozo": {
-    "url": "https://images.pexels.com/photos/8815915/pexels-photo-8815915.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Kampus Production / Pexels",
-    "credit_url": "https://www.pexels.com/photo/real-estate-agent-handing-house-keys-8815915/"
+ "hipotecas-divisibles-credito-para-comprar-en-pozo-20-anos": {
+  "url": "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg",
+  "credit": "Foto: Expect Best / Pexels",
+  "credit_url": ""
+ },
+ "renta-5-89-17-anos-recupero-donde-rinde-mas-comprar-pozo-para-alquilar-ranking-barrios": {
+  "url": "https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg",
+  "credit": "Foto: Pixabay / Pexels",
+  "credit_url": ""
+ },
+ "saavedra-parque-chas-agronomia-barrios-que-mas-subieron-2026-pozo": {
+  "url": "https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg",
+  "credit": "Foto: Binyamin Mellish / Pexels",
+  "credit_url": ""
+ },
+ "brecha-usado-vs-a-estrenar-record-37-conviene-entrar-en-pozo": {
+  "url": "https://images.pexels.com/photos/210617/pexels-photo-210617.jpeg",
+  "credit": "Foto: Pixabay / Pexels",
+  "credit_url": ""
+ },
+ "inocencia-fiscal-blanqueo-2026-comprar-departamento-en-pozo": {
+  "url": "https://images.pexels.com/photos/6863183/pexels-photo-6863183.jpeg",
+  "credit": "Foto: Nataliya Vaitkevich / Pexels",
+  "credit_url": ""
+ },
+ "construir-cuesta-1629-dolares-m2-que-significa-precio-pozo": {
+  "url": "https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg",
+  "credit": "Foto: Anamul Rezwan / Pexels",
+  "credit_url": ""
+ },
+ "dolar-planchado-reactivo-consultas-estabilidad-pozo-2026": {
+  "url": "https://images.pexels.com/photos/259027/pexels-photo-259027.jpeg",
+  "credit": "Foto: Pixabay / Pexels",
+  "credit_url": ""
+ },
+ "escrituras-suben-hipotecas-caen-37-junio-2026-que-significa-para-el-pozo": {
+  "url": "https://images.pexels.com/photos/210607/pexels-photo-210607.jpeg",
+  "credit": "Foto: Pixabay / Pexels",
+  "credit_url": ""
+ },
+ "nuevo-codigo-urbanistico-caba-alturas-pulmones-manzana-barrios": {
+  "url": "https://images.pexels.com/photos/323705/pexels-photo-323705.jpeg",
+  "credit": "Foto: Expect Best / Pexels",
+  "credit_url": ""
+ },
+ "desarrolladores-frenan-lanzamientos-todo-se-concentra-en-9-barrios-que-implica-para-el-que-compra-hoy": {
+  "url": "https://images.pexels.com/photos/1546168/pexels-photo-1546168.jpeg",
+  "credit": "Foto: David McBee / Pexels",
+  "credit_url": ""
+ },
+ "_assets": [
+  {
+   "tema": "obra en construccion / grua / edificio en pozo",
+   "url": "https://images.pexels.com/photos/2934280/pexels-photo-2934280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+   "autor": "Pepe Caspers",
+   "fuente": "https://www.pexels.com/photo/construction-crane-on-building-2934280/",
+   "licencia": "Pexels License"
   },
-  "reglamento-de-copropiedad-que-mirar-antes-de-comprar-en-pozo": {
-    "url": "https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Pixabay / Pexels",
-    "credit_url": "https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/"
+  {
+   "tema": "planos / blueprint / arquitectura",
+   "url": "https://images.pexels.com/photos/271667/pexels-photo-271667.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+   "autor": "Pixabay",
+   "fuente": "https://www.pexels.com/photo/house-floor-plan-271667/",
+   "licencia": "Pexels License (CC0)"
   },
-  "recepcion-de-obra-en-pozo-vicios-ocultos-y-como-reclamar": {
-    "url": "https://images.pexels.com/photos/2934280/pexels-photo-2934280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Pepe Caspers / Pexels",
-    "credit_url": "https://www.pexels.com/photo/construction-crane-on-building-2934280/"
+  {
+   "tema": "llaves de departamento / entrega",
+   "url": "https://images.pexels.com/photos/8815915/pexels-photo-8815915.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+   "autor": "Kampus Production",
+   "fuente": "https://www.pexels.com/photo/real-estate-agent-handing-house-keys-8815915/",
+   "licencia": "Pexels License"
   },
-  "como-verificar-un-fideicomiso-inmobiliario-antes-de-comprar-en-pozo": {
-    "url": "https://images.pexels.com/photos/5425649/pexels-photo-5425649.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Anna Tarazevich / Pexels",
-    "credit_url": "https://www.pexels.com/photo/close-up-photo-of-a-stamp-on-a-paper-5425649/"
+  {
+   "tema": "firma de contrato / documento legal",
+   "url": "https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+   "autor": "Pixabay",
+   "fuente": "https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/",
+   "licencia": "Pexels License (CC0)"
   },
-  "permiso-de-obra-y-planos-aprobados-como-verificar-en-pozo": {
-    "url": "https://images.pexels.com/photos/271667/pexels-photo-271667.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Pixabay / Pexels",
-    "credit_url": "https://www.pexels.com/photo/house-floor-plan-271667/"
+  {
+   "tema": "escribano / notario / sellos",
+   "url": "https://images.pexels.com/photos/5425649/pexels-photo-5425649.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+   "autor": "Anna Tarazevich",
+   "fuente": "https://www.pexels.com/photo/close-up-photo-of-a-stamp-on-a-paper-5425649/",
+   "licencia": "Pexels License"
   },
-  "cronograma-de-pagos-en-pozo-como-planificar-tu-flujo-de-fondos": {
-    "url": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Tima Miroshnichenko / Pexels",
-    "credit_url": "https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/"
+  {
+   "tema": "dinero / dolares / billetes",
+   "url": "https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+   "autor": "Kaboompics.com",
+   "fuente": "https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/",
+   "licencia": "Pexels License"
   },
-  "que-pasa-si-quiebra-la-desarrolladora-en-pozo-como-proteger-tu-inversion": {
-    "url": "https://images.pexels.com/photos/3831828/pexels-photo-3831828.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Andrea Piacquadio / Pexels",
-    "credit_url": "https://www.pexels.com/photo/man-in-black-suit-holding-miniature-house-3831828/"
+  {
+   "tema": "calculadora + finanzas / planilla",
+   "url": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+   "autor": "Tima Miroshnichenko",
+   "fuente": "https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/",
+   "licencia": "Pexels License"
   },
-  "iva-en-la-compra-de-un-departamento-en-pozo-cuando-aplica": {
-    "url": "https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Kaboompics.com / Pexels",
-    "credit_url": "https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/"
+  {
+   "tema": "fachada de edificio moderno / departamentos",
+   "url": "https://images.pexels.com/photos/16939462/pexels-photo-16939462.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+   "autor": "Juan Fam",
+   "fuente": "https://www.pexels.com/photo/facade-of-a-modern-apartment-building-16939462/",
+   "licencia": "Pexels License"
   },
-  "monotributista-comprando-en-pozo-que-mirar-impositivamente": {
-    "url": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Tima Miroshnichenko / Pexels",
-    "credit_url": "https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/"
+  {
+   "tema": "oficina o local comercial",
+   "url": "https://images.pexels.com/photos/8477444/pexels-photo-8477444.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+   "autor": "Gustavo Galeano Maz",
+   "fuente": "https://www.pexels.com/photo/an-empty-office-8477444/",
+   "licencia": "Pexels License"
   },
-  "comprar-en-pozo-estando-casado-bien-ganancial-vs-propio": {
-    "url": "https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Pixabay / Pexels",
-    "credit_url": "https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/"
+  {
+   "tema": "cartel en venta / real estate sign",
+   "url": "https://images.pexels.com/photos/7578855/pexels-photo-7578855.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+   "autor": "Kindel Media",
+   "fuente": "https://www.pexels.com/photo/for-sale-sign-in-front-of-a-house-7578855/",
+   "licencia": "Pexels License"
   },
-  "heredar-un-boleto-en-pozo-sucesion-de-una-unidad-en-construccion": {
-    "url": "https://images.pexels.com/photos/5425649/pexels-photo-5425649.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Anna Tarazevich / Pexels",
-    "credit_url": "https://www.pexels.com/photo/close-up-photo-of-a-stamp-on-a-paper-5425649/"
+  {
+   "tema": "skyline / ciudad Buenos Aires",
+   "url": "https://images.pexels.com/photos/20985696/pexels-photo-20985696.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+   "autor": "Andres Idda Bianchi",
+   "fuente": "https://www.pexels.com/photo/skyscrapers-in-skyline-of-buenos-aires-argentina-20985696/",
+   "licencia": "Pexels License"
   },
-  "entrega-demorada-en-pozo-que-podes-reclamar-y-como": {
-    "url": "https://images.pexels.com/photos/2934280/pexels-photo-2934280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Pepe Caspers / Pexels",
-    "credit_url": "https://www.pexels.com/photo/construction-crane-on-building-2934280/"
+  {
+   "tema": "manos con maqueta de edificio / inversion inmobiliaria",
+   "url": "https://images.pexels.com/photos/3831828/pexels-photo-3831828.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+   "autor": "Andrea Piacquadio",
+   "fuente": "https://www.pexels.com/photo/man-in-black-suit-holding-miniature-house-3831828/",
+   "licencia": "Pexels License"
   },
-  "oficinas-y-locales-en-pozo-como-invertir-distinto-al-residencial": {
-    "url": "https://images.pexels.com/photos/8477444/pexels-photo-8477444.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Gustavo Galeano Maz / Pexels",
-    "credit_url": "https://www.pexels.com/photo/an-empty-office-8477444/"
-  },
-  "como-vender-tu-unidad-en-pozo-antes-de-la-escritura": {
-    "url": "https://images.pexels.com/photos/7578855/pexels-photo-7578855.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Kindel Media / Pexels",
-    "credit_url": "https://www.pexels.com/photo/for-sale-sign-in-front-of-a-house-7578855/"
-  },
-  "cuanto-vale-tu-boleto-en-pozo-como-tasar-una-cesion": {
-    "url": "https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Kaboompics.com / Pexels",
-    "credit_url": "https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/"
-  },
-  "impuestos-al-vender-en-pozo-iti-y-ganancia-cedular": {
-    "url": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Tima Miroshnichenko / Pexels",
-    "credit_url": "https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/"
-  },
-  "no-podes-seguir-pagando-el-pozo-vender-ceder-o-rescindir": {
-    "url": "https://images.pexels.com/photos/7578855/pexels-photo-7578855.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Kindel Media / Pexels",
-    "credit_url": "https://www.pexels.com/photo/for-sale-sign-in-front-of-a-house-7578855/"
-  },
-  "vender-tu-pozo-a-un-inversor-vs-a-un-usuario-final": {
-    "url": "https://images.pexels.com/photos/3831828/pexels-photo-3831828.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Andrea Piacquadio / Pexels",
-    "credit_url": "https://www.pexels.com/photo/man-in-black-suit-holding-miniature-house-3831828/"
-  },
-  "ganancia-real-de-vender-en-pozo-antes-de-la-entrega": {
-    "url": "https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Kaboompics.com / Pexels",
-    "credit_url": "https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/"
-  },
-
-  "como-evaluar-una-desarrolladora-de-pozo-senales-de-confianza-y-red-flags": {
-    "url": "https://images.pexels.com/photos/8477444/pexels-photo-8477444.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Gustavo Galeano Maz / Pexels",
-    "credit_url": "https://www.pexels.com/photo/an-empty-office-8477444/"
-  },
-  "como-financiar-un-departamento-en-pozo-cuotas-ajustes-y-estrategias-para-no-ahogarte": {
-    "url": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Tima Miroshnichenko / Pexels",
-    "credit_url": "https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/"
-  },
-  "10-desarrolladoras-de-departamentos-en-pozo-con-proyectos-finalizados-en-argentina": {
-    "url": "https://images.pexels.com/photos/16939462/pexels-photo-16939462.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Juan Fam / Pexels",
-    "credit_url": "https://www.pexels.com/photo/facade-of-a-modern-apartment-building-16939462/"
-  },
-  "emprendimientos-en-pozo-en-buenos-aires-como-elegir-el-mejor-proyecto-y-no-equivocarte": {
-    "url": "https://images.pexels.com/photos/20985696/pexels-photo-20985696.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Andres Idda Bianchi / Pexels",
-    "credit_url": "https://www.pexels.com/photo/skyscrapers-in-skyline-of-buenos-aires-argentina-20985696/"
-  },
-  "como-comprar-un-departamento-en-pozo-paso-a-paso-de-la-reserva-a-la-escritura": {
-    "url": "https://images.pexels.com/photos/4246045/pexels-photo-4246045.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Ketut Subiyanto / Pexels",
-    "credit_url": "https://www.pexels.com/photo/diverse-couple-unpacking-cardboard-boxes-while-moving-in-new-home-4246045/"
-  },
-  "prehorizontalidad-y-ley-19724-la-proteccion-legal-al-comprar-en-pozo": {
-    "url": "https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Pixabay / Pexels",
-    "credit_url": "https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/"
-  },
-  "es-seguro-comprar-en-pozo-en-argentina-que-dicen-los-numeros-en-2026": {
-    "url": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Tima Miroshnichenko / Pexels",
-    "credit_url": "https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/"
-  },
-  "conviene-invertir-en-pozo-2026-roi-riesgos-y-como-decidir": {
-    "url": "https://images.pexels.com/photos/3831828/pexels-photo-3831828.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Andrea Piacquadio / Pexels",
-    "credit_url": "https://www.pexels.com/photo/man-in-black-suit-holding-miniature-house-3831828/"
-  },
-  "comprar-en-pozo-desde-el-exterior-guia-para-no-residentes": {
-    "url": "https://images.pexels.com/photos/20985696/pexels-photo-20985696.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Andres Idda Bianchi / Pexels",
-    "credit_url": "https://www.pexels.com/photo/skyscrapers-in-skyline-of-buenos-aires-argentina-20985696/"
-  },
-  "pozo-vs-plazo-fijo-dolar-y-cedears-donde-rinde-mas-tu-ahorro": {
-    "url": "https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Kaboompics.com / Pexels",
-    "credit_url": "https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/"
-  },
-  "financiacion-para-comprar-en-pozo-plan-credito-hipotecario-o-financiera": {
-    "url": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Tima Miroshnichenko / Pexels",
-    "credit_url": "https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/"
-  },
-  "opciones-de-financiacion-para-comprar-en-pozo": {
-    "url": "https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
-    "credit": "Foto: Kaboompics.com / Pexels",
-    "credit_url": "https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/"
-  },
-  "conviene-invertir-en-pozo-en-palermo": {"url":"https://images.pexels.com/photos/20985696/pexels-photo-20985696.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Andres Idda Bianchi en Pexels","credit_url":"https://www.pexels.com/photo/skyscrapers-in-skyline-of-buenos-aires-argentina-20985696/"},
-  "conviene-invertir-en-pozo-en-caballito": {"url":"https://images.pexels.com/photos/35707771/pexels-photo-35707771.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Mahmoud Zakariya en Pexels","credit_url":"https://www.pexels.com/photo/modern-apartment-complex-with-balconies-at-daytime-35707771/"},
-  "conviene-invertir-en-pozo-en-nunez": {"url":"https://images.pexels.com/photos/33244441/pexels-photo-33244441.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Jan van der Wolf en Pexels","credit_url":"https://www.pexels.com/photo/modern-urban-high-rise-architecture-against-blue-sky-33244441/"},
-  "conviene-invertir-en-pozo-en-villa-urquiza": {"url":"https://images.pexels.com/photos/2934280/pexels-photo-2934280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Pepe Caspers en Pexels","credit_url":"https://www.pexels.com/photo/construction-crane-on-building-2934280/"},
-  "conviene-invertir-en-pozo-en-belgrano": {"url":"https://images.pexels.com/photos/31792563/pexels-photo-31792563.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Titouan Jullien en Pexels","credit_url":"https://www.pexels.com/photo/modern-red-brick-urban-apartment-building-31792563/"},
-  "informe-de-dominio-e-inhibicion-antes-de-comprar-en-pozo": {"url":"https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Pixabay en Pexels","credit_url":"https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/"},
-  "fideicomiso-al-costo-vs-sociedad-anonima-en-pozo": {"url":"https://images.pexels.com/photos/5425649/pexels-photo-5425649.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Anna Tarazevich en Pexels","credit_url":"https://www.pexels.com/photo/close-up-photo-of-a-stamp-on-a-paper-5425649/"},
-  "comprar-en-pozo-para-vivir-o-para-invertir": {"url":"https://images.pexels.com/photos/8815915/pexels-photo-8815915.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Kampus Production en Pexels","credit_url":"https://www.pexels.com/photo/real-estate-agent-handing-house-keys-8815915/"},
-  "fideicomiso-al-costo-vs-llave-en-mano-departamentos-en-pozo": {"url":"https://images.pexels.com/photos/2934280/pexels-photo-2934280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Pepe Caspers / Pexels","credit_url":"https://www.pexels.com/photo/construction-crane-on-building-2934280/"},
-  "pozo-vs-credito-hipotecario-uva-2026": {"url":"https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Kaboompics.com / Pexels","credit_url":"https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/"},
-  "boleto-de-compraventa-en-pozo-que-firmas-y-como-protegerte": {"url":"https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Pixabay / Pexels","credit_url":"https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/"},
-  "desregulacion-inmobiliaria-gobierno-2026-inversor-pozo": {"url":"https://images.pexels.com/photos/8477444/pexels-photo-8477444.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Gustavo Galeano Maz / Pexels","credit_url":"https://www.pexels.com/photo/an-empty-office-8477444/"},
-  "rigi-inmobiliario-pozo-beneficios-riesgos-2026": {"url":"https://images.pexels.com/photos/3831828/pexels-photo-3831828.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Andrea Piacquadio / Pexels","credit_url":"https://www.pexels.com/photo/man-in-black-suit-holding-miniature-house-3831828/"},
-  "precio-cierre-m2-caba-abril-2026-inversor-pozo": {"url":"https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Tima Miroshnichenko / Pexels","credit_url":"https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/"},
-  "desarrollos-en-pozo-por-barrio": {"url":"https://images.pexels.com/photos/20985696/pexels-photo-20985696.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Andres Idda Bianchi / Pexels","credit_url":"https://www.pexels.com/photo/skyscrapers-in-skyline-of-buenos-aires-argentina-20985696/"},
-  "departamentos-en-pozo-en-caballito-mejores-proyectos-y-desarrolladoras-para-invertir-en-caba": {"url":"https://images.pexels.com/photos/16939462/pexels-photo-16939462.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Juan Fam / Pexels","credit_url":"https://www.pexels.com/photo/facade-of-a-modern-apartment-building-16939462/"},
-  "contrato-de-pozo-12-clausulas-clave-que-deberias-entender-antes-de-firmar": {"url":"https://images.pexels.com/photos/5425649/pexels-photo-5425649.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Anna Tarazevich / Pexels","credit_url":"https://www.pexels.com/photo/close-up-photo-of-a-stamp-on-a-paper-5425649/"},
-  "riesgos-de-comprar-en-pozo-9-riesgos-reales-y-como-bajarlos-sin-humo": {"url":"https://images.pexels.com/photos/2934280/pexels-photo-2934280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Pepe Caspers / Pexels","credit_url":"https://www.pexels.com/photo/construction-crane-on-building-2934280/"},
-  "etapas-de-un-proyecto-en-pozo-desde-el-pozo-hasta-la-entrega-que-mirar-en-cada-fase": {"url":"https://images.pexels.com/photos/271667/pexels-photo-271667.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Pixabay / Pexels","credit_url":"https://www.pexels.com/photo/house-floor-plan-271667/"},
-  "dolar-construccion-y-pozo-como-afectan-al-precio-final-y-que-mirar-en-el-ajuste": {"url":"https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Kaboompics.com / Pexels","credit_url":"https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/"},
-  "tendencias-en-departamentos-en-pozo-tipologias-amenities-y-que-se-vende-mas-facil": {"url":"https://images.pexels.com/photos/16939462/pexels-photo-16939462.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Juan Fam / Pexels","credit_url":"https://www.pexels.com/photo/facade-of-a-modern-apartment-building-16939462/"},
-  "checklist-para-visitar-una-obra-y-comparar-proyectos-en-pozo-sin-perderte-nada": {"url":"https://images.pexels.com/photos/271667/pexels-photo-271667.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto: Pixabay / Pexels","credit_url":"https://www.pexels.com/photo/house-floor-plan-271667/"},
-  "plantilla-para-calcular-rentabilidad-en-pozo-en-google-sheets-que-campos-usar": {"url":"https://images.pexels.com/photos/590045/pexels-photo-590045.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Lukas en Pexels","credit_url":"https://www.pexels.com/photo/590045/"},
-  "contrato-de-pozo-en-argentina-clausulas-clave-que-deberias-entender-antes-de-firmar": {"url":"https://images.pexels.com/photos/7841410/pexels-photo-7841410.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de RDNE Stock project en Pexels","credit_url":"https://www.pexels.com/photo/7841410/"},
-  "como-elegir-un-emprendimiento-en-pozo-guia-completa-para-reducir-riesgo": {"url":"https://images.pexels.com/photos/18078304/pexels-photo-18078304.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Ellie Burgin en Pexels","credit_url":"https://www.pexels.com/photo/18078304/"},
-  "estrategia-alquiler-en-pozo-que-tipologia-comprar-y-como-asegurar-demanda": {"url":"https://images.pexels.com/photos/8146330/pexels-photo-8146330.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Max Vakhtbovych en Pexels","credit_url":"https://www.pexels.com/photo/8146330/"},
-  "estrategia-reventa-en-pozo-cuando-entrar-cuando-salir-y-como-maximizar-ganancia": {"url":"https://images.pexels.com/photos/5831258/pexels-photo-5831258.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de AlphaTradeZone en Pexels","credit_url":"https://www.pexels.com/photo/5831258/"},
-  "cuanto-cuesta-comprar-en-pozo-costos-ocultos-y-como-armar-el-costo-total": {"url":"https://images.pexels.com/photos/11333721/pexels-photo-11333721.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Towfiqu barbhuiya en Pexels","credit_url":"https://www.pexels.com/photo/11333721/"},
-  "gba-norte-vs-gba-oeste-para-invertir-en-pozo-diferencias-reales-y-como-decidir": {"url":"https://images.pexels.com/photos/19190343/pexels-photo-19190343.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Jan van der Wolf en Pexels","credit_url":"https://www.pexels.com/photo/19190343/"},
-  "mejores-barrios-para-invertir-en-pozo-en-caba-como-elegir-zona-sin-equivocarte": {"url":"https://images.pexels.com/photos/28155412/pexels-photo-28155412.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Mariano Di Luch en Pexels","credit_url":"https://www.pexels.com/photo/28155412/"},
-  "8-desarrolladoras-de-departamentos-en-pozo-en-caba-con-proyectos-entregados": {"url":"https://images.pexels.com/photos/11631278/pexels-photo-11631278.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Brett Sayles en Pexels","credit_url":"https://www.pexels.com/photo/11631278/"},
-  "desarrolladoras-de-departamentos-en-pozo-como-evaluarlas-y-reducir-riesgos-al-invertir": {"url":"https://images.pexels.com/photos/33628380/pexels-photo-33628380.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Shox en Pexels","credit_url":"https://www.pexels.com/photo/33628380/"},
-  "invertir-en-pozo-que-es-un-departamento-en-pozo-y-que-significa-en-la-practica": {"url":"https://images.pexels.com/photos/11054658/pexels-photo-11054658.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Martin Magnemyr en Pexels","credit_url":"https://www.pexels.com/photo/11054658/"},
-  "comprar-en-pozo-en-caba-vs-usados": {"url":"https://images.pexels.com/photos/17274519/pexels-photo-17274519.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Joaquin Carfagna en Pexels","credit_url":"https://www.pexels.com/photo/17274519/"},
-  "invertir-en-pozo-cuanto-se-gana-y-como-calcular-la-rentabilidad-paso-a-paso": {"url":"https://images.pexels.com/photos/6801639/pexels-photo-6801639.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Anna Nekrashevich en Pexels","credit_url":"https://www.pexels.com/photo/6801639/"},
-  "comprar-departamento-en-pozo-en-argentina-guia-completa-para-invertir-seguro": {"url":"https://images.pexels.com/photos/5972189/pexels-photo-5972189.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Damian Zalazar en Pexels","credit_url":"https://www.pexels.com/photo/5972189/"},
-  "costos-e-impuestos-de-comprar-en-pozo-escritura-sellos-y-gastos": {"url":"https://images.pexels.com/photos/5425649/pexels-photo-5425649.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Anna Tarazevich en Pexels","credit_url":"https://www.pexels.com/photo/close-up-photo-of-a-stamp-on-a-paper-5425649/"},
-  "ajuste-por-cac-en-departamentos-en-pozo-como-funciona-y-como-protegerte": {"url":"https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Tima Miroshnichenko en Pexels","credit_url":"https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/"},
-  "como-declarar-una-inversion-en-pozo-bienes-personales-y-origen-de-fondos": {"url":"https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Pixabay en Pexels","credit_url":"https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/"},
-  "departamentos-en-pozo-en-gba-donde-y-como-invertir-norte-oeste-y-sur": {"url":"https://images.pexels.com/photos/16939462/pexels-photo-16939462.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Juan Fam en Pexels","credit_url":"https://www.pexels.com/photo/facade-of-a-modern-apartment-building-16939462/"},
-  "amenities-y-tipologias-que-mas-se-revenden-y-alquilan-en-pozo": {"url":"https://images.pexels.com/photos/35707771/pexels-photo-35707771.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Mahmoud Zakariya en Pexels","credit_url":"https://www.pexels.com/photo/modern-apartment-complex-with-balconies-at-daytime-35707771/"},
-  "precios-de-departamentos-en-pozo-por-barrio-en-caba-2026": {"url":"https://images.pexels.com/photos/20985696/pexels-photo-20985696.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Andres Idda Bianchi en Pexels","credit_url":"https://www.pexels.com/photo/skyscrapers-in-skyline-of-buenos-aires-argentina-20985696/"},
-  "anticipo-sena-y-reserva-en-pozo-cuanto-se-paga-al-inicio": {"url":"https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Kaboompics.com en Pexels","credit_url":"https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/"},
-  "cuotas-fijas-en-pesos-vs-ajuste-cac-en-pozo-que-conviene": {"url":"https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Tima Miroshnichenko en Pexels","credit_url":"https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/"},
-  "que-revisar-antes-de-comprar-en-pozo-checklist-due-diligence": {"url":"https://images.pexels.com/photos/271667/pexels-photo-271667.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Pixabay en Pexels","credit_url":"https://www.pexels.com/photo/house-floor-plan-271667/"},
-  "posesion-vs-escritura-en-pozo-que-firmas-y-los-riesgos-del-interin": {"url":"https://images.pexels.com/photos/8815915/pexels-photo-8815915.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Kampus Production en Pexels","credit_url":"https://www.pexels.com/photo/real-estate-agent-handing-house-keys-8815915/"},
-  "rescision-del-boleto-en-pozo-como-salir-y-cuanto-recuperas": {"url":"https://images.pexels.com/photos/7578855/pexels-photo-7578855.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Kindel Media en Pexels","credit_url":"https://www.pexels.com/photo/for-sale-sign-in-front-of-a-house-7578855/"},
-  "renta-temporaria-airbnb-en-pozo-regulacion-caba-2026-y-numeros": {"url":"https://images.pexels.com/photos/33244441/pexels-photo-33244441.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Jan van der Wolf en Pexels","credit_url":"https://www.pexels.com/photo/modern-urban-high-rise-architecture-against-blue-sky-33244441/"},
-  "cochera-y-baulera-en-pozo-conviene-comprar-o-inmovilizan-capital": {"url":"https://images.pexels.com/photos/3831828/pexels-photo-3831828.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Andrea Piacquadio en Pexels","credit_url":"https://www.pexels.com/photo/man-in-black-suit-holding-miniature-house-3831828/"},
-  "cesion-de-boleto-en-pozo-comprar-o-vender-antes-de-la-escritura": {"url":"https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Pixabay en Pexels","credit_url":"https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/"},
-  "expensas-en-pozo-como-estimarlas-antes-de-comprar-y-que-las-dispara": {"url":"https://images.pexels.com/photos/16939462/pexels-photo-16939462.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Juan Fam en Pexels","credit_url":"https://www.pexels.com/photo/facade-of-a-modern-apartment-building-16939462/"},
-  "escribano-en-pozo-que-hace-cuando-interviene-y-por-que-lo-necesitas": {"url":"https://images.pexels.com/photos/5425649/pexels-photo-5425649.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Anna Tarazevich en Pexels","credit_url":"https://www.pexels.com/photo/close-up-photo-of-a-stamp-on-a-paper-5425649/"},
-  "como-elegir-escribano-para-comprar-en-pozo": {"url":"https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Pixabay en Pexels","credit_url":"https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/"},
-  "comprar-en-pozo-en-sociedad-familia-o-socios-como-estructurarlo": {"url":"https://images.pexels.com/photos/3831828/pexels-photo-3831828.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Andrea Piacquadio en Pexels","credit_url":"https://www.pexels.com/photo/man-in-black-suit-holding-miniature-house-3831828/"},
-  "blanqueo-2026-y-compra-en-pozo-como-aplicar-fondos-exteriorizados": {"url":"https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Kaboompics.com en Pexels","credit_url":"https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/"},
-  "contador-para-inversores-en-pozo-que-te-resuelve": {"url":"https://images.pexels.com/photos/6863330/pexels-photo-6863330.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Nataliya Vaitkevich en Pexels","credit_url":"https://www.pexels.com/photo/person-filing-tax-documents-6863330/"},
-  "materiales-de-construccion-en-caba-donde-comprar-y-como-no-pagar-de-mas": {"url":"https://images.pexels.com/photos/10261153/pexels-photo-10261153.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Markus Winkler en Pexels","credit_url":"https://www.pexels.com/photo/stock-of-construction-equipment-on-a-rack-outside-of-a-building-in-a-construction-store-10261153/"},
-  "escribanias-para-comprar-en-pozo": {"url":"https://images.pexels.com/photos/32785310/pexels-photo-32785310.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Regan Dsouza en Pexels","credit_url":"https://www.pexels.com/photo/french-notary-sign-on-historic-building-32785310/"},
-  "contadores-para-inversores-en-pozo": {"url":"https://images.pexels.com/photos/8962521/pexels-photo-8962521.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Leeloo The First en Pexels","credit_url":"https://www.pexels.com/photo/smartphone-with-opened-calculator-lying-on-a-document-with-an-income-statement-8962521/"},
-  "indice-precios-pozo-caba-por-barrio": {"url":"https://images.pexels.com/photos/20985696/pexels-photo-20985696.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Andres Idda Bianchi en Pexels","credit_url":"https://www.pexels.com/photo/skyscrapers-in-skyline-of-buenos-aires-argentina-20985696/"},
-  "que-es-un-desarrollo-inmobiliario-y-como-invertir-en-pozo": {"url":"https://images.pexels.com/photos/2934280/pexels-photo-2934280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop","credit":"Foto de Pepe Caspers en Pexels","credit_url":"https://www.pexels.com/photo/construction-crane-on-building-2934280/"}
+  {
+   "tema": "mudanza / cajas / nuevo hogar",
+   "url": "https://images.pexels.com/photos/4246045/pexels-photo-4246045.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+   "autor": "Ketut Subiyanto",
+   "fuente": "https://www.pexels.com/photo/diverse-couple-unpacking-cardboard-boxes-while-moving-in-new-home-4246045/",
+   "licencia": "Pexels License"
+  }
+ ],
+ "seguro-de-caucion-y-garantia-de-entrega-en-pozo": {
+  "url": "https://images.pexels.com/photos/8815915/pexels-photo-8815915.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Kampus Production / Pexels",
+  "credit_url": "https://www.pexels.com/photo/real-estate-agent-handing-house-keys-8815915/"
+ },
+ "reglamento-de-copropiedad-que-mirar-antes-de-comprar-en-pozo": {
+  "url": "https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Pixabay / Pexels",
+  "credit_url": "https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/"
+ },
+ "recepcion-de-obra-en-pozo-vicios-ocultos-y-como-reclamar": {
+  "url": "https://images.pexels.com/photos/2934280/pexels-photo-2934280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Pepe Caspers / Pexels",
+  "credit_url": "https://www.pexels.com/photo/construction-crane-on-building-2934280/"
+ },
+ "como-verificar-un-fideicomiso-inmobiliario-antes-de-comprar-en-pozo": {
+  "url": "https://images.pexels.com/photos/5425649/pexels-photo-5425649.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Anna Tarazevich / Pexels",
+  "credit_url": "https://www.pexels.com/photo/close-up-photo-of-a-stamp-on-a-paper-5425649/"
+ },
+ "permiso-de-obra-y-planos-aprobados-como-verificar-en-pozo": {
+  "url": "https://images.pexels.com/photos/271667/pexels-photo-271667.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Pixabay / Pexels",
+  "credit_url": "https://www.pexels.com/photo/house-floor-plan-271667/"
+ },
+ "cronograma-de-pagos-en-pozo-como-planificar-tu-flujo-de-fondos": {
+  "url": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Tima Miroshnichenko / Pexels",
+  "credit_url": "https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/"
+ },
+ "que-pasa-si-quiebra-la-desarrolladora-en-pozo-como-proteger-tu-inversion": {
+  "url": "https://images.pexels.com/photos/3831828/pexels-photo-3831828.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Andrea Piacquadio / Pexels",
+  "credit_url": "https://www.pexels.com/photo/man-in-black-suit-holding-miniature-house-3831828/"
+ },
+ "iva-en-la-compra-de-un-departamento-en-pozo-cuando-aplica": {
+  "url": "https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Kaboompics.com / Pexels",
+  "credit_url": "https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/"
+ },
+ "monotributista-comprando-en-pozo-que-mirar-impositivamente": {
+  "url": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Tima Miroshnichenko / Pexels",
+  "credit_url": "https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/"
+ },
+ "comprar-en-pozo-estando-casado-bien-ganancial-vs-propio": {
+  "url": "https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Pixabay / Pexels",
+  "credit_url": "https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/"
+ },
+ "heredar-un-boleto-en-pozo-sucesion-de-una-unidad-en-construccion": {
+  "url": "https://images.pexels.com/photos/5425649/pexels-photo-5425649.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Anna Tarazevich / Pexels",
+  "credit_url": "https://www.pexels.com/photo/close-up-photo-of-a-stamp-on-a-paper-5425649/"
+ },
+ "entrega-demorada-en-pozo-que-podes-reclamar-y-como": {
+  "url": "https://images.pexels.com/photos/2934280/pexels-photo-2934280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Pepe Caspers / Pexels",
+  "credit_url": "https://www.pexels.com/photo/construction-crane-on-building-2934280/"
+ },
+ "oficinas-y-locales-en-pozo-como-invertir-distinto-al-residencial": {
+  "url": "https://images.pexels.com/photos/8477444/pexels-photo-8477444.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Gustavo Galeano Maz / Pexels",
+  "credit_url": "https://www.pexels.com/photo/an-empty-office-8477444/"
+ },
+ "como-vender-tu-unidad-en-pozo-antes-de-la-escritura": {
+  "url": "https://images.pexels.com/photos/7578855/pexels-photo-7578855.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Kindel Media / Pexels",
+  "credit_url": "https://www.pexels.com/photo/for-sale-sign-in-front-of-a-house-7578855/"
+ },
+ "cuanto-vale-tu-boleto-en-pozo-como-tasar-una-cesion": {
+  "url": "https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Kaboompics.com / Pexels",
+  "credit_url": "https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/"
+ },
+ "impuestos-al-vender-en-pozo-iti-y-ganancia-cedular": {
+  "url": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Tima Miroshnichenko / Pexels",
+  "credit_url": "https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/"
+ },
+ "no-podes-seguir-pagando-el-pozo-vender-ceder-o-rescindir": {
+  "url": "https://images.pexels.com/photos/7578855/pexels-photo-7578855.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Kindel Media / Pexels",
+  "credit_url": "https://www.pexels.com/photo/for-sale-sign-in-front-of-a-house-7578855/"
+ },
+ "vender-tu-pozo-a-un-inversor-vs-a-un-usuario-final": {
+  "url": "https://images.pexels.com/photos/3831828/pexels-photo-3831828.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Andrea Piacquadio / Pexels",
+  "credit_url": "https://www.pexels.com/photo/man-in-black-suit-holding-miniature-house-3831828/"
+ },
+ "ganancia-real-de-vender-en-pozo-antes-de-la-entrega": {
+  "url": "https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Kaboompics.com / Pexels",
+  "credit_url": "https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/"
+ },
+ "como-evaluar-una-desarrolladora-de-pozo-senales-de-confianza-y-red-flags": {
+  "url": "/guias/como-evaluar-una-desarrolladora-de-pozo-senales-de-confianza-y-red-flags.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "como-financiar-un-departamento-en-pozo-cuotas-ajustes-y-estrategias-para-no-ahogarte": {
+  "url": "/guias/como-financiar-un-departamento-en-pozo-cuotas-ajustes-y-estrategias-para-no-ahogarte.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "10-desarrolladoras-de-departamentos-en-pozo-con-proyectos-finalizados-en-argentina": {
+  "url": "/guias/10-desarrolladoras-de-departamentos-en-pozo-con-proyectos-finalizados-en-argentina.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "emprendimientos-en-pozo-en-buenos-aires-como-elegir-el-mejor-proyecto-y-no-equivocarte": {
+  "url": "/guias/emprendimientos-en-pozo-en-buenos-aires-como-elegir-el-mejor-proyecto-y-no-equivocarte.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "como-comprar-un-departamento-en-pozo-paso-a-paso-de-la-reserva-a-la-escritura": {
+  "url": "https://images.pexels.com/photos/4246045/pexels-photo-4246045.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Ketut Subiyanto / Pexels",
+  "credit_url": "https://www.pexels.com/photo/diverse-couple-unpacking-cardboard-boxes-while-moving-in-new-home-4246045/"
+ },
+ "prehorizontalidad-y-ley-19724-la-proteccion-legal-al-comprar-en-pozo": {
+  "url": "/guias/prehorizontalidad-y-ley-19724-la-proteccion-legal-al-comprar-en-pozo.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "es-seguro-comprar-en-pozo-en-argentina-que-dicen-los-numeros-en-2026": {
+  "url": "/guias/es-seguro-comprar-en-pozo-en-argentina-que-dicen-los-numeros-en-2026.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "conviene-invertir-en-pozo-2026-roi-riesgos-y-como-decidir": {
+  "url": "/guias/conviene-invertir-en-pozo-2026-roi-riesgos-y-como-decidir.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "comprar-en-pozo-desde-el-exterior-guia-para-no-residentes": {
+  "url": "/guias/comprar-en-pozo-desde-el-exterior-guia-para-no-residentes.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "pozo-vs-plazo-fijo-dolar-y-cedears-donde-rinde-mas-tu-ahorro": {
+  "url": "/guias/pozo-vs-plazo-fijo-dolar-y-cedears-donde-rinde-mas-tu-ahorro.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "financiacion-para-comprar-en-pozo-plan-credito-hipotecario-o-financiera": {
+  "url": "/guias/financiacion-para-comprar-en-pozo-plan-credito-hipotecario-o-financiera.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "opciones-de-financiacion-para-comprar-en-pozo": {
+  "url": "/guias/opciones-de-financiacion-para-comprar-en-pozo.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "conviene-invertir-en-pozo-en-palermo": {
+  "url": "https://images.pexels.com/photos/20985696/pexels-photo-20985696.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Andres Idda Bianchi en Pexels",
+  "credit_url": "https://www.pexels.com/photo/skyscrapers-in-skyline-of-buenos-aires-argentina-20985696/"
+ },
+ "conviene-invertir-en-pozo-en-caballito": {
+  "url": "https://images.pexels.com/photos/35707771/pexels-photo-35707771.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Mahmoud Zakariya en Pexels",
+  "credit_url": "https://www.pexels.com/photo/modern-apartment-complex-with-balconies-at-daytime-35707771/"
+ },
+ "conviene-invertir-en-pozo-en-nunez": {
+  "url": "https://images.pexels.com/photos/33244441/pexels-photo-33244441.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Jan van der Wolf en Pexels",
+  "credit_url": "https://www.pexels.com/photo/modern-urban-high-rise-architecture-against-blue-sky-33244441/"
+ },
+ "conviene-invertir-en-pozo-en-villa-urquiza": {
+  "url": "https://images.pexels.com/photos/2934280/pexels-photo-2934280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Pepe Caspers en Pexels",
+  "credit_url": "https://www.pexels.com/photo/construction-crane-on-building-2934280/"
+ },
+ "conviene-invertir-en-pozo-en-belgrano": {
+  "url": "https://images.pexels.com/photos/31792563/pexels-photo-31792563.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Titouan Jullien en Pexels",
+  "credit_url": "https://www.pexels.com/photo/modern-red-brick-urban-apartment-building-31792563/"
+ },
+ "informe-de-dominio-e-inhibicion-antes-de-comprar-en-pozo": {
+  "url": "https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Pixabay en Pexels",
+  "credit_url": "https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/"
+ },
+ "fideicomiso-al-costo-vs-sociedad-anonima-en-pozo": {
+  "url": "https://images.pexels.com/photos/5425649/pexels-photo-5425649.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Anna Tarazevich en Pexels",
+  "credit_url": "https://www.pexels.com/photo/close-up-photo-of-a-stamp-on-a-paper-5425649/"
+ },
+ "comprar-en-pozo-para-vivir-o-para-invertir": {
+  "url": "https://images.pexels.com/photos/8815915/pexels-photo-8815915.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Kampus Production en Pexels",
+  "credit_url": "https://www.pexels.com/photo/real-estate-agent-handing-house-keys-8815915/"
+ },
+ "fideicomiso-al-costo-vs-llave-en-mano-departamentos-en-pozo": {
+  "url": "https://images.pexels.com/photos/2934280/pexels-photo-2934280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Pepe Caspers / Pexels",
+  "credit_url": "https://www.pexels.com/photo/construction-crane-on-building-2934280/"
+ },
+ "pozo-vs-credito-hipotecario-uva-2026": {
+  "url": "https://images.pexels.com/photos/4386469/pexels-photo-4386469.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Kaboompics.com / Pexels",
+  "credit_url": "https://www.pexels.com/photo/stack-of-dollar-cash-bills-4386469/"
+ },
+ "boleto-de-compraventa-en-pozo-que-firmas-y-como-protegerte": {
+  "url": "https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Pixabay / Pexels",
+  "credit_url": "https://www.pexels.com/photo/person-signing-in-documentation-paper-48148/"
+ },
+ "desregulacion-inmobiliaria-gobierno-2026-inversor-pozo": {
+  "url": "https://images.pexels.com/photos/8477444/pexels-photo-8477444.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Gustavo Galeano Maz / Pexels",
+  "credit_url": "https://www.pexels.com/photo/an-empty-office-8477444/"
+ },
+ "rigi-inmobiliario-pozo-beneficios-riesgos-2026": {
+  "url": "https://images.pexels.com/photos/3831828/pexels-photo-3831828.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Andrea Piacquadio / Pexels",
+  "credit_url": "https://www.pexels.com/photo/man-in-black-suit-holding-miniature-house-3831828/"
+ },
+ "precio-cierre-m2-caba-abril-2026-inversor-pozo": {
+  "url": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Tima Miroshnichenko / Pexels",
+  "credit_url": "https://www.pexels.com/photo/cash-money-and-a-calculator-on-white-paper-printout-6694916/"
+ },
+ "desarrollos-en-pozo-por-barrio": {
+  "url": "https://images.pexels.com/photos/20985696/pexels-photo-20985696.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Andres Idda Bianchi / Pexels",
+  "credit_url": "https://www.pexels.com/photo/skyscrapers-in-skyline-of-buenos-aires-argentina-20985696/"
+ },
+ "departamentos-en-pozo-en-caballito-mejores-proyectos-y-desarrolladoras-para-invertir-en-caba": {
+  "url": "https://images.pexels.com/photos/16939462/pexels-photo-16939462.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Juan Fam / Pexels",
+  "credit_url": "https://www.pexels.com/photo/facade-of-a-modern-apartment-building-16939462/"
+ },
+ "contrato-de-pozo-12-clausulas-clave-que-deberias-entender-antes-de-firmar": {
+  "url": "https://images.pexels.com/photos/5425649/pexels-photo-5425649.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Anna Tarazevich / Pexels",
+  "credit_url": "https://www.pexels.com/photo/close-up-photo-of-a-stamp-on-a-paper-5425649/"
+ },
+ "riesgos-de-comprar-en-pozo-9-riesgos-reales-y-como-bajarlos-sin-humo": {
+  "url": "/guias/riesgos-de-comprar-en-pozo-9-riesgos-reales-y-como-bajarlos-sin-humo.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "etapas-de-un-proyecto-en-pozo-desde-el-pozo-hasta-la-entrega-que-mirar-en-cada-fase": {
+  "url": "https://images.pexels.com/photos/271667/pexels-photo-271667.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto: Pixabay / Pexels",
+  "credit_url": "https://www.pexels.com/photo/house-floor-plan-271667/"
+ },
+ "dolar-construccion-y-pozo-como-afectan-al-precio-final-y-que-mirar-en-el-ajuste": {
+  "url": "/guias/dolar-construccion-y-pozo-como-afectan-al-precio-final-y-que-mirar-en-el-ajuste.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "tendencias-en-departamentos-en-pozo-tipologias-amenities-y-que-se-vende-mas-facil": {
+  "url": "/guias/tendencias-en-departamentos-en-pozo-tipologias-amenities-y-que-se-vende-mas-facil.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "checklist-para-visitar-una-obra-y-comparar-proyectos-en-pozo-sin-perderte-nada": {
+  "url": "/guias/checklist-para-visitar-una-obra-y-comparar-proyectos-en-pozo-sin-perderte-nada.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "plantilla-para-calcular-rentabilidad-en-pozo-en-google-sheets-que-campos-usar": {
+  "url": "https://images.pexels.com/photos/590045/pexels-photo-590045.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Lukas en Pexels",
+  "credit_url": "https://www.pexels.com/photo/590045/"
+ },
+ "contrato-de-pozo-en-argentina-clausulas-clave-que-deberias-entender-antes-de-firmar": {
+  "url": "https://images.pexels.com/photos/7841410/pexels-photo-7841410.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de RDNE Stock project en Pexels",
+  "credit_url": "https://www.pexels.com/photo/7841410/"
+ },
+ "como-elegir-un-emprendimiento-en-pozo-guia-completa-para-reducir-riesgo": {
+  "url": "https://images.pexels.com/photos/18078304/pexels-photo-18078304.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Ellie Burgin en Pexels",
+  "credit_url": "https://www.pexels.com/photo/18078304/"
+ },
+ "estrategia-alquiler-en-pozo-que-tipologia-comprar-y-como-asegurar-demanda": {
+  "url": "https://images.pexels.com/photos/8146330/pexels-photo-8146330.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Max Vakhtbovych en Pexels",
+  "credit_url": "https://www.pexels.com/photo/8146330/"
+ },
+ "estrategia-reventa-en-pozo-cuando-entrar-cuando-salir-y-como-maximizar-ganancia": {
+  "url": "https://images.pexels.com/photos/5831258/pexels-photo-5831258.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de AlphaTradeZone en Pexels",
+  "credit_url": "https://www.pexels.com/photo/5831258/"
+ },
+ "cuanto-cuesta-comprar-en-pozo-costos-ocultos-y-como-armar-el-costo-total": {
+  "url": "https://images.pexels.com/photos/11333721/pexels-photo-11333721.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Towfiqu barbhuiya en Pexels",
+  "credit_url": "https://www.pexels.com/photo/11333721/"
+ },
+ "gba-norte-vs-gba-oeste-para-invertir-en-pozo-diferencias-reales-y-como-decidir": {
+  "url": "https://images.pexels.com/photos/19190343/pexels-photo-19190343.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Jan van der Wolf en Pexels",
+  "credit_url": "https://www.pexels.com/photo/19190343/"
+ },
+ "mejores-barrios-para-invertir-en-pozo-en-caba-como-elegir-zona-sin-equivocarte": {
+  "url": "https://images.pexels.com/photos/28155412/pexels-photo-28155412.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Mariano Di Luch en Pexels",
+  "credit_url": "https://www.pexels.com/photo/28155412/"
+ },
+ "8-desarrolladoras-de-departamentos-en-pozo-en-caba-con-proyectos-entregados": {
+  "url": "https://images.pexels.com/photos/11631278/pexels-photo-11631278.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Brett Sayles en Pexels",
+  "credit_url": "https://www.pexels.com/photo/11631278/"
+ },
+ "desarrolladoras-de-departamentos-en-pozo-como-evaluarlas-y-reducir-riesgos-al-invertir": {
+  "url": "https://images.pexels.com/photos/33628380/pexels-photo-33628380.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Shox en Pexels",
+  "credit_url": "https://www.pexels.com/photo/33628380/"
+ },
+ "invertir-en-pozo-que-es-un-departamento-en-pozo-y-que-significa-en-la-practica": {
+  "url": "https://images.pexels.com/photos/11054658/pexels-photo-11054658.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Martin Magnemyr en Pexels",
+  "credit_url": "https://www.pexels.com/photo/11054658/"
+ },
+ "comprar-en-pozo-en-caba-vs-usados": {
+  "url": "https://images.pexels.com/photos/17274519/pexels-photo-17274519.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Joaquin Carfagna en Pexels",
+  "credit_url": "https://www.pexels.com/photo/17274519/"
+ },
+ "invertir-en-pozo-cuanto-se-gana-y-como-calcular-la-rentabilidad-paso-a-paso": {
+  "url": "https://images.pexels.com/photos/6801639/pexels-photo-6801639.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Anna Nekrashevich en Pexels",
+  "credit_url": "https://www.pexels.com/photo/6801639/"
+ },
+ "comprar-departamento-en-pozo-en-argentina-guia-completa-para-invertir-seguro": {
+  "url": "https://images.pexels.com/photos/5972189/pexels-photo-5972189.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Damian Zalazar en Pexels",
+  "credit_url": "https://www.pexels.com/photo/5972189/"
+ },
+ "costos-e-impuestos-de-comprar-en-pozo-escritura-sellos-y-gastos": {
+  "url": "/guias/costos-e-impuestos-de-comprar-en-pozo-escritura-sellos-y-gastos.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "ajuste-por-cac-en-departamentos-en-pozo-como-funciona-y-como-protegerte": {
+  "url": "/guias/ajuste-por-cac-en-departamentos-en-pozo-como-funciona-y-como-protegerte.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "como-declarar-una-inversion-en-pozo-bienes-personales-y-origen-de-fondos": {
+  "url": "/guias/como-declarar-una-inversion-en-pozo-bienes-personales-y-origen-de-fondos.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "departamentos-en-pozo-en-gba-donde-y-como-invertir-norte-oeste-y-sur": {
+  "url": "/guias/departamentos-en-pozo-en-gba-donde-y-como-invertir-norte-oeste-y-sur.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "amenities-y-tipologias-que-mas-se-revenden-y-alquilan-en-pozo": {
+  "url": "https://images.pexels.com/photos/35707771/pexels-photo-35707771.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Mahmoud Zakariya en Pexels",
+  "credit_url": "https://www.pexels.com/photo/modern-apartment-complex-with-balconies-at-daytime-35707771/"
+ },
+ "precios-de-departamentos-en-pozo-por-barrio-en-caba-2026": {
+  "url": "/guias/precios-de-departamentos-en-pozo-por-barrio-en-caba-2026.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "anticipo-sena-y-reserva-en-pozo-cuanto-se-paga-al-inicio": {
+  "url": "/guias/anticipo-sena-y-reserva-en-pozo-cuanto-se-paga-al-inicio.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "cuotas-fijas-en-pesos-vs-ajuste-cac-en-pozo-que-conviene": {
+  "url": "/guias/cuotas-fijas-en-pesos-vs-ajuste-cac-en-pozo-que-conviene.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "que-revisar-antes-de-comprar-en-pozo-checklist-due-diligence": {
+  "url": "/guias/que-revisar-antes-de-comprar-en-pozo-checklist-due-diligence.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "posesion-vs-escritura-en-pozo-que-firmas-y-los-riesgos-del-interin": {
+  "url": "https://images.pexels.com/photos/8815915/pexels-photo-8815915.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Kampus Production en Pexels",
+  "credit_url": "https://www.pexels.com/photo/real-estate-agent-handing-house-keys-8815915/"
+ },
+ "rescision-del-boleto-en-pozo-como-salir-y-cuanto-recuperas": {
+  "url": "https://images.pexels.com/photos/7578855/pexels-photo-7578855.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Kindel Media en Pexels",
+  "credit_url": "https://www.pexels.com/photo/for-sale-sign-in-front-of-a-house-7578855/"
+ },
+ "renta-temporaria-airbnb-en-pozo-regulacion-caba-2026-y-numeros": {
+  "url": "https://images.pexels.com/photos/33244441/pexels-photo-33244441.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Jan van der Wolf en Pexels",
+  "credit_url": "https://www.pexels.com/photo/modern-urban-high-rise-architecture-against-blue-sky-33244441/"
+ },
+ "cochera-y-baulera-en-pozo-conviene-comprar-o-inmovilizan-capital": {
+  "url": "/guias/cochera-y-baulera-en-pozo-conviene-comprar-o-inmovilizan-capital.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "cesion-de-boleto-en-pozo-comprar-o-vender-antes-de-la-escritura": {
+  "url": "/guias/cesion-de-boleto-en-pozo-comprar-o-vender-antes-de-la-escritura.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "expensas-en-pozo-como-estimarlas-antes-de-comprar-y-que-las-dispara": {
+  "url": "/guias/expensas-en-pozo-como-estimarlas-antes-de-comprar-y-que-las-dispara.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "escribano-en-pozo-que-hace-cuando-interviene-y-por-que-lo-necesitas": {
+  "url": "/guias/escribano-en-pozo-que-hace-cuando-interviene-y-por-que-lo-necesitas.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "como-elegir-escribano-para-comprar-en-pozo": {
+  "url": "/guias/como-elegir-escribano-para-comprar-en-pozo.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "comprar-en-pozo-en-sociedad-familia-o-socios-como-estructurarlo": {
+  "url": "/guias/comprar-en-pozo-en-sociedad-familia-o-socios-como-estructurarlo.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "blanqueo-2026-y-compra-en-pozo-como-aplicar-fondos-exteriorizados": {
+  "url": "/guias/blanqueo-2026-y-compra-en-pozo-como-aplicar-fondos-exteriorizados.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "contador-para-inversores-en-pozo-que-te-resuelve": {
+  "url": "https://images.pexels.com/photos/6863330/pexels-photo-6863330.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Nataliya Vaitkevich en Pexels",
+  "credit_url": "https://www.pexels.com/photo/person-filing-tax-documents-6863330/"
+ },
+ "materiales-de-construccion-en-caba-donde-comprar-y-como-no-pagar-de-mas": {
+  "url": "https://images.pexels.com/photos/10261153/pexels-photo-10261153.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Markus Winkler en Pexels",
+  "credit_url": "https://www.pexels.com/photo/stock-of-construction-equipment-on-a-rack-outside-of-a-building-in-a-construction-store-10261153/"
+ },
+ "escribanias-para-comprar-en-pozo": {
+  "url": "https://images.pexels.com/photos/32785310/pexels-photo-32785310.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Regan Dsouza en Pexels",
+  "credit_url": "https://www.pexels.com/photo/french-notary-sign-on-historic-building-32785310/"
+ },
+ "contadores-para-inversores-en-pozo": {
+  "url": "https://images.pexels.com/photos/8962521/pexels-photo-8962521.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop",
+  "credit": "Foto de Leeloo The First en Pexels",
+  "credit_url": "https://www.pexels.com/photo/smartphone-with-opened-calculator-lying-on-a-document-with-an-income-statement-8962521/"
+ },
+ "indice-precios-pozo-caba-por-barrio": {
+  "url": "/guias/indice-precios-pozo-caba-por-barrio.webp",
+  "credit": "",
+  "credit_url": ""
+ },
+ "que-es-un-desarrollo-inmobiliario-y-como-invertir-en-pozo": {
+  "url": "/guias/que-es-un-desarrollo-inmobiliario-y-como-invertir-en-pozo.webp",
+  "credit": "",
+  "credit_url": ""
+ }
 }

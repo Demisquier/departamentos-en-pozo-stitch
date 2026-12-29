@@ -4,7 +4,7 @@ import { getAllPages, getPosts, getDesarrollos, getCategories, getDesarrolladora
 import { SITE as BASE } from "../lib/constants";
 import { ZONA_INMO_LABEL, BARRIO_CATALOGO, matchBarrioCatalogo } from "../lib/barrios";
 import { mapDesarrollos } from "../lib/catalogo";
-import { devIndexable } from "../lib/indexabilidad";
+import { devIndexable, INDEXAR_POR_DEMANDA } from "../lib/indexabilidad";
 import { proyectosUY, CIUDADES } from "../lib/uruguay";
 import UY from "../data/uruguay.json";
 
@@ -106,7 +106,7 @@ async function seccion(id) {
       for (const { x, min } of cands) {
         if (vistos.has(x.slug)) continue;
         const n = (x.proyectosSlug || []).filter((s) => pub.has(s)).length;
-        if (n < min) continue;
+        if (n < min && !(INDEXAR_POR_DEMANDA.inmobiliarias.has(x.slug) && n > 0)) continue;
         vistos.add(x.slug);
         out.push(e(`/inmobiliaria/${x.slug}/`, ultimo(x.proyectosSlug)));
       }

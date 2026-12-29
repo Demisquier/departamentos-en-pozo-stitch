@@ -5,7 +5,7 @@
 // nombre proyectos, y el LLM NO gasta tokens enumerándolos (las cards salen del catálogo).
 // Cuando la consulta menciona un barrio, inyecta DATOS DE MERCADO (precio/m² y desde
 // mediana) para que Valentina responda con datos reales = más confianza y conversión.
-// Sin OPENAI_API_KEY: 200 { needsKey:true } (degrada, no rompe). Errores → 200 { error:true }.
+// Sin OPENAI_API_KEY u OpenAI caído: 200 con tarjetas del prefiltro determinístico (plan B, no rompe).
 import { hasKey, loadCatalogo, prefiltrarHits, lineaProyecto, cardFrom, dedupeBySlug, openaiChat, detectBarrio, statsBarrio, parseBudget, filtroDuro } from "../../../lib/ia";
 import { guardarAlertaServer } from "../../../lib/alertaServer";
 import { landingDeBarrio, BARRIO_CATALOGO } from "../../../lib/barrios";
@@ -44,14 +44,32 @@ export async function POST(req) {
   const messages = (Array.isArray(body?.messages) ? body.messages : []).slice(-20).map((m) => ({ role: m?.role === "assistant" ? "assistant" : "user", content: String(m?.content || "").slice(0, 2000) }));
   const proyecto = (body?.proyecto || "").toString().slice(0, 120);
 
-  if (!hasKey()) {
+  const lastUserMsg = [...messages].reverse().find((m) => m?.role === "user" && m.content.trim());
+  if (!lastUserMsg && !proyecto) {
+    return Response.json({ reply: "¿Qué estás buscando? Contame barrio, ambientes o presupuesto y te muestro opciones.", sugeridos: [], verMas: CATALOGO_URL });
+  }
+
+  // Plan B sin IA (falta OPENAI_API_KEY o falla OpenAI): igual devolvemos tarjetas del catálogo
+  // con el prefiltro determinístico, así el usuario nunca se queda sin resultados.
+  async function respuestaSinIA(motivo) {
+    let sugeridos = [], verMas = CATALOGO_URL;
+    try {
+      const q = ((lastUserMsg?.content || "") + " " + proyecto).trim();
+      const catalogo = await loadCatalogo();
+      const { hit, hits } = prefiltrarHits(catalogo, q, 15);
+      if (hit) sugeridos = dedupeBySlug(filtroDuro(hits, q, catalogo)).slice(0, 8).map(cardFrom);
+      if (q) verMas = SITE + "/buscar/#q=" + encodeURIComponent(q).slice(0, 300);
+    } catch {}
     return Response.json({
-      needsKey: true,
-      reply: "El asesor con IA todavía no está activo. Mientras tanto, escribinos y un asesor humano te contacta.",
-      sugeridos: [],
-      verMas: CATALOGO_URL,
+      ...(motivo === "sin-key" ? { needsKey: true } : { error: true }),
+      reply: sugeridos.length
+        ? "Te dejo abajo los proyectos que mejor encajan con lo que me contaste. Si querés precio, cuota y disponibilidad actualizados, dejame tu nombre y WhatsApp y te los pasan sin costo."
+        : "Ahora no pude procesar bien tu consulta. Probá contarme barrio y presupuesto, o dejame tu WhatsApp y un asesor te contacta.",
+      sugeridos, verMas,
     });
   }
+
+  if (!hasKey()) return respuestaSinIA("sin-key");
 
   try {
     const lastUser = [...messages].reverse().find((m) => m?.role === "user");
@@ -107,16 +125,17 @@ export async function POST(req) {
         .map((m) => ({ role: m.role, content: String(m.content).slice(0, 1500) })),
     ];
 
-    const reply = (await openaiChat(chat, { temperature: 0.4 })) ||
-      "Disculpá, no pude generar una respuesta. ¿Querés dejarme tu WhatsApp y te contacta un asesor?";
+    let reply = null;
+    try { reply = await openaiChat(chat, { temperature: 0.4 }); } catch { reply = null; }
+    if (!reply) {
+      // OpenAI caído / timeout: respuesta corta + tarjetas igual (no perdemos la sesión).
+      reply = sugeridos.length
+        ? "Te dejo abajo los proyectos que mejor encajan. Si querés precio, cuota y disponibilidad actualizados, dejame tu nombre y WhatsApp y te los pasan sin costo."
+        : "Disculpá, no pude generar una respuesta. ¿Querés dejarme tu WhatsApp y te contacta un asesor?";
+    }
 
     return Response.json({ reply, sugeridos, verMas, alerta });
   } catch {
-    return Response.json({
-      error: true,
-      reply: "Disculpá, tuve un problema para procesar tu consulta. Probá de nuevo en un momento o dejanos tu WhatsApp y te contactamos.",
-      sugeridos: [],
-      verMas: CATALOGO_URL,
-    });
+    return respuestaSinIA("error");
   }
 }

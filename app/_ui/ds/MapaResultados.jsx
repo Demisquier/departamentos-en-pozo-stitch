@@ -7,8 +7,12 @@
 //             titulo, subtitulo, foto, fotos?: [], href, ctaLabel? }]
 //   activeId / onActivate(id|null)  pin seleccionado (abre tarjeta flotante o sincroniza carrusel)
 //   hoverId / onHover(id|null)      resaltado cruzado lista ↔ pin
-//   onBoundsChange(bounds|null)     "Buscar en esta zona" → { n, s, e, w }; null = quitar zona
+//   onBoundsChange(bounds|null)     zona visible → { n, s, e, w }; null = quitar zona. Con "Buscar al mover
+//                                   el mapa" (ON por defecto, estilo Airbnb) se emite solo en cada movimiento
+//                                   del usuario (debounce 300 ms); apagado, aparece el botón "Buscar en esta zona".
 //   zonaActiva                      true si hay un filtro de zona aplicado (muestra "Quitar zona")
+//   autoBuscarInicial               estado inicial del toggle (default true)
+//   controlesClassName              posición de los controles superiores (mobile: debajo del botón "volver")
 //   tarjeta                         true = tarjeta flotante al tocar un pin (desktop); false (mobile → carrusel)
 //   center, className, ariaLabel
 //
@@ -16,9 +20,32 @@
 // grilla de píxeles, calculado SOLO sobre lo visible en cada movimiento → rinde con 600+ pines.
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 
-const TILES = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
-const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>';
+// Teselas SIN API key. CARTO (basemaps.cartocdn.com) pasó a exigir key: devolvía imágenes 200 con
+// "API KEY REQUIRED" (no dispara tileerror). Primario: Esri World Light Gray (base + etiquetas), sobrio y
+// acorde al DS. Fallback automático: OpenStreetMap estándar en escala de grises si Esri falla.
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+const TILES_BASE = ESRI + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+const TILES_REF = ESRI + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}";
+const ATTR_ESRI = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> — Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+const TILES_OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const ATTR_OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 const CELDA = 64; // px: celdas de agrupamiento
+
+/** Filtro por zona del mapa: (zona {n,s,e,w}) → (item con lat/lng) → bool. Reutilizable (catálogo, UY, terrenos). */
+export const enZona = (z) => (i) => !!z && i && i.lat != null && i.lng != null && i.lat <= z.n && i.lat >= z.s && i.lng <= z.e && i.lng >= z.w;
+
+function agregarTeselas(L, map) {
+  const opt = { maxNativeZoom: 16, maxZoom: 19, crossOrigin: true };
+  const base = L.tileLayer(TILES_BASE, { ...opt, attribution: ATTR_ESRI }).addTo(map);
+  const ref = L.tileLayer(TILES_REF, opt).addTo(map);
+  let errores = 0, cambiado = false;
+  const fallback = () => {
+    if (cambiado || ++errores < 4) return;
+    cambiado = true; map.removeLayer(base); map.removeLayer(ref);
+    L.tileLayer(TILES_OSM, { maxZoom: 19, attribution: ATTR_OSM, className: "mapa-osm" }).addTo(map);
+  };
+  base.on("tileerror", fallback); ref.on("tileerror", () => {});
+}
 
 export function etiquetaPrecio(usd) {
   if (usd == null || !isFinite(usd)) return null;
@@ -60,6 +87,8 @@ const CSS = `
   box-shadow:0 0 0 6px rgba(11,21,48,.12),0 3px 10px rgba(11,21,48,.25);cursor:pointer}
 .leaflet-container{font-family:var(--font-sans,"Plus Jakarta Sans"),system-ui,sans-serif;background:#EEF0EC}
 .leaflet-control-zoom a{color:#0B1530}
+.mapa-osm{filter:grayscale(1) contrast(.92) brightness(1.06)}
+.leaflet-control-attribution{font-size:10px;background:rgba(250,248,243,.85)!important}
 `;
 
 const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -67,6 +96,7 @@ const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&":
 export default function MapaResultados({
   items = [], activeId = null, onActivate, hoverId = null, onHover, onBoundsChange, zonaActiva = false,
   tarjeta = true, center = [-34.6, -58.44], className = "", ariaLabel = "Mapa de resultados",
+  autoBuscarInicial = true, controlesClassName = "top-3 left-1/2 -translate-x-1/2",
 }) {
   const ref = useRef(null);
   const mapRef = useRef(null);
@@ -76,6 +106,10 @@ export default function MapaResultados({
   const [listo, setListo] = useState(false);
   const [movido, setMovido] = useState(false);
   const [fotoIdx, setFotoIdx] = useState(0);
+  const [autoBuscar, setAutoBuscar] = useState(autoBuscarInicial);
+  const autoRef = useRef(autoBuscar); autoRef.current = autoBuscar;
+  const boundsCbRef = useRef(onBoundsChange); boundsCbRef.current = onBoundsChange;
+  const debRef = useRef(null);
 
   const conCoord = useMemo(() => items.filter((i) => i.lat != null && i.lng != null), [items]);
   const porId = useMemo(() => new Map(conCoord.map((i) => [i.id, i])), [conCoord]);
@@ -88,14 +122,14 @@ export default function MapaResultados({
       if (cancel || !ref.current || mapRef.current) return;
       const map = L.map(ref.current, { scrollWheelZoom: true, zoomControl: false, attributionControl: true }).setView(center, 12);
       L.control.zoom({ position: "topright" }).addTo(map);
-      L.tileLayer(TILES, { attribution: ATTR, subdomains: "abcd", maxZoom: 19 }).addTo(map);
+      agregarTeselas(L, map);
       layerRef.current = L.layerGroup().addTo(map);
       mapRef.current = map;
       map.on("movestart", () => { if (!programatico.current) setMovido(true); });
       map.on("click", () => cbRef.current.onActivate && cbRef.current.onActivate(null));
       setListo(true);
     }).catch(() => {});
-    return () => { cancel = true; if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; } };
+    return () => { cancel = true; clearTimeout(debRef.current); if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; } };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Dibuja pines/clusters visibles
@@ -150,7 +184,20 @@ export default function MapaResultados({
   // Re-dibujar en cada movimiento
   useEffect(() => {
     const map = mapRef.current; if (!listo || !map) return;
-    const h = () => { dibujar(); programatico.current = false; };
+    const h = () => {
+      dibujar();
+      // Estilo Airbnb: cada movimiento del usuario filtra la lista (no los encuadres automáticos).
+      if (!programatico.current && autoRef.current && boundsCbRef.current) {
+        clearTimeout(debRef.current);
+        debRef.current = setTimeout(() => {
+          const m = mapRef.current; if (!m || !autoRef.current || !boundsCbRef.current) return;
+          const b = m.getBounds();
+          boundsCbRef.current({ n: b.getNorth(), s: b.getSouth(), e: b.getEast(), w: b.getWest() });
+          setMovido(false);
+        }, 300);
+      }
+      programatico.current = false;
+    };
     map.on("moveend", h);
     return () => { map.off("moveend", h); };
   }, [listo, dibujar]);
@@ -208,15 +255,22 @@ export default function MapaResultados({
       <style>{CSS}</style>
       <div ref={ref} className="absolute inset-0" role="region" aria-label={ariaLabel} tabIndex={-1} />
 
-      {/* Buscar en esta zona / Quitar zona */}
-      <div className="absolute top-3 left-1/2 -translate-x-1/2 z-[500] flex gap-2">
-        {movido && onBoundsChange && (
+      {/* Toggle "Buscar al mover el mapa" / Buscar en esta zona / Quitar zona */}
+      <div className={`absolute z-[500] flex flex-wrap items-center gap-2 max-w-[calc(100%-72px)] ${controlesClassName}`}>
+        {onBoundsChange && (
+          <label className="min-h-[40px] px-3.5 rounded-full bg-white text-primary text-[13px] shadow-[0_2px_12px_rgba(11,21,48,0.18)] border border-outline-variant inline-flex items-center gap-2 cursor-pointer select-none whitespace-nowrap">
+            <input type="checkbox" className="w-4 h-4 accent-[#0B1530]" checked={autoBuscar}
+              onChange={(e) => { setAutoBuscar(e.target.checked); setMovido(false); if (e.target.checked) buscarZona(); }} />
+            Buscar al mover el mapa
+          </label>
+        )}
+        {!autoBuscar && movido && onBoundsChange && (
           <button type="button" onClick={buscarZona} className="min-h-[40px] px-4 rounded-full bg-white text-primary text-[13px] font-medium shadow-[0_2px_12px_rgba(11,21,48,0.18)] border border-outline-variant hover:border-primary inline-flex items-center gap-1.5">
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>Buscar en esta zona
           </button>
         )}
         {zonaActiva && onBoundsChange && (
-          <button type="button" onClick={() => { onBoundsChange(null); setMovido(false); }} className="min-h-[40px] px-4 rounded-full bg-primary text-on-primary text-[13px] shadow-[0_2px_12px_rgba(11,21,48,0.18)] inline-flex items-center gap-1.5">
+          <button type="button" onClick={() => { clearTimeout(debRef.current); onBoundsChange(null); setMovido(false); }} className="min-h-[40px] px-4 rounded-full bg-primary text-on-primary text-[13px] shadow-[0_2px_12px_rgba(11,21,48,0.18)] inline-flex items-center gap-1.5">
             Quitar zona <span className="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
           </button>
         )}

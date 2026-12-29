@@ -8,3 +8,4 @@ export { default as FilterBar, Field, FIELD, LABEL } from "./FilterBar";
 export { default as ResultsGrid, ResultsCount, EmptyState } from "./ResultsGrid";
 export { default as ListingCard } from "./ListingCard";
 export { default as Container } from "../Container";
+export { default as LeadDual } from "./LeadDual";

@@ -6,7 +6,7 @@ import Header from "./_components/Header";
 import Footer from "./_components/Footer";
 import ImgFallback from "./_ui/ImgFallback";
 import MetricsTracker from "./_ui/MetricsTracker";
-import BottomNav from "./_components/BottomNav";
+import BottomStack from "./_components/BottomStack";
 import AuthProvider from "./_auth/AuthProvider";
 import AsesorLauncher from "./asesor/AsesorLauncher";
 import PlanToast from "./_components/PlanToast";
@@ -32,6 +32,9 @@ const fontSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
   fallback: ["system-ui", "sans-serif"],
 });
+
+// viewport-fit=cover: habilita env(safe-area-inset-*) para el home indicator de iPhone.
+export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#FAF8F3" };
 
 export const metadata = {
   metadataBase: new URL(SITE),
@@ -68,7 +71,7 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=account_balance,add_business,analytics,apartment,arrow_back,arrow_forward,arrow_upward,auto_awesome,badge,bolt,bookmark,business,calculate,calendar_today,call,chat,check,check_circle,chevron_left,chevron_right,close,construction,currency_exchange,domain,download,edit,edit_note,emoji_events,event,event_available,expand_more,explore,fact_check,favorite,forum,gavel,grid_view,groups,history,home,image,info,insights,language,location_city,location_on,login,logout,mail,map,mark_email_read,menu,menu_book,notifications_active,open_in_new,payments,person,photo_library,play_arrow,progress_activity,query_stats,quiz,radio_button_unchecked,rate_review,real_estate_agent,refresh,savings,schedule,search,search_off,send,share,smart_display,space_dashboard,storefront,support_agent,table_rows,timeline,trending_up,tune,verified,verified_user,visibility&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=account_balance,add_business,analytics,apartment,architecture,arrow_back,arrow_forward,arrow_upward,auto_awesome,badge,bolt,bookmark,business,calculate,calendar_today,call,chat,check,check_circle,chevron_left,chevron_right,close,construction,currency_exchange,domain,download,edit,edit_note,emoji_events,event,event_available,expand_more,explore,fact_check,favorite,format_list_bulleted,forum,gavel,grid_view,groups,handyman,history,home,image,info,insights,landscape,language,location_city,location_on,login,logout,mail,map,mark_email_read,menu,menu_book,notifications_active,open_in_new,payments,person,photo_library,play_arrow,progress_activity,query_stats,quiz,radio_button_unchecked,rate_review,real_estate_agent,refresh,savings,schedule,search,search_off,send,share,smart_display,space_dashboard,square_foot,storefront,support_agent,table_rows,timeline,trending_up,tune,verified,verified_user,visibility,workspace_premium&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -102,6 +105,7 @@ gtag('config', '${GA_ID}');`}
           <AsesorLauncher />
           <PlanToast />
           <CookieBanner />
+          <BottomStack />
           <AdsTracking />
         </AuthProvider>
       </body>

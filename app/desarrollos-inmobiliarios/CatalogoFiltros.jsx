@@ -5,7 +5,7 @@ import ProjectCard from '../_ui/ProjectCard';
 import BarrioModal from '../_ui/BarrioModal';
 import GuardarBusqueda from '../_ui/GuardarBusqueda';
 import { useCargarMas, CargarMas } from '../_ui/ds/Listado';
-import MapaResultados, { CarruselMapa, TarjetaMapa, etiquetaPrecio } from '../_ui/ds/MapaResultados';
+import MapaResultados, { CarruselMapa, TarjetaMapa, etiquetaPrecio, enZona } from '../_ui/ds/MapaResultados';
 import { leerAfinidad, puntajeAfinidad, grupoPers, encajaPerfil } from '../../lib/afinidad';
 
 // Normaliza un nombre de barrio (saca acentos, minúsculas) para dedupe/match acento-insensible.
@@ -36,7 +36,6 @@ const aMapa = (i) => ({
   foto: i.imagen || null, fotos: i.fotos || null,
   href: i.href || `/desarrollos-inmobiliarios/${i.slug}/`,
 });
-const enZona = (z) => (i) => i.lat != null && i.lat <= z.n && i.lat >= z.s && i.lng <= z.e && i.lng >= z.w;
 function useEsMobile() {
   const [m, setM] = useState(false);
   useEffect(() => {
@@ -660,7 +659,8 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
       {vista === 'mapa' && esMobile ? (
         <div key="v-mapa-m" className="fixed inset-0 z-[70] bg-ivory">
           <MapaResultados items={itemsMapa} activeId={activeId} onActivate={setActiveId} hoverId={hoverId} onHover={setHoverId}
-            onBoundsChange={setZona} zonaActiva={!!zona} tarjeta={false} center={mapCenter || [-34.6, -58.44]} className="absolute inset-0" ariaLabel="Mapa de proyectos" />
+            onBoundsChange={setZona} zonaActiva={!!zona} tarjeta={false} center={mapCenter || [-34.6, -58.44]} className="absolute inset-0" ariaLabel="Mapa de proyectos"
+            controlesClassName="top-[64px] left-3" />
           <div className="absolute top-3 left-3 z-[650]">
             <button type="button" onClick={() => setVista('lista')} className="min-h-[44px] px-4 rounded-full bg-white text-primary text-[13px] shadow-[0_2px_12px_rgba(11,21,48,0.18)] border border-outline-variant inline-flex items-center gap-1.5" aria-label="Volver a la lista">
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>{listaZona.length} {listaZona.length === 1 ? 'proyecto' : 'proyectos'}
@@ -679,7 +679,7 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
         <div key="v-mapa" className="grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-6 lg:gap-8 items-start">
           <div>
             <p className="text-[13px] text-on-surface-variant mb-5" role="status" aria-live="polite">
-              {zona ? <>{listaZona.length} {listaZona.length === 1 ? 'proyecto' : 'proyectos'} en esta zona del mapa</> : <>{filtered.length} {filtered.length === 1 ? 'proyecto' : 'proyectos'} · {conCoord} con ubicación en el mapa</>}
+              {zona ? <><strong className="text-primary font-medium">{listaZona.length}</strong> {listaZona.length === 1 ? 'proyecto' : 'proyectos'} en esta zona del mapa{listaZona.length === 0 ? ' · alejá el zoom o mové el mapa para ver más' : ''}</> : <>{filtered.length} {filtered.length === 1 ? 'proyecto' : 'proyectos'} · {conCoord} con ubicación en el mapa</>}
             </p>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {pagZona.visibles.map((i) => (

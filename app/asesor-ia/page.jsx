@@ -1,5 +1,4 @@
 // app/asesor-ia/page.jsx — Asesor IA (chat GPT real, env-gated). Noindex por ahora (beta).
-import Container from "../_ui/Container";
 import { SITE } from "../../lib/wp";
 import AsesorIA from "./AsesorIA";
 
@@ -14,22 +13,20 @@ export const metadata = {
 
 export default function AsesorIAPage() {
   return (
-    <Container as="main" className="py-3 md:py-14">
-      <div className="max-w-xl mx-auto text-center mb-3 md:mb-8">
-        <span className="inline-flex items-center gap-1.5 text-[12px] md:text-[12px] font-label-caps uppercase tracking-wider text-secondary border border-outline-variant rounded-full px-2.5 py-0.5 md:py-1 mb-2 md:mb-3">
-          <span className="material-symbols-outlined text-[15px] md:text-[16px]">auto_awesome</span> Beta
-        </span>
-        <h1 className="font-headline-md text-[26px] md:text-display-lg text-primary leading-tight mb-1.5 md:mb-3">Asesor IA</h1>
-        <p className="text-on-surface-variant font-body-lg text-body-md md:text-body-lg hidden sm:block">
-          Preguntá sobre proyectos, barrios, precios o riesgos del pozo. Respuestas basadas en nuestro catálogo independiente — no somos comercial de las desarrolladoras.
+    <div className="py-3 md:py-12 px-4">
+      <div className="max-w-xl mx-auto mb-3 md:mb-8">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Asesor IA · Beta</p>
+        <h1 className="ds-title mt-3 !text-[28px] md:!text-[40px]">Preguntale a nuestro asesor</h1>
+        <p className="ds-lead mt-3 hidden sm:block">
+          Proyectos, barrios, precios o riesgos del pozo. Respuestas basadas en nuestro catálogo independiente — no somos comercial de las desarrolladoras.
         </p>
       </div>
-      <div className="max-w-xl mx-auto h-[calc(100dvh-190px)] min-h-[440px] md:h-[72vh] md:min-h-[520px]">
+      <div className="max-w-xl mx-auto h-[calc(100dvh-210px)] min-h-[440px] md:h-[70vh] md:min-h-[520px]">
         <AsesorIA />
       </div>
-      <p className="text-[12px] text-on-surface-variant mt-6 max-w-xl mx-auto text-center leading-relaxed">
+      <p className="text-[12px] text-on-surface-variant mt-6 max-w-xl mx-auto leading-relaxed">
         Las respuestas son orientativas y pueden contener errores. No constituyen asesoramiento financiero. Verificá siempre precio, forma de pago y avance de obra en la ficha del proyecto.
       </p>
-    </Container>
+    </div>
   );
 }

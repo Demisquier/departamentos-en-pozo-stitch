@@ -51,6 +51,8 @@ const DIRECTORIOS = [
 
 const NAV_END = [
   { label: "HERRAMIENTAS", href: "/#herramientas", mobileOnly: true },
+  // Terrenos (dic-2026): ítem propio, visible pero discreto (desktop ≥lg; en md queda en Directorios).
+  { label: "TERRENOS", href: "/terrenos/", lgOnly: true },
   { label: "GUÍAS", href: "/novedades/" },
 ];
 
@@ -176,7 +178,7 @@ export default function Header() {
               key={n.label}
               href={n.href}
               aria-current={isActive(n.href) ? "page" : undefined}
-              className={linkClass(n.href)}
+              className={`${linkClass(n.href)}${n.lgOnly ? " hidden lg:inline" : ""}`}
             >
               {n.label}
             </Link>

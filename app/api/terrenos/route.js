@@ -16,7 +16,8 @@ export async function POST(req) {
   let b = {};
   try { b = await req.json(); } catch (e) {}
   if (b.web) return Response.json({ ok: true }); // honeypot
-  const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "x";
+  // Throttle por IP + canal: el mismo interesado puede mandar el formulario y además tocar WhatsApp.
+  const ip = ((req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "x") + "|" + String(b.canal || "").slice(0, 10);
   if (Date.now() - (ultimos.get(ip) || 0) < 30e3) return Response.json({ ok: false, error: "espera" }, { status: 429 });
   const { direccion, barrio, m2, zonificacion, precio, nombre, email, whatsapp, rol, comentarios, origen } = b;
   const mailOk = email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
@@ -35,15 +36,17 @@ export async function POST(req) {
       if (!t) return Response.json({ ok: false, error: "terreno" }, { status: 404 });
       const dest = t.contactoEmail && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t.contactoEmail) ? t.contactoEmail : null;
       const url = `https://departamentosenpozo.com.ar/terrenos/${t.slug}/`;
+      // LeadDual manda canal "form" | "whatsapp" (en WhatsApp el interesado además abre el chat de la inmobiliaria).
+      const canalTxt = b.canal === "whatsapp" ? "Tocó WhatsApp en la ficha (puede escribirles también por ahí)" : "Formulario de la ficha";
       const htmlInmo = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0C1A36;max-width:560px">
         <p>Hola${t.contactoEmpresa ? `, equipo de ${esc(t.contactoEmpresa)}` : ""}:</p>
         <p>Les llegó una consulta por un terreno que publican, desde <a href="${url}">Departamentos en Pozo</a>.</p>
         <table style="border-collapse:collapse">${fila0("Terreno", t.titulo)}${fila0("Ubicación", [t.direccionAprox, t.barrio].filter(Boolean).join(", "))}${fila0("Precio publicado", usdTxt(t.precioUsd))}${fila0("Aviso original", t.fuenteUrl)}
-        ${fila0("Empresa", b.empresa)}${fila0("Nombre", nombre)}${fila0("Mail", email)}${fila0("WhatsApp", whatsapp)}${fila0("Comentarios", comentarios)}</table>
+        ${fila0("Empresa", b.empresa)}${fila0("Nombre", nombre)}${fila0("Mail", email)}${fila0("WhatsApp", whatsapp)}${fila0("Comentarios", comentarios)}${fila0("Canal", canalTxt)}</table>
         <p>Para responder, contesten este mail (va directo al interesado) o escríbanle por WhatsApp.</p>
         <p style="color:#6b7480;font-size:12px">Departamentos en Pozo · contacto@departamentosenpozo.com.ar · Si este terreno ya no está disponible o prefieren no recibir consultas, respondan "baja" y lo retiramos.</p></div>`;
       try {
-        await sendMail({ to: dest || CONTACTO, bcc: dest ? CONTACTO : undefined, subject: `Consulta por terreno — ${String(t.titulo).slice(0, 70)} (vía Departamentos en Pozo)`, html: dest ? htmlInmo : html, replyTo: mailOk ? email : undefined });
+        await sendMail({ to: dest || CONTACTO, bcc: dest ? CONTACTO : undefined, subject: `${b.canal === "whatsapp" ? "Consulta por WhatsApp" : "Consulta"} por terreno — ${String(t.titulo).slice(0, 70)} (vía Departamentos en Pozo)`, html: dest ? htmlInmo : html, replyTo: mailOk ? email : undefined });
       } catch (e) { return Response.json({ ok: false, error: "mail" }, { status: 500 }); }
       return Response.json({ ok: true });
     }

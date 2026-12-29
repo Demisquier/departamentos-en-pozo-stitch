@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE } from "../../lib/wp";
 import Container from "../_ui/Container";
-import PageHeader from "../_ui/PageHeader";
+import { PageHeader } from "../_ui/ds";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import SimuladorCAC from "./SimuladorCAC";
@@ -31,14 +31,14 @@ export default function SimuladorPage() {
   return (
     <article>
       <JsonLd data={schema} />
-      <PageHeader>
-        <h1 className="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg max-w-4xl">
-          Simulador de cuota con ajuste CAC en pozo
-        </h1>
-      </PageHeader>
+      <PageHeader
+        breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Simulador de cuota CAC" }]}
+        eyebrow="Herramienta"
+        title="Simulador de cuota con ajuste CAC en pozo"
+      />
 
-      <Container className="max-w-3xl py-12">
-        <p className="text-body-lg text-on-surface-variant mb-8">
+      <Container className="max-w-3xl pb-16 md:pb-24">
+        <p className="ds-lead mb-8">
           En pozo, la cuota casi siempre <strong className="text-primary">ajusta por un índice de construcción</strong> (CAC o ICC). Estimá cómo evoluciona mes a mes según el monto financiado, el plazo y un ajuste mensual esperado. Sirve para no calcular tu capacidad de pago con la cuota inicial, que es el error más común.
         </p>
 

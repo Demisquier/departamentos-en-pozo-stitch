@@ -133,7 +133,7 @@ export async function generateMetadata() {
   // Meta description propia (antes se derivaba del contenido).
   return {
     ...m,
-    title: `190 Desarrolladoras y Constructoras en CABA (${(() => { const s = new Date().toLocaleDateString("es-AR", { month: "short", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" }).replace(".", "").replace(" de ", " "); return s.charAt(0).toUpperCase() + s.slice(1); })()})`,
+    title: "Desarrolladoras Inmobiliarias y Constructoras en CABA (2026)", // SEO dic-2026: se restauró el título que rankeaba hasta el 1/12 (el cambio a "190 Desarrolladoras…" sacó "Inmobiliarias" y la página cayó de pos. 8,3 a 10,9).
     description:
       "Las mejores empresas de desarrollo inmobiliario y constructoras de Buenos Aires: 190 desarrolladoras con obras entregadas verificadas, proyectos en pozo…",
   };
@@ -188,7 +188,9 @@ export default async function HubDesarrolladorasPage() {
   // después, la guía completa. La renderizamos debajo del directorio.
   const rawHtml = page?.content?.rendered || "";
   const html = rawHtml.replace(/<script[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi, "");
-  const guia = (html.includes(MARKER) ? html.split(MARKER).slice(1).join("") : html).replace(/<h1[^>]*>[\s\S]*?<\/h1>/i, "");
+  const guia = (html.includes(MARKER) ? html.split(MARKER).slice(1).join("") : html).replace(/<h1[^>]*>[\s\S]*?<\/h1>/i, "")
+    // Ancla histórica #top-5 (sitelink de Google, ~650 impresiones/mes): va en el H2 de "las mejores desarrolladoras".
+    .replace(/<h2(?![^>]*\bid=)([^>]*)>(\s*(?:<[^>]+>\s*)*¿?Cu[aá]les son las mejores desarrolladoras)/i, '<h2 id="top-5"$1>$2');
   const barrios = Object.entries(BARRIO_PAGE);
   const otros = RUBROS.filter((x) => x.slug !== "desarrolladoras");
 
@@ -199,7 +201,7 @@ export default async function HubDesarrolladorasPage() {
         <PageHeader
           breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Directorio", href: "/directorio/" }, { name: "Desarrolladoras" }]}
           eyebrow="Directorio · Desarrolladoras"
-          title="Desarrolladoras inmobiliarias y constructoras en CABA 2026"
+          title="Desarrolladoras inmobiliarias y constructoras en Capital Federal (CABA) 2026"
           lead={`${entradas.length} desarrolladoras con actividad en pozo en CABA y GBA, ordenadas por criterios verificables: proyectos en nuestro catálogo, trayectoria y datos públicos. No cobramos por aparecer y el orden no se vende.`}
         >
           <nav aria-label="Rankings verificados" className="mt-6 flex flex-wrap items-center gap-2">
@@ -212,7 +214,8 @@ export default async function HubDesarrolladorasPage() {
 
         <Container className="py-12 md:py-16">
           {entradas.length ? (
-            <ListadoDirectorio entradas={entradas} zonas={zonas} rubroNombre="Desarrolladoras" urlDestacados={URL_DESTACADOS} />
+            // id="directorio-90": ancla histórica (TocNav + sitelinks de Google: ~660 impresiones/mes antes del rediseño).
+            <div id="directorio-90" className="scroll-mt-24"><ListadoDirectorio entradas={entradas} zonas={zonas} rubroNombre="Desarrolladoras" urlDestacados={URL_DESTACADOS} /></div>
           ) : (
             <p className="text-on-surface-variant">Estamos actualizando este directorio. Mientras tanto, explorá el <a href="/desarrollos-inmobiliarios/" className="ds-link">catálogo de proyectos en pozo</a>.</p>
           )}

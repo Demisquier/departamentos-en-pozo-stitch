@@ -463,3 +463,55 @@ main .ds-legacy-hero { background: #FAF8F3 !important; color: #0B1530; border-bo
 main .wp-content h1 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; color: #0B1530; font-size: 34px; line-height: 1.12; letter-spacing: -0.018em; }
 @media (min-width: 768px) { main .wp-content h1 { font-size: 46px; } }
 main .wp-content h2 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; color: #0B1530; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   APILADO INFERIOR + MOBILE (auditoría 29/12) — un solo sistema para que
+   ningún elemento fijo tape a otro. BottomStack.jsx publica en <html>:
+   --dpp-bar-h (barra CTA fija inferior) y --dpp-cookie-h (banner cookies),
+   y marca [data-dpp-modal] cuando hay modal / sheet / mapa full-screen.
+   Escala de z-index (tokens): sticky 30 · header 50 · barra inferior 60 ·
+   flotantes 90 · cookies 95 · modales 110+ · toast 120.
+   ══════════════════════════════════════════════════════════════════════ */
+:root {
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --dpp-bar-h: 0px;
+  --dpp-cookie-h: 0px;
+  --z-sticky: 30; --z-header: 50; --z-bottombar: 60; --z-fab: 90; --z-cookie: 95; --z-modal: 110; --z-toast: 120;
+  /* Base de todo lo flotante en mobile: arriba de la barra fija y del banner de cookies */
+  --dpp-float-base: calc(var(--dpp-bar-h) + var(--dpp-cookie-h) + var(--safe-bottom));
+}
+/* Sin scroll horizontal accidental (clip no rompe position:sticky, hidden sí). */
+html, body { overflow-x: clip; }
+/* El contenido final (footer, último CTA) nunca queda detrás de la barra fija inferior. */
+body { padding-bottom: var(--dpp-bar-h); }
+
+/* Flotantes: burbuja del asesor, su nudge y el toast de guardado */
+.dpp-fab   { position: fixed; z-index: var(--z-fab); right: 12px; bottom: calc(var(--dpp-float-base) + 16px); }
+.dpp-nudge { position: fixed; z-index: calc(var(--z-fab) + 1); right: 12px; bottom: calc(var(--dpp-float-base) + 74px); }
+.dpp-toast { position: fixed; z-index: var(--z-toast); left: 0; right: 0; bottom: calc(var(--dpp-float-base) + 74px); }
+.dpp-cookies { position: fixed; z-index: var(--z-cookie); left: 0; right: 0; bottom: calc(var(--dpp-bar-h) + var(--safe-bottom)); }
+@media (min-width: 768px) {
+  /* Desktop: cookies abajo a la izquierda, burbuja abajo a la derecha → no se cruzan */
+  .dpp-fab   { right: 16px; bottom: calc(20px + var(--dpp-bar-h)); }
+  .dpp-nudge { right: 16px; bottom: calc(84px + var(--dpp-bar-h)); }
+  .dpp-toast { bottom: calc(24px + var(--dpp-bar-h)); }
+  .dpp-cookies { left: 16px; right: auto; bottom: 16px; max-width: 28rem; }
+}
+/* Con un modal / bottom-sheet / mapa full-screen abierto, nada flota encima */
+html[data-dpp-modal] :is(.dpp-fab, .dpp-nudge, .dpp-toast, .dpp-cookies) { display: none !important; }
+
+/* Barras CTA fijas inferiores: respetan el home indicator de iPhone */
+.fixed.bottom-0.left-0.w-full.p-3,
+[data-dpp-bottombar] { padding-bottom: calc(0.75rem + var(--safe-bottom)); }
+
+@media (max-width: 767px) {
+  /* iOS hace zoom en inputs < 16px: se fuerza 16px en mobile */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]),
+  select, textarea { font-size: 16px !important; }
+  /* Tablas sueltas (sin wrapper con scroll): scroll horizontal propio, no desbordan la página */
+  main :not(.overflow-x-auto) > table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+/* Palabras/URLs largas no rompen el ancho (break-word no altera el min-content de tablas) */
+main :is(p, li, dd, h1, h2, h3, blockquote, figcaption) { overflow-wrap: break-word; }
+main :is(img, video, iframe) { max-width: 100%; }
+

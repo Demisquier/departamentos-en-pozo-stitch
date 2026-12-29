@@ -6,7 +6,9 @@ import WhatsAppGate from "./WhatsAppGate";
 
 const fmtUSD = (n) => "USD " + Math.round(n).toLocaleString("es-AR");
 
-// Sidebar sticky (precio + datos + calculadora) + barra fija móvil. El CTA "Quiero más info"
+// Sidebar sticky (precio + datos + calculadora) + barra fija móvil. Siempre 2 vías de lead (dic-2026):
+// formulario/asesor (mail) + WhatsApp. Sin WhatsApp propio del dev/comercializadora, el gate igual
+// captura nombre + WhatsApp y rutea el lead por mail para que le escriban (nunca a una línea del sitio). El CTA "Quiero más info"
 // abre el asesor como MODAL sobre la ficha (sin perder la navegación).
 export default function AccionesFicha({
   slug, nombre, precioHeroLabel, precioDesdeNum, refM2Label, cuotaEstim, anticipoLabel, entrega, cuotas, ajuste, comparableNum,
@@ -36,7 +38,7 @@ export default function AccionesFicha({
 
   return (
     <>
-      <div className="lg:sticky lg:top-24 space-y-4">
+      <div id="ficha-contacto" className="lg:sticky lg:top-24 space-y-4 scroll-mt-24">
         {/* Card precio + CTAs */}
         <div className="border border-outline-variant rounded-md p-6 md:p-7 bg-white shadow-soft">
           {/* En mobile el precio ya está en el encabezado de la ficha: acá solo desktop (sin duplicar). */}
@@ -68,7 +70,7 @@ export default function AccionesFicha({
             {ctaDesk}
             <span className="material-symbols-outlined text-[18px]">forum</span>
           </button>}
-          {waPhone && <WhatsAppGate phone={waPhone} esDelDev={waEsDelDev} nombre={nombre} slug={slug} barrio={barrio} dev={dev} precio={precioDesdeNum} variant="full" />}
+          <WhatsAppGate phone={waPhone || null} esDelDev={waEsDelDev} nombre={nombre} slug={slug} barrio={barrio} dev={dev} precio={precioDesdeNum} variant="full" />
 
           <p className="text-[12px] text-on-surface-variant leading-relaxed mt-4 flex items-start gap-2">
             <span className="material-symbols-outlined text-[16px] text-link-gold">info</span>
@@ -81,13 +83,13 @@ export default function AccionesFicha({
       </div>
 
       {/* Barra fija móvil */}
-      <div className="fixed bottom-0 left-0 w-full z-[60] p-3 bg-surface/90 backdrop-blur-md border-t border-outline-variant lg:hidden flex gap-2">
+      <div data-dpp-bottombar className="fixed bottom-0 left-0 w-full z-[60] p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] bg-surface/95 backdrop-blur-md border-t border-outline-variant lg:hidden flex gap-2">
         {!soloWhatsApp && <button type="button" onClick={() => abrirAsesor("barra_mobile")}
           className="flex-1 px-4 py-3.5 bg-primary-container text-on-primary rounded font-label-caps text-label-caps tracking-widest shadow-lg flex items-center justify-center gap-2">
           {ctaMob}
           <span className="material-symbols-outlined fill-icon text-[18px]">send</span>
         </button>}
-        {waPhone && <WhatsAppGate phone={waPhone} esDelDev={waEsDelDev} nombre={nombre} slug={slug} barrio={barrio} dev={dev} precio={precioDesdeNum} variant="bar" />}
+        <WhatsAppGate phone={waPhone || null} esDelDev={waEsDelDev} nombre={nombre} slug={slug} barrio={barrio} dev={dev} precio={precioDesdeNum} variant="bar" />
       </div>
 
       {asesorOpen && <AsesorModal nombre={nombre} slug={slug} barrio={barrio} precio={precioDesdeNum} leadFirst onClose={() => setAsesorOpen(false)} />}

@@ -1,5 +1,5 @@
 import Container from "../_ui/Container";
-import Breadcrumb from "../_ui/Breadcrumb";
+import { PageHeader } from "../_ui/ds";
 import BuscadorConversacional from "../_ui/BuscadorConversacional";
 import { SITE } from "../../lib/wp";
 
@@ -15,21 +15,15 @@ export const metadata = {
 
 export default function BuscarPage() {
   return (
-    <Container as="main" className="py-8 md:py-12">
-      <Breadcrumb tone="light" sep="/" sepAriaHidden={false} className="mb-6"
-        items={[{ name: "Inicio", href: "/" }, { name: "Buscar" }]} />
-
-      <div className="max-w-3xl">
-        <h1 className="font-display-lg text-headline-md md:text-display-lg text-primary leading-tight">
-          Buscá tu departamento en pozo <span className="text-secondary">hablando</span>
-        </h1>
-        <p className="text-body-lg text-on-surface-variant mt-3">
-          Olvidate de los filtros. Escribí lo que buscás en una sola frase — barrio, ambientes, precio,
-          entrega, financiación — y te mostramos los proyectos en pozo que matchean.
-        </p>
-      </div>
-
-      <div className="mt-8">
+    <div>
+      <PageHeader
+        breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Buscar" }]}
+        eyebrow="Búsqueda inteligente"
+        title="Buscá tu departamento en pozo en una frase"
+        lead="Escribí lo que buscás — barrio, ambientes, precio, entrega, financiación — y te mostramos los proyectos en pozo que coinciden."
+      />
+      <Container className="pb-16 md:pb-24">
+      <div>
         <BuscadorConversacional />
       </div>
 
@@ -38,6 +32,7 @@ export default function BuscarPage() {
         fuentes públicas y de las comercializadoras, pueden variar y no constituyen asesoramiento financiero.
         Entrá a cada ficha para el precio actualizado, la forma de pago y el avance de obra.
       </p>
-    </Container>
+      </Container>
+    </div>
   );
 }

@@ -170,6 +170,38 @@ function Herramientas() {
   );
 }
 
+// Sello embebible: la empresa lo pega en su web con link a su ficha (más confianza para su comprador; backlink para nosotros).
+const SITIO = "https://departamentosenpozo.com.ar";
+function SelloEmbed({ proyectos }) {
+  const [sel, setSel] = useState(proyectos[0]?.slug || "");
+  const [claro, setClaro] = useState(false);
+  const [ok, setOk] = useState(false);
+  if (!proyectos.length) return null;
+  const p = proyectos.find((x) => x.slug === sel) || proyectos[0];
+  const img = `${SITIO}/sello/${p.slug}.svg${claro ? "?tema=claro" : ""}`;
+  const code = `<a href="${SITIO}/desarrollos-inmobiliarios/${p.slug}/" target="_blank" rel="noopener" title="${(p.nombre || "").replace(/"/g, "")} en Departamentos en Pozo"><img src="${img}" alt="Publicado en Departamentos en Pozo" width="240" height="76" loading="lazy"></a>`;
+  const copiar = async () => { try { await navigator.clipboard.writeText(code); setOk(true); setTimeout(() => setOk(false), 2500); if (window.gtag) window.gtag("event", "sello_copiado", { slug: p.slug }); } catch (e) {} };
+  return (
+    <Card>
+      <H sub="Pegalo en la página del proyecto o en tu web: muestra que el proyecto está publicado y lleva a tu ficha con el contacto directo.">Insertá este sello en tu web</H>
+      <div className="flex flex-wrap items-center gap-3 mb-3">
+        {proyectos.length > 1 && (
+          <label className="text-[13px] text-slate-600">Proyecto{" "}
+            <select value={p.slug} onChange={(e) => setSel(e.target.value)} className="ml-1 rounded-lg border border-slate-300 px-2 py-1.5 text-[14px]">
+              {proyectos.map((x) => <option key={x.slug} value={x.slug}>{x.nombre}</option>)}
+            </select>
+          </label>
+        )}
+        <label className="text-[13px] text-slate-600 inline-flex items-center gap-1.5"><input type="checkbox" checked={claro} onChange={(e) => setClaro(e.target.checked)} /> Versión clara</label>
+      </div>
+      <div className={`rounded-lg p-4 mb-3 ${claro ? "bg-slate-100" : "bg-slate-50"}`}><img src={`/sello/${p.slug}.svg${claro ? "?tema=claro" : ""}`} alt="Vista previa del sello" width="240" height="76" /></div>
+      <label className="sr-only" htmlFor="sello-code">Código del sello</label>
+      <textarea id="sello-code" readOnly value={code} rows={3} onFocus={(e) => e.target.select()} className="w-full rounded-lg border border-slate-300 p-2 font-mono text-[12px] text-slate-700" />
+      <button type="button" onClick={copiar} className="mt-2 rounded-full px-4 py-2 text-[13px] font-semibold focus:outline-none focus-visible:ring-2" style={{ background: NAVY, color: "#fff" }} aria-live="polite">{ok ? "Código copiado ✓" : "Copiar código"}</button>
+    </Card>
+  );
+}
+
 function Resumen({ d, ir }) {
   const top = [...d.proyectos].sort((a, b) => (b.leads + b.wa) - (a.leads + a.wa) || b.vis - a.vis).filter((p) => p.vis > 0).slice(0, 3);
   return (
@@ -207,6 +239,7 @@ function Resumen({ d, ir }) {
           </div>
         </div>
       )}
+      <div className="print:hidden"><SelloEmbed proyectos={d.proyectos} /></div>
     </div>
   );
 }

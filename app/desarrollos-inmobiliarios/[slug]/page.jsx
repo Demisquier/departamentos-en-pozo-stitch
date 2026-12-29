@@ -21,6 +21,7 @@ import ProyectosSimilares from './ProyectosSimilares';
 import VistoTracker from './VistoTracker';
 import { inmobiliariaSlugPorNombre } from '../../../lib/content';
 import CTAContextual from './CTAContextual';
+import { EtapaStepper, ResumenChips, PrecioHero, VeredictoFicha, DatosGrupos, UbicacionMapa, Destacado, SobreProyecto, ChecklistFicha, FaqFicha, DisclaimerFicha } from './FichaBloques';
 import IntakeLauncher from '../../_ui/IntakeLauncher';
 import { SellosChips } from '../../_ui/SellosDev';
 import DatosVerificados from '../../_ui/DatosVerificados';
@@ -132,6 +133,10 @@ export default async function FichaProyecto({ params }) {
     const s = String(params.slug || '');
     const barrio = Object.keys(BARRIO_CATALOGO).sort((x, y) => y.length - x.length).find((k) => s === k || s.endsWith('-' + k) || ('-' + s + '-').includes('-' + k + '-'));
     if (barrio) permanentRedirect(`/desarrollos-inmobiliarios-en-${barrio}/`);
+    // SEO dic-2026: GSC reportaba 142 fichas viejas en 404 (localidades GBA sin landing propia:
+    // Haedo, Migueletes, Canning, Nordelta, Pilar…). Zona Norte → su landing; el resto → catálogo.
+    if (/(nordelta|tigre|escobar|pilar|san-isidro|vicente-lopez|olivos|martinez|benavidez|maschwitz|puertos|canton|milberg|don-torcuato|zona-norte)/.test(s)) permanentRedirect('/departamentos-en-pozo-zona-norte/');
+    if (s && s.length > 3) permanentRedirect('/desarrollos-inmobiliarios/');
     notFound();
   }
 
@@ -524,7 +529,7 @@ export default async function FichaProyecto({ params }) {
           {/* Columna principal */}
           <div className="lg:col-span-2">
             {/* Precio + resumen. Héroe = precio TOTAL "desde"; el /m² baja a referencia. */}
-            <div className="border-b border-outline-variant pb-10 mb-10">
+            <div id="ficha-hero" className="border-b border-outline-variant pb-10 mb-10">
               {/* Jerarquía (dic-2026, lujo silencioso): primero QUÉ es (nombre + ubicación), después cuánto cuesta. */}
               <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Proyecto en pozo{barrio ? ` · ${barrio}` : ""}</p>
               <h1 className="ds-title mt-4">{nombre}</h1>
@@ -533,24 +538,7 @@ export default async function FichaProyecto({ params }) {
                 {direccion}
               </p>
               {/* Precio una sola vez por viewport (auditoría 28/12): en desktop lo muestra el sidebar fijo; acá solo mobile/tablet. */}
-              <div className="mt-8 flex flex-wrap items-end gap-x-10 gap-y-4 lg:hidden">
-                <div>
-                  <span className="ds-stat__label">Precio</span>
-                  <span id="precio-hero" className="block mt-1.5 font-headline-md text-[28px] leading-none text-primary">{precioHeroLabel}</span>
-                </div>
-                {cuotaEstim && (
-                  <div>
-                    <span className="ds-stat__label">Cuota estimada</span>
-                    <span className="block mt-1.5 font-headline-sm text-[20px] leading-none text-primary">≈ {String(cuotaEstim)}</span>
-                  </div>
-                )}
-                {refM2Label && (
-                  <div>
-                    <span className="ds-stat__label">Valor de referencia</span>
-                    <span className="block mt-1.5 font-headline-sm text-[20px] leading-none text-primary">{refM2Label}</span>
-                  </div>
-                )}
-              </div>
+              <PrecioHero precioHeroLabel={precioHeroLabel} cuotaEstim={cuotaEstim} refM2Label={refM2Label} />
               {/* GEO (nov-2026): resumen "answer-first" en una frase con los datos duros. Es lo que los
                   asistentes de IA (ChatGPT, Gemini) extraen y citan; desde ChatGPT las fichas son el 79% de
                   las conversiones. Solo usa datos cargados: si falta un dato, la frase lo omite. */}
@@ -582,56 +570,19 @@ export default async function FichaProyecto({ params }) {
                   </p>
                 </div>
               )}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4">
-                {resumen.map((r, i) => (
-                  <div key={i} className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[20px] text-link-gold">{r.icon}</span>
-                    <span className="text-body-md text-primary font-medium">{r.label}</span>
-                    {i < resumen.length - 1 && <span className="text-outline-variant ml-3 hidden sm:inline">|</span>}
-                  </div>
-                ))}
-              </div>
-
-              {/* Stepper de etapa de obra (En pozo · Construcción · Terminado), estilo portal. */}
-              <div className="flex items-center gap-0 mt-5 max-w-md">
-                {['En pozo', 'En construcción', 'Terminado'].map((label, i) => (
-                  <div key={label} className="flex items-center flex-1 last:flex-none">
-                    <div className="flex flex-col items-center gap-1">
-                      <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[13px] ${i <= etapaIdx ? 'bg-link-gold text-primary' : 'bg-surface-container-high text-on-surface-variant'}`}>
-                        {i < etapaIdx ? <span className="material-symbols-outlined text-[15px]">check</span> : i + 1}
-                      </span>
-                      <span className={`text-[12px] whitespace-nowrap ${i === etapaIdx ? 'text-primary font-medium' : 'text-on-surface-variant'}`}>{label}</span>
-                    </div>
-                    {i < 2 && <span className={`h-px flex-1 mx-1 -mt-4 ${i < etapaIdx ? 'bg-link-gold' : 'bg-outline-variant'}`} />}
-                  </div>
-                ))}
-              </div>
+              <ResumenChips items={resumen} />
+              <EtapaStepper etapaIdx={etapaIdx} />
             </div>
 
             {/* BLOQUE 7 — Veredicto del analista (síntesis honesta, E-E-A-T). Cierra la narrativa
                 de independencia: para quién es, su punto fuerte y su punto a verificar. */}
-            <div className="mb-12 rounded-md border border-outline-variant border-l-2 border-l-gold bg-white p-6 md:p-8">
-              <h2 className="ds-h2 mb-3 flex items-center gap-2">
-                <span className="material-symbols-outlined text-link-gold">rate_review</span> Veredicto del analista
-              </h2>
-              <p className="text-body-md text-on-surface-variant leading-relaxed">
-                <strong className="text-primary">Para quién:</strong> {veredicto.para[0]}{veredicto.para[1] ? ` y ${veredicto.para[1]}` : ''}.{' '}
-                {veredicto.fuerte.length ? <><strong className="text-primary">A favor:</strong> {veredicto.fuerte[0]}. </> : null}
-                <strong className="text-primary">A verificar:</strong> {veredicto.verificar[0]}.
-              </p>
-              <p className="text-[12px] text-on-surface-variant mt-3">
-                Síntesis editorial independiente sobre datos propios; no es asesoramiento financiero. — Equipo Departamentos en Pozo
-              </p>
-              <div className="mt-3">
-                <CTAContextual nombre={nombre} slug={d.slug} barrio={barrio} precio={precioDesdeNum} pedido={`una opinión honesta sobre si ${nombre} conviene para mi caso`} label="Consultar con un asesor" icon="forum" />
-              </div>
-            </div>
+            <VeredictoFicha veredicto={veredicto} nombre={nombre} slug={d.slug} barrio={barrio} precio={precioDesdeNum} />
 
             {/* BRECHA POZO vs TERMINADO — el dato diferencial del sitio, como conclusión
                 y no como herramienta. Se lee sin tocar nada. Solo se muestra si ambos
                 valores existen; nunca se estima. */}
             {precioM2Num && comparableNum && comparableNum > precioM2Num ? (
-              <div className="mb-14 rounded-md border border-outline-variant bg-white p-6 md:p-8">
+              <div id="ficha-brecha" className="mb-14 rounded-md border border-outline-variant bg-white p-6 md:p-8">
                 <p className="font-label-caps text-label-caps text-on-surface-variant mb-2">
                   COMPRANDO EN POZO
                 </p>
@@ -652,7 +603,7 @@ export default async function FichaProyecto({ params }) {
             {/* BLOQUE 2 — Contexto de precio vs. el barrio (dato propio, honesto).
                 El portal da un número aislado; nosotros lo ubicamos en el rango de la zona (sin hablar mal del proyecto). */}
             {precioCtx ? (
-              <div className="mb-14 rounded-md border border-outline-variant bg-white p-6 md:p-8">
+              <div id="ficha-precio-contexto" className="mb-14 rounded-md border border-outline-variant bg-white p-6 md:p-8">
                 <div className="flex items-center justify-between gap-3 mb-3">
                   <h2 className="ds-h2">Este precio, en contexto</h2>
                   <span className={`text-[12px] font-label-caps uppercase tracking-wider px-2.5 py-1 rounded-md ${precioCtx.diffPct <= -3 ? 'bg-green-700/10 text-green-800' : precioCtx.diffPct >= 8 ? 'bg-link-gold/15 text-secondary' : 'bg-surface-container text-on-surface-variant'}`}>
@@ -693,84 +644,14 @@ export default async function FichaProyecto({ params }) {
             ) : null}
 
             {/* Datos y características (Facts & features estilo Zillow) */}
-            <div className="mb-14">
-              <h2 className="ds-h2 mb-4">Datos y características</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {grupoDesarrollo.length > 0 && (
-                  <div className="border border-outline-variant rounded-xl p-5">
-                    <h3 className="font-label-caps text-label-caps text-primary mb-3 flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[18px] text-link-gold">apartment</span> Desarrollo
-                    </h3>
-                    <dl className="space-y-2">
-                      {grupoDesarrollo.map(([k, v]) => (
-                        <div key={k} className="flex justify-between gap-4 text-[14px]">
-                          <dt className="text-on-surface-variant">{k}</dt>
-                          <dd className="text-primary font-medium text-right">
-                            {k === 'Desarrolladora' && devHref
-                              ? <Link href={devHref} className="text-secondary underline underline-offset-2 hover:text-primary">{v}</Link>
-                              : k === 'Comercializa' && inmoHref
-                              ? <Link href={inmoHref} className="text-secondary underline underline-offset-2 hover:text-primary">{v}</Link>
-                              : v}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                )}
-                {grupoFinanciacion.length > 0 && (
-                  <div className="border border-outline-variant rounded-xl p-5">
-                    <h3 className="font-label-caps text-label-caps text-primary mb-3 flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[18px] text-link-gold">payments</span> Financiación
-                    </h3>
-                    <dl className="space-y-2">
-                      {grupoFinanciacion.map(([k, v]) => (
-                        <div key={k} className="flex justify-between gap-4 text-[14px]">
-                          <dt className="text-on-surface-variant">{k}</dt>
-                          <dd className="text-primary font-medium text-right">{v}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                )}
-                {grupoUbicacion.length > 0 && (
-                  <div className="border border-outline-variant rounded-xl p-5">
-                    <h3 className="font-label-caps text-label-caps text-primary mb-3 flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[18px] text-link-gold">location_on</span> Ubicación
-                    </h3>
-                    <dl className="space-y-2">
-                      {grupoUbicacion.map(([k, v]) => (
-                        <div key={k} className="flex justify-between gap-4 text-[14px]">
-                          <dt className="text-on-surface-variant">{k}</dt>
-                          <dd className="text-primary font-medium text-right">{v}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                )}
-                {obraPct != null && (
-                  <div className="border border-outline-variant rounded-xl p-5">
-                    <h3 className="font-label-caps text-label-caps text-primary mb-3 flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[18px] text-link-gold">construction</span> Avance de obra
-                    </h3>
-                    <div className="flex justify-between items-baseline mb-2">
-                      <span className="text-[14px] text-on-surface-variant">Progreso</span>
-                      <span className="ds-h2">{obraPct}%</span>
-                    </div>
-                    <div className="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
-                      <div className="h-full bg-link-gold" style={{ width: `${obraPct}%` }} />
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
+            <DatosGrupos obraPct={obraPct} grupos={[
+              { titulo: 'Desarrollo', icon: 'apartment', filas: grupoDesarrollo.map(([k, v]) => [k, v, k === 'Desarrolladora' ? devHref : k === 'Comercializa' ? inmoHref : null]) },
+              { titulo: 'Financiación', icon: 'payments', filas: grupoFinanciacion },
+              { titulo: 'Ubicación', icon: 'location_on', filas: grupoUbicacion },
+            ]} />
 
             {/* Mapa */}
-            <div className="mb-4">
-              <h2 className="ds-h2 mb-4">Ubicación</h2>
-              <div className="h-[380px] rounded-xl overflow-hidden border border-outline-variant">
-                <iframe title={`Mapa de ${nombre}`} src={mapSrc} className="w-full h-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-              </div>
-            </div>
+            <UbicacionMapa nombre={nombre} mapSrc={mapSrc} />
 
             {/* Plan de pago estructurado (diferenciador). Timeline si hay datos; si no, el texto libre. */}
             <EsquemaPago pasos={esquemaPasos} textoLibre={cuotasReal} />
@@ -779,22 +660,10 @@ export default async function FichaProyecto({ params }) {
             <TipologiasTabla unidades={unidades} />
 
             {/* Lo destacado (amenities) */}
-            {amenities.length > 0 && (
-              <div className="mb-14">
-                <h2 className="ds-h2 mb-4">Lo destacado</h2>
-                <div className="flex flex-wrap gap-2.5">
-                  {amenities.map((a, idx) => (
-                    <span key={idx} className="px-3.5 py-2 bg-surface-container border border-outline-variant rounded-full text-[13px] flex items-center gap-1.5 text-primary">
-                      <span className="material-symbols-outlined text-[16px] text-link-gold">check_circle</span> {a}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
+            <Destacado amenities={amenities} />
 
             {/* Descripción (texto, después de los datos rápidos; colapsable para no saturar) */}
-            <div className="mb-14">
-              <h2 className="ds-h2 mb-4">Sobre este desarrollo</h2>
+            <SobreProyecto>
               {contenido ? (
                 <Descripcion html={contenido} />
               ) : (
@@ -802,11 +671,11 @@ export default async function FichaProyecto({ params }) {
                   {nombre} es un desarrollo en pozo en {barrio}. Cargá la descripción, el render y los datos comerciales para completar esta ficha.
                 </p>
               )}
-            </div>
+            </SobreProyecto>
 
             {/* Legal / Rentabilidad (prose, solo si hay dato) */}
             {legal && (
-              <div className="mb-14">
+              <div id="ficha-legal" className="mb-14">
                 <h2 className="ds-h2 mb-4 flex items-center gap-2">
                   <span className="material-symbols-outlined text-link-gold">verified_user</span> Estructura legal y seguridad
                 </h2>
@@ -818,7 +687,7 @@ export default async function FichaProyecto({ params }) {
               </div>
             )}
             {rentabilidad && (
-              <div className="mb-14">
+              <div id="ficha-rentabilidad" className="mb-14">
                 <h2 className="ds-h2 mb-4 flex items-center gap-2">
                   <span className="material-symbols-outlined text-link-gold">trending_up</span> Proyección de rentabilidad
                 </h2>
@@ -868,7 +737,7 @@ export default async function FichaProyecto({ params }) {
             {/* Calculadora: bajó del sidebar al cuerpo. Acá es "ajustá los supuestos",
                 el titular ya lo dio el bloque de brecha más arriba. */}
             {precioM2Num && comparableNum ? (
-              <div className="mb-4">
+              <div id="ficha-calculadora" className="mb-4">
                 <h2 className="ds-h2 mb-4">Simulá tu inversión</h2>
                 <Calculadora precioNum={precioM2Num} comparableNum={comparableNum} />
               </div>
@@ -876,6 +745,7 @@ export default async function FichaProyecto({ params }) {
 
             {/* Alerta contextual (fuente 'ficha'): card clara, debajo de la descripción, para no
                 competir con los CTAs de contacto del sidebar. zonas = barrio, presupuesto ≈ precio. */}
+            <div id="ficha-alerta">
             <AlertaCTA
               variant="soft"
               fuente="ficha"
@@ -886,71 +756,19 @@ export default async function FichaProyecto({ params }) {
               texto={`Te escribimos sólo si hay novedades de ${nombre} o un lanzamiento parecido${barrio && barrio !== 'Buenos Aires' ? ` en ${barrio}` : ''}. Sin spam, baja con un clic.`}
               cta="Avisame"
             />
+            </div>
 
             {/* BLOQUE 3 — Checklist de due diligence del proyecto. El bloque más anti-portal:
                 mostramos qué verificar antes de comprar en pozo y qué dato tenemos de ESTE proyecto.
                 Los "—" (faltantes) son motivos concretos para pedirle al asesor. */}
-            <details className="mb-14 rounded-md border border-outline-variant bg-white p-6 md:p-8 group/dd">
-              <summary className="flex items-center justify-between gap-3 cursor-pointer list-none">
-                <h2 className="ds-h2 flex items-center gap-2">
-                  <span className="material-symbols-outlined text-link-gold">fact_check</span> Qué verificar antes de comprar
-                </h2>
-                <span className="flex items-center gap-2 text-[12px] text-on-surface-variant">{dueOk}/{dueItems.length} con dato <span className="material-symbols-outlined text-[20px] transition-transform group-open/dd:rotate-180">expand_more</span></span>
-              </summary>
-              <div className="mt-3">
-              <p className="text-[13px] text-on-surface-variant mb-4">
-                Somos un sitio de análisis independiente: te mostramos lo que hay que chequear en pozo y qué dato tenemos de este proyecto. Lo que falta, lo pedís y te lo conseguimos.
-              </p>
-              <ul className="space-y-2.5">
-                {dueItems.map((it) => (
-                  <li key={it.k} className="flex items-start gap-3 text-[14px]">
-                    <span className={`material-symbols-outlined text-[20px] mt-0.5 ${it.ok ? 'text-green-700' : 'text-on-surface-variant/50'}`}>
-                      {it.ok ? 'check_circle' : 'radio_button_unchecked'}
-                    </span>
-                    <span className="flex-1">
-                      <span className={it.ok ? 'text-primary' : 'text-on-surface-variant'}>{it.k}</span>
-                      {!it.ok && (
-                        <span className="block sm:inline sm:ml-2 mt-1 sm:mt-0">
-                          <CTAContextual nombre={nombre} slug={d.slug} barrio={barrio} precio={precioDesdeNum} pedido={it.pedido} label="Pedir este dato" icon="forum" />
-                        </span>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="text-[12px] text-on-surface-variant mt-4">
-                Ver también nuestras guías de <a href="/que-revisar-antes-de-comprar-en-pozo-checklist-due-diligence/" className="text-secondary hover:underline">due diligence</a> y <a href="/fideicomiso-al-costo-vs-llave-en-mano-departamentos-en-pozo/" className="text-secondary hover:underline">fideicomiso vs. SA</a>.
-              </p>
-              </div>
-            </details>
+            <ChecklistFicha items={dueItems} nombre={nombre} slug={d.slug} barrio={barrio} precio={precioDesdeNum} />
 
             {/* BLOQUE 8 — Preguntas frecuentes (contenido visible que matchea el schema FAQPage;
                 captura long-tail "{proyecto} precio/quién desarrolla/cuándo entrega" + AEO). */}
-            {faqs.length ? (
-              <section className="mb-14">
-                <h2 className="ds-h2 mb-4 flex items-center gap-2">
-                  <span className="material-symbols-outlined text-link-gold">quiz</span> Preguntas frecuentes sobre {nombre}
-                </h2>
-                <div className="border-y border-outline-variant divide-y divide-outline-variant">
-                  {faqs.map((f, i) => (
-                    <details key={i} className="group py-3">
-                      <summary className="cursor-pointer list-none flex items-start justify-between gap-3 font-medium text-primary">
-                        <span>{f.q}</span>
-                        <span className="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
-                      </summary>
-                      <p className="text-body-md text-on-surface-variant mt-2 leading-relaxed">{f.a}</p>
-                    </details>
-                  ))}
-                </div>
-              </section>
-            ) : null}
+            <FaqFicha nombre={nombre} faqs={faqs} />
 
             {/* Disclaimer independencia (E-E-A-T / YMYL) */}
-            <p className="text-[12px] text-on-surface-variant leading-relaxed border-t border-outline-variant pt-4 mt-6">
-              Análisis independiente con fines informativos. Los datos son de fuentes públicas y de la comercializadora,
-              pueden variar y no constituyen asesoramiento financiero ni oferta comercial. Verificá precios, plazos y
-              condiciones legales antes de invertir. Las imágenes son de referencia, gentileza de la desarrolladora o de fuentes públicas; los derechos pertenecen a sus autores.
-            </p>
+            <DisclaimerFicha />
 
             {/* Intake: si el que mira es la desarrolladora/comercializadora, que cargue o actualice hablando. */}
             <IntakeLauncher variant="banner" />
@@ -986,7 +804,7 @@ export default async function FichaProyecto({ params }) {
         </div>
 
         {/* Interlinking: carrusel de proyectos similares (mismo barrio / precio) */}
-        <ProyectosSimilares items={similares} barrio={barrio} />
+        <div id="ficha-similares"><ProyectosSimilares items={similares} barrio={barrio} /></div>
       </Container>
     </>
   );
