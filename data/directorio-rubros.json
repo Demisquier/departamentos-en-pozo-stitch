@@ -386,6 +386,38 @@
  ],
  "pisos-y-revestimientos": [
   {
+   "nombre": "The Flooring Company",
+   "slug": "the-flooring-company",
+   "zona": "CABA · GBA · envíos a todo el país",
+   "zonaKeys": [
+    "caba",
+    "gba",
+    "nacional"
+   ],
+   "servicios": [
+    "Pisos laminados",
+    "Vinílicos",
+    "Madera",
+    "Porcelanato",
+    "Revestimientos de pared y techo",
+    "Decks y exterior",
+    "Terminaciones"
+   ],
+   "web": "https://theflooringco.com.ar",
+   "showroom": "Belgrano (Olazábal 1458) y Paternal (Boyacá 2030), CABA",
+   "mayorista": true,
+   "email": "ventas@theflooringco.com.ar",
+   "whatsapp": "5491128446446",
+   "desc": "Importa, fabrica y tiene stock propio de pisos, revestimientos y exteriores desde 2011: más de 700 productos en 16 categorías, centro de distribución de 3.200 m² en Don Torcuato y dos showrooms en CABA. Marca propia Novel Wall Panel® (revestimiento decorativo interior). Envíos a todo el país y tienda online.",
+   "galeria": [
+    {
+     "src": "https://theflooringco.com.ar/og.jpg",
+     "alt": "The Flooring Company — ambiente con piso, revestimiento de pared y techo de madera"
+    }
+   ],
+   "fuente": "theflooringco.com.ar (sitio oficial, 29/12/2026)"
+  },
+  {
    "nombre": "Cerámica Alberdi",
    "zona": "Nacional",
    "zonaKeys": [
