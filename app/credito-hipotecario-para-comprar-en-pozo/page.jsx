@@ -4,6 +4,7 @@
 // siempre remitimos a confirmar en el banco. No es asesoramiento financiero.
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import AlertaCTA from "../_ui/AlertaCTA";
@@ -41,10 +42,13 @@ export default function CreditoPozoPage() {
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-4xl">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-4xl">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Financiación · actualizado dic 2026</p>
+        <h1 className="ds-title mt-4">Crédito hipotecario para comprar en pozo</h1>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12 max-w-4xl">
       <JsonLd data={schema} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">Financiación · actualizado dic 2026</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Crédito hipotecario para comprar en pozo</h1>
 
       <div id="respuesta" className="mt-6 border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl">
         <p className="text-body-lg text-primary">
@@ -112,5 +116,6 @@ export default function CreditoPozoPage() {
       <Faq items={FAQ} title="Preguntas frecuentes" />
       <div className="mt-12"><AlertaCTA fuente="credito-pozo" /></div>
     </Container>
+    </>
   );
 }

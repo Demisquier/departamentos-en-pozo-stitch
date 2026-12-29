@@ -2,6 +2,7 @@
 // GEO: respuesta corta con dato fechado + tabla + metodología + Dataset/FAQPage schema.
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import AlertaCTA from "../_ui/AlertaCTA";
@@ -53,10 +54,13 @@ export default async function PrecioPozoPage() {
   ];
 
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-5xl">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-5xl">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Índice propio · {mes}</p>
+        <h1 className="ds-title mt-4">Precio de departamentos en pozo en CABA por barrio</h1>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12 max-w-5xl">
       <JsonLd data={schema} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">Índice propio · {mes}</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Precio de departamentos en pozo en CABA por barrio</h1>
 
       <div id="respuesta" className="mt-6 border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl">
         <p className="text-body-lg text-primary">
@@ -132,5 +136,6 @@ export default async function PrecioPozoPage() {
       <Faq items={faq} title="Preguntas frecuentes" />
       <div className="mt-12"><AlertaCTA fuente="precio-pozo" /></div>
     </Container>
+    </>
   );
 }

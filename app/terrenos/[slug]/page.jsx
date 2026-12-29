@@ -8,15 +8,22 @@ import { Container, Breadcrumbs, Badge, Stat, ListingCard } from "../../_ui/ds";
 import Galeria from "../../desarrollos-inmobiliarios/[slug]/Galeria";
 import FormAvisoTerreno from "../FormAvisoTerreno";
 import { SITE } from "../../../lib/constants";
-import { terrenos, terrenoPorSlug, usdTxt, m2Txt, incidenciaDe, usdM2Terreno } from "../../../lib/terrenos";
+import { terrenos, terrenoPorSlug, usdTxt, m2Txt, incidenciaDe, usdM2Terreno, zonasTerreno, zonaTerrenoPorSlug, paraListado } from "../../../lib/terrenos";
+import { CardTerreno } from "../ListadoTerrenos";
+import LandingZonaTerrenos, { metadataZona } from "../LandingZona";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  const t = terrenos();
-  return t.length ? t.map((x) => ({ slug: x.slug })) : [{ slug: "_sin-terrenos" }];
+  // Misma ruta para fichas ("terreno-…") y landings por zona/barrio ("almagro", "capital-federal"…).
+  const t = terrenos().map((x) => ({ slug: x.slug }));
+  const z = zonasTerreno().map((x) => ({ slug: x.slug }));
+  const all = [...t, ...z];
+  return all.length ? all : [{ slug: "_sin-terrenos" }];
 }
 
 export function generateMetadata({ params }) {
+  const z = zonaTerrenoPorSlug(params.slug);
+  if (z) return metadataZona(z);
   const t = terrenoPorSlug(params.slug);
   if (!t) return { robots: { index: false, follow: false } };
   const titulo = t.titulo || `Terreno en ${t.barrio}`;
@@ -31,6 +38,8 @@ export function generateMetadata({ params }) {
 }
 
 export default function FichaTerreno({ params }) {
+  const z = zonaTerrenoPorSlug(params.slug);
+  if (z) return <LandingZonaTerrenos z={z} />;
   const t = terrenoPorSlug(params.slug);
   if (!t) notFound();
   const titulo = t.titulo || `Terreno en ${t.barrio}`;
@@ -49,7 +58,10 @@ export default function FichaTerreno({ params }) {
     ["Ubicación", ubic],
     ["Estado", t.estado === "reservado" ? "Reservado" : "Disponible"],
   ];
-  const mapa = t.lat && t.lng ? `https://maps.google.com/maps?q=${t.lat},${t.lng}&z=16&output=embed` : null;
+  // Coordenadas aproximadas (centro de barrio) → el mapa busca la dirección publicada por la inmobiliaria.
+  const qDir = t.direccionAprox ? `${t.direccionAprox}, ${t.barrio}, ${t.zona === "CABA" ? "CABA" : t.partido || "Buenos Aires"}, Argentina` : null;
+  const mapa = t.coordAprox && qDir ? `https://maps.google.com/maps?q=${encodeURIComponent(qDir)}&z=16&output=embed`
+    : t.lat && t.lng ? `https://maps.google.com/maps?q=${t.lat},${t.lng}&z=16&output=embed` : null;
   const similares = terrenos()
     .filter((x) => x.slug !== t.slug)
     .map((x) => ({ x, s: (x.barrio === t.barrio ? 0 : x.zona === t.zona ? 1 : 2) * 1e7 + Math.abs((x.precioUsd || 0) - (t.precioUsd || 0)) }))
@@ -58,7 +70,7 @@ export default function FichaTerreno({ params }) {
     "@context": "https://schema.org", "@type": "Place", name: titulo, url: `${SITE}/terrenos/${t.slug}/`,
     description: t.descripcion || undefined, image: (t.fotos || []).slice(0, 3),
     address: { "@type": "PostalAddress", streetAddress: t.direccionAprox || undefined, addressLocality: t.barrio, addressRegion: t.zona === "CABA" ? "Ciudad Autónoma de Buenos Aires" : "Buenos Aires", addressCountry: "AR" },
-    ...(t.lat && t.lng ? { geo: { "@type": "GeoCoordinates", latitude: t.lat, longitude: t.lng } } : {}),
+    ...(t.lat && t.lng && !t.coordAprox ? { geo: { "@type": "GeoCoordinates", latitude: t.lat, longitude: t.lng } } : {}),
     ...(t.m2 ? { additionalProperty: [{ "@type": "PropertyValue", name: "Superficie del lote", value: t.m2, unitCode: "MTK" }] } : {}),
   };
   return (
@@ -92,7 +104,7 @@ export default function FichaTerreno({ params }) {
 
           {t.descripcion && (
             <section className="mt-8">
-              <h2 className="ds-eyebrow mb-3">Descripción de la inmobiliaria</h2>
+              <h2 className="ds-eyebrow mb-3">Descripción</h2>
               <p className="leading-relaxed text-on-surface">{t.descripcion}</p>
             </section>
           )}
@@ -149,17 +161,7 @@ export default function FichaTerreno({ params }) {
         <section className="mt-16" aria-labelledby="sim">
           <h2 id="sim" className="ds-h2 text-primary mb-6">Otros terrenos</h2>
           <ul className="ds-grid">
-            {similares.map((x) => {
-              const ix = incidenciaDe(x);
-              return (
-                <li key={x.slug} className="list-none">
-                  <ListingCard href={`/terrenos/${x.slug}/`} media={(x.fotos || [])[0] ? { src: x.fotos[0], alt: x.titulo } : null}
-                    badges={<Badge tone="dark">Terreno</Badge>} title={x.titulo} subtitle={[x.barrio, x.zona].filter(Boolean).join(" · ")}
-                    meta={[x.m2 && { icon: "square_foot", label: m2Txt(x.m2) }, ix && { icon: "query_stats", label: `Inc. USD ${ix.valor}/m²` }]}
-                    kicker="Precio" value={usdTxt(x.precioUsd)} />
-                </li>
-              );
-            })}
+            {paraListado(similares).map((x) => <li key={x.slug} className="list-none"><CardTerreno t={x} /></li>)}
           </ul>
         </section>
       )}

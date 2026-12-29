@@ -4,6 +4,7 @@ import { mapDesarrollos } from '../../lib/catalogo';
 import { conSellos, METODOLOGIA_URL } from '../../lib/sellos';
 import CatalogoFiltros from '../desarrollos-inmobiliarios/CatalogoFiltros';
 import Container from '../_ui/Container';
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from '../_ui/JsonLd';
 import Faq from '../_ui/Faq';
 
@@ -38,24 +39,28 @@ export default async function Page() {
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ];
   return (
-    <Container as="main" className="py-10 md:py-14">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
+        <nav className="text-[13px] text-on-surface-variant mb-8 flex flex-wrap gap-1.5" aria-label="Ruta de navegación">
+          <Link href="/" className="hover:text-secondary">Inicio</Link><span>/</span>
+          <Link href="/desarrollos-inmobiliarios/" className="hover:text-secondary">Desarrollos inmobiliarios</Link><span>/</span>
+          <span className="text-primary">De desarrolladoras confiables</span>
+        </nav>
+        <h1 className="ds-title">
+          {items.length} departamentos en pozo de desarrolladoras e inmobiliarias confiables
+        </h1>
+        <p className="ds-lead mt-4">
+          Proyectos cuya desarrolladora o inmobiliaria tiene <strong>sello de confianza verificado</strong> con fuentes públicas.
+          Mirá el <Link href="/ranking-desarrolladoras-confiables/" className="underline text-secondary">ranking de desarrolladoras</Link>, el de{' '}
+          <Link href="/ranking-inmobiliarias-confiables/" className="underline text-secondary">inmobiliarias</Link> y{' '}
+          <Link href={METODOLOGIA_URL} className="underline text-secondary">cómo verificamos</Link>.
+        </p>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12">
       <JsonLd data={schema} />
-      <nav className="text-[13px] text-on-surface-variant mb-5 flex flex-wrap gap-1.5" aria-label="Ruta de navegación">
-        <Link href="/" className="hover:text-secondary">Inicio</Link><span>/</span>
-        <Link href="/desarrollos-inmobiliarios/" className="hover:text-secondary">Desarrollos inmobiliarios</Link><span>/</span>
-        <span className="text-primary">De desarrolladoras confiables</span>
-      </nav>
-      <h1 className="font-headline-md text-headline-md md:text-[30px] serif text-primary leading-tight">
-        {items.length} departamentos en pozo de desarrolladoras e inmobiliarias confiables
-      </h1>
-      <p className="mt-3 mb-6 text-on-surface-variant max-w-3xl">
-        Proyectos cuya desarrolladora o inmobiliaria tiene <strong>sello de confianza verificado</strong> con fuentes públicas.
-        Mirá el <Link href="/ranking-desarrolladoras-confiables/" className="underline text-secondary">ranking de desarrolladoras</Link>, el de{' '}
-        <Link href="/ranking-inmobiliarias-confiables/" className="underline text-secondary">inmobiliarias</Link> y{' '}
-        <Link href={METODOLOGIA_URL} className="underline text-secondary">cómo verificamos</Link>.
-      </p>
       <CatalogoFiltros items={items} />
       <Faq items={FAQ} title="Preguntas frecuentes" />
     </Container>
+    </>
   );
 }

@@ -124,7 +124,7 @@ export default async function CorralonesPage() {
         <AlertaCTA titulo="¿Vas a construir o invertir en pozo?" texto="Activá una alerta y te avisamos cuando aparezca un nuevo proyecto en pozo que encaje con tu búsqueda, antes de que salga a los portales." cta="Activar mi alerta" />
 
         <p className="text-[12px] text-on-surface-variant mt-6 border-t border-outline-variant pt-4">
-          Actualizado agosto 2026 · Directorio de análisis independiente. Precios, stock y cobertura de cada proveedor pueden variar: verificá en la fuente oficial antes de comprar. No constituye asesoramiento comercial.
+          Actualizado diciembre 2026 · Directorio de análisis independiente. Precios, stock y cobertura de cada proveedor pueden variar: verificá en la fuente oficial antes de comprar. No constituye asesoramiento comercial.
         </p>
       </Container>
       </div>

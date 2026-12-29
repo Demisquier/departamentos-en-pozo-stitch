@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import Breadcrumb from "../_ui/Breadcrumb";
 import JsonLd from "../_ui/JsonLd";
 import { SELLOS_DEF, todasConSellos, inmoConSellos, fechaLarga } from "../../lib/sellos";
@@ -32,11 +33,14 @@ export default function Page() {
     ] },
   ];
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-3xl">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-3xl">
+        <Breadcrumb tone="light" sep="/" className="mb-6"
+          items={[{ name: "Inicio", href: "/" }, { name: "Ranking de desarrolladoras", href: "/ranking-desarrolladoras-confiables/" }, { name: "Metodología" }]} />
+        <h1 className="ds-title">Cómo verificamos a desarrolladoras e inmobiliarias</h1>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12 max-w-3xl">
       <JsonLd data={schema} />
-      <Breadcrumb tone="light" sep="/" className="mb-6"
-        items={[{ name: "Inicio", href: "/" }, { name: "Ranking de desarrolladoras", href: "/ranking-desarrolladoras-confiables/" }, { name: "Metodología" }]} />
-      <h1 className="font-headline-md text-headline-md md:text-display-lg text-primary leading-tight mb-4">Cómo verificamos a desarrolladoras e inmobiliarias</h1>
       <div className="text-body-lg text-on-surface-variant space-y-4">
         <p>Departamentos en Pozo es un portal independiente. Para ayudarte a decidir con confianza, otorgamos <strong>sellos</strong> a las desarrolladoras que pueden demostrar con fuentes públicas lo que dicen. Hoy hay <strong>{n} desarrolladoras</strong> y <strong>{ni} inmobiliarias</strong> con al menos un sello vigente (<Link href="/ranking-desarrolladoras-confiables/" className="underline">ver desarrolladoras</Link> · <Link href="/ranking-inmobiliarias-confiables/" className="underline">ver inmobiliarias</Link>).</p>
         <p>Tres principios: <strong>solo publicamos lo verificado</strong>, <strong>citamos la fuente de cada dato</strong> y <strong>no hablamos mal de nadie</strong> (no existe un "sello negativo" ni una lista de excluidas).</p>
@@ -74,5 +78,6 @@ export default function Page() {
       </div>
       <p className="text-[12px] text-on-surface-variant mt-8">Los sellos son información, no una recomendación de inversión. Antes de comprar en pozo, revisá el contrato y la documentación del proyecto con un profesional.</p>
     </Container>
+    </>
   );
 }

@@ -2,6 +2,7 @@
 // Ataca "departamentos en pozo en cuotas / financiados / en pesos" con inventario real.
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import ProjectCard from "../_ui/ProjectCard";
@@ -43,10 +44,13 @@ export default async function CuotasPage() {
   ];
 
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-6xl">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-6xl">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Financiación · {mes}</p>
+        <h1 className="ds-title mt-4">Departamentos en pozo en cuotas: {conCuotas.length} proyectos financiados en CABA y GBA</h1>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12 max-w-6xl">
       <JsonLd data={schema} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">Financiación · {mes}</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Departamentos en pozo en cuotas: {conCuotas.length} proyectos financiados en CABA y GBA</h1>
 
       <div className="mt-6 border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl max-w-4xl">
         <p className="text-body-lg text-primary">
@@ -90,5 +94,6 @@ export default async function CuotasPage() {
       <Faq items={faq} title="Preguntas frecuentes sobre comprar en pozo en cuotas" />
       <div className="mt-12"><AlertaCTA titulo="Avisame de nuevos proyectos con cuotas" fuente="pozo-cuotas" /></div>
     </Container>
+    </>
   );
 }

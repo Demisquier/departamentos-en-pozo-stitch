@@ -5,6 +5,7 @@
 import DirectorioDevs from "../desarrolladoras-inmobiliarias-en-capital-federal/DirectorioDevs";
 import { BARRIO_NOMBRE } from "../../lib/barrios";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import FilterChip from "../_ui/FilterChip";
 import { sanitizarHtml } from "../../lib/sanitizar";
@@ -26,21 +27,24 @@ export default function BarrioView({
       {/* Página de barrio: MISMO layout que el hub (ancho, prose). Contenido antes del
           marcador → directorio pre-filtrado (cards del hub) → contenido después. Si no
           hay directorio (barrio sin devs) se muestra el contenido completo, igual de ancho. */}
-      <Container as="main" className="py-10 md:py-14">
-        {/* Header estilo hub + chip de filtro: la página de barrio se siente el mismo
-            hub con un filtro aplicado, fácil de volver a "todas". */}
-        {!contenidoTieneH1 && (
-          <h1 className="ds-title mb-4">
-            Desarrolladoras en {BARRIO_NOMBRE[barrioSlug] || barrioSlug}
-          </h1>
-        )}
-        {usaDirectorioBarrio && (
-          <FilterChip
-            label={BARRIO_NOMBRE[barrioSlug] || barrioSlug}
-            backHref="/desarrolladoras-inmobiliarias-en-capital-federal/"
-            backLabel="Ver todas las desarrolladoras de CABA"
-          />
-        )}
+      {/* Header DS (marfil + hairline) + chip de filtro: mismo esqueleto que el hub. */}
+      {(!contenidoTieneH1 || usaDirectorioBarrio) && (
+        <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
+          {!contenidoTieneH1 && (
+            <h1 className="ds-title mb-4">
+              Desarrolladoras en {BARRIO_NOMBRE[barrioSlug] || barrioSlug}
+            </h1>
+          )}
+          {usaDirectorioBarrio && (
+            <FilterChip
+              label={BARRIO_NOMBRE[barrioSlug] || barrioSlug}
+              backHref="/desarrolladoras-inmobiliarias-en-capital-federal/"
+              backLabel="Ver todas las desarrolladoras de CABA"
+            />
+          )}
+        </PageHeaderDS>
+      )}
+      <Container as="main" className="py-10 md:py-12">
         {/* Directorio ARRIBA (igual que el hub): el listado filtrado va justo después
             del header/chip, y TODO el editorial del barrio queda debajo. Un solo cambio
             acá deja las 9 páginas de barrio "directory-first", sin salto respecto al hub. */}

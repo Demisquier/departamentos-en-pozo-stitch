@@ -3,6 +3,7 @@
 // una empresa que no aparece no tiene puntaje bajo, simplemente no tiene evidencia verificada todavía.
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import Breadcrumb from "../_ui/Breadcrumb";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
@@ -54,11 +55,14 @@ export default function Ranking2026() {
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-5xl">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-5xl">
+        <Breadcrumb tone="light" className="mb-4" items={[{ name: "Inicio", href: "/" }, { name: "Ranking de desarrolladoras confiables", href: "/ranking-desarrolladoras-confiables/" }, { name: "Ranking 2026" }]} />
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Edición anual · 2026</p>
+        <h1 className="ds-title mt-4">Ranking 2026 de desarrolladoras confiables</h1>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12 max-w-5xl">
       <JsonLd data={schema} />
-      <Breadcrumb tone="light" className="mb-4" items={[{ name: "Inicio", href: "/" }, { name: "Ranking de desarrolladoras confiables", href: "/ranking-desarrolladoras-confiables/" }, { name: "Ranking 2026" }]} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">Edición anual · 2026</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Ranking 2026 de desarrolladoras confiables</h1>
       <div className="mt-5 border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl leading-relaxed">
         <b>{lista.length} desarrolladoras</b> con evidencia pública verificada, ordenadas por un puntaje de 0 a 100 que solo suma por hechos comprobables: obras entregadas, premios, reconocimientos y situación en el BCRA. Sin pauta: nadie paga por aparecer.{verif ? <> Última verificación: {fechaLarga(verif)}.</> : null}
       </div>
@@ -93,5 +97,6 @@ export default function Ranking2026() {
       <Faq items={faq} title="Preguntas frecuentes" />
       <p className="mt-8 text-[12px] text-on-surface-variant">Información basada en fuentes públicas a la fecha de verificación. No constituye recomendación de inversión ni garantía sobre proyectos futuros.</p>
     </Container>
+    </>
   );
 }

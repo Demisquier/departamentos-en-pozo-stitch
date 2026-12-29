@@ -2,6 +2,7 @@
 // descripción del portal y contacto. Pensada para periodistas: todo lo que necesitan en una página.
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import { SITE } from "../../lib/wp";
 import { catalogoConSellos, statsPorBarrio, statsGlobal, statsEntradaPorBarrio, usd, mesAnio } from "../../lib/statsPozo";
@@ -38,13 +39,16 @@ export default async function PrensaPage() {
   };
 
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-4xl">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-4xl">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Prensa · {mes}</p>
+        <h1 className="ds-title mt-4">Datos del mercado de departamentos en pozo</h1>
+        <p className="ds-lead mt-4">
+          Departamentos en Pozo es un portal independiente que releva proyectos en pozo de CABA y GBA y publica un índice propio de precio por m² en pozo por barrio, un dato que hoy no publica ningún otro portal. Los números de esta página se actualizan automáticamente con el catálogo. Pueden citarse mencionando la fuente: <b>Departamentos en Pozo (departamentosenpozo.com.ar)</b>.
+        </p>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12 max-w-4xl">
       <JsonLd data={schema} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">Prensa · {mes}</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Datos del mercado de departamentos en pozo</h1>
-      <p className="mt-4 text-on-surface-variant leading-relaxed">
-        Departamentos en Pozo es un portal independiente que releva proyectos en pozo de CABA y GBA y publica un índice propio de precio por m² en pozo por barrio, un dato que hoy no publica ningún otro portal. Los números de esta página se actualizan automáticamente con el catálogo. Pueden citarse mencionando la fuente: <b>Departamentos en Pozo (departamentosenpozo.com.ar)</b>.
-      </p>
 
       <h2 className="font-headline-sm text-headline-sm text-primary mt-10">Datos citables de {mes}</h2>
       <ul className="mt-4 space-y-3">
@@ -71,5 +75,6 @@ export default async function PrensaPage() {
         <a className="underline" href="mailto:contacto@departamentosenpozo.com.ar?subject=Consulta%20de%20prensa">contacto@departamentosenpozo.com.ar</a> con el asunto &quot;Prensa&quot;.
       </p>
     </Container>
+    </>
   );
 }

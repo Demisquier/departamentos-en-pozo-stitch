@@ -2,6 +2,7 @@
 // con datos propios (n, USD/m², precio desde) + sección casas/dúplex. Ataca "pozo zona norte" y "casas en pozo".
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import ProjectCard from "../_ui/ProjectCard";
@@ -52,10 +53,13 @@ export default async function ZonaNortePage() {
   ];
 
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-6xl">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-6xl">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />GBA Norte · {mes}</p>
+        <h1 className="ds-title mt-4">Departamentos en pozo en Zona Norte: {items.length} proyectos en Vicente López, San Isidro, Tigre, Nordelta y Pilar</h1>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12 max-w-6xl">
       <JsonLd data={schema} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">GBA Norte · {mes}</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Departamentos en pozo en Zona Norte: {items.length} proyectos en Vicente López, San Isidro, Tigre, Nordelta y Pilar</h1>
 
       <div className="mt-6 border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl max-w-4xl">
         <p className="text-body-lg text-primary">
@@ -105,5 +109,6 @@ export default async function ZonaNortePage() {
       <Faq items={faq} title="Preguntas frecuentes sobre comprar en pozo en Zona Norte" />
       <div className="mt-12"><AlertaCTA titulo="Avisame de nuevos proyectos en Zona Norte" fuente="pozo-zona-norte" /></div>
     </Container>
+    </>
   );
 }

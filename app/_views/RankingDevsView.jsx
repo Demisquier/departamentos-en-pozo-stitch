@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import Breadcrumb from "../_ui/Breadcrumb";
 import JsonLd from "../_ui/JsonLd";
 import LogoAvatar from "../_ui/LogoAvatar";
@@ -53,15 +54,18 @@ export default function RankingDevsView({ tipo = null, path, h1, intro, faq = []
   ];
 
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-5xl">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-5xl">
+        <Breadcrumb tone="light" sep="/" className="mb-6"
+          items={[{ name: "Inicio", href: "/" }, { name: "Desarrolladoras", href: "/desarrolladoras-inmobiliarias-en-capital-federal/" }, { name: h1 }]} />
+        <h1 className="ds-title">{h1}</h1>
+        <p className="ds-lead mt-4">
+          Actualizado: {fechaLarga(verif || "2026-11-13")} · Próxima revisión cada 6 meses · {lista.length} desarrolladora{lista.length === 1 ? "" : "s"} con datos verificados
+        </p>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12 max-w-5xl">
       <JsonLd data={schema} />
-      <Breadcrumb tone="light" sep="/" className="mb-6"
-        items={[{ name: "Inicio", href: "/" }, { name: "Desarrolladoras", href: "/desarrolladoras-inmobiliarias-en-capital-federal/" }, { name: h1 }]} />
 
-      <h1 className="ds-title mb-3">{h1}</h1>
-      <p className="text-[13px] text-on-surface-variant mb-5">
-        Actualizado: {fechaLarga(verif || "2026-11-13")} · Próxima revisión cada 6 meses · {lista.length} desarrolladora{lista.length === 1 ? "" : "s"} con datos verificados
-      </p>
       {lista.length > 0 && (
         <div id="respuesta" className="border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl mb-8 max-w-3xl">
           <p className="text-body-lg text-primary">
@@ -123,6 +127,7 @@ export default function RankingDevsView({ tipo = null, path, h1, intro, faq = []
         </div>
       </nav>
     </Container>
+    </>
   );
 }
 

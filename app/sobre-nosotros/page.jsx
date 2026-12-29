@@ -5,6 +5,7 @@ import { BARRIO_ORDEN } from "../../lib/barrios";
 import { SITE, LOGO_URL } from "../../lib/constants";
 import Button from "../_ui/Button";
 import JsonLd from "../_ui/JsonLd";
+import PageHeaderDS from "../_ui/PageHeader";
 import { sanitizarInline } from "../../lib/sanitizar";
 
 // E-E-A-T: identidad y autoridad del equipo detrás del análisis. Líder real con perfil verificable.
@@ -72,24 +73,17 @@ export default async function SobreNosotrosPage() {
     <div className="overflow-x-hidden">
       <JsonLd data={SCHEMA} />
       {/* Hero */}
-      <header className="relative py-28 md:py-36 flex items-center overflow-hidden bg-primary-container">
-        <div className="absolute inset-0 hero-gradient z-10" />
-        <div className="relative z-20 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full">
-          <div className="max-w-2xl">
-            <span className="text-secondary-fixed font-label-caps tracking-[0.2em] mb-4 block">
-              INDEPENDENCIA &amp; CRITERIO
-            </span>
-            <h1
-              className="text-white font-display-lg text-display-lg mb-6 leading-tight"
-              dangerouslySetInnerHTML={{ __html: sanitizarInline(titulo) }}
-            />
-            <p className="text-on-primary-container font-body-lg text-body-lg max-w-xl">
-              Somos un portal de análisis independiente de departamentos en pozo en CABA. No vendemos, no
-              intermediamos y no cobramos comisión. Publicamos el dato que necesitás para decidir por vos mismo.
-            </p>
-          </div>
-        </div>
-      </header>
+      <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Independencia &amp; criterio</p>
+        <h1
+          className="ds-title mt-4"
+          dangerouslySetInnerHTML={{ __html: sanitizarInline(titulo) }}
+        />
+        <p className="ds-lead mt-4">
+          Somos un portal de análisis independiente de departamentos en pozo en CABA. No vendemos, no
+          intermediamos y no cobramos comisión. Publicamos el dato que necesitás para decidir por vos mismo.
+        </p>
+      </PageHeaderDS>
 
       {/* Stats */}
       <section className="py-20 bg-white">
@@ -101,9 +95,9 @@ export default async function SobreNosotrosPage() {
               [String(nDevs), "DESARROLLADORAS RELEVADAS"],
               ["100%", "INDEPENDIENTE"],
             ].map(([n, l]) => (
-              <div key={l} className="p-8 border border-outline-variant rounded-lg flex flex-col justify-center items-center text-center">
-                <span className="text-secondary font-display-lg text-display-lg mb-2">{n}</span>
-                <span className="font-label-caps text-on-surface-variant text-[12px]">{l}</span>
+              <div key={l} className="p-8 border border-[#E5E0D5] rounded-md bg-white flex flex-col justify-center items-center text-center">
+                <span className="font-serif text-[#0B1530] text-[40px] md:text-[48px] leading-none mb-3">{n}</span>
+                <span className="ds-eyebrow !text-[#6E6A60] !text-[11px]">{l}</span>
               </div>
             ))}
           </div>

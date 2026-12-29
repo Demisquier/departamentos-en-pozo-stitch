@@ -1,6 +1,7 @@
 // /uruguay/vivienda-promovida/ — Guía de la Ley 18.795 con fuentes oficiales + proyectos promovidos.
 import Link from "next/link";
 import Container from "../../_ui/Container";
+import PageHeaderDS from "../../_ui/PageHeader";
 import JsonLd from "../../_ui/JsonLd";
 import Faq from "../../_ui/Faq";
 import { GridUY, NavUY, AvisoUY } from "../_ui";
@@ -30,11 +31,14 @@ export default function ViviendaPromovida() {
     ["¿Va a cambiar la ley?", "En agosto de 2025 el Ministerio de Vivienda anunció cambios (tope de unidades por proyecto, foco en ingresos medios y medio-bajos). Al cierre de 2026 no encontramos el decreto publicado: los proyectos ya declarados mantienen su declaratoria, pero conviene confirmarlo con la desarrolladora y un escribano."],
   ];
   return (
-    <Container as="main" className="py-10 md:py-14">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Guía · Uruguay</p>
+        <h1 className="ds-title mt-4">Vivienda Promovida en Uruguay: qué beneficios tiene de verdad</h1>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">Guía · Uruguay</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Vivienda Promovida en Uruguay: qué beneficios tiene de verdad</h1>
-      <div className="mt-8"><NavUY actual="/uruguay/vivienda-promovida/" /></div>
+      <div className="mb-8"><NavUY actual="/uruguay/vivienda-promovida/" /></div>
       <div className="max-w-3xl space-y-5 leading-relaxed text-on-surface">
         <p>La <a className="underline" href={F.ley} target="_blank" rel="noopener">Ley 18.795</a> (2011) creó un régimen de beneficios impositivos para proyectos de vivienda declarados promovidos. Es la razón por la que gran parte de la oferta en pozo de Montevideo se concentra en barrios como Cordón, Centro, Tres Cruces y La Blanqueada. Muchas publicidades lo resumen como &quot;10 años sin impuestos&quot;; la letra fina es más matizada.</p>
         <h2 className="font-headline-sm text-headline-sm text-primary pt-2">Los beneficios, uno por uno</h2>
@@ -54,5 +58,6 @@ export default function ViviendaPromovida() {
       <Faq items={faq} title="Preguntas frecuentes" />
       <AvisoUY />
     </Container>
+    </>
   );
 }

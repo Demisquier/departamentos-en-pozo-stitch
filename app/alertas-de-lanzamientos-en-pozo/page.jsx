@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE } from "../../lib/wp";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import AlertasForm from "./AlertasForm";
@@ -32,24 +33,18 @@ export default function AlertasPage() {
     <div className="min-h-screen">
       <JsonLd data={schema} />
 
-      {/* Hero */}
-      <section className="relative w-full overflow-hidden bg-primary-container">
-        <div className="absolute inset-0 z-0 brightness-50 bg-primary-container" />
-        <Container className="relative z-10 py-20 text-center">
-          <span className="font-label-caps text-secondary-fixed tracking-widest block mb-4 uppercase">
-            Acceso anticipado
-          </span>
-          <h1 className="text-display-lg-mobile md:text-display-lg font-display-lg text-white max-w-3xl mx-auto">
-            Enterate primero de los proyectos en pozo que te importan
-          </h1>
-          <p className="text-white/85 text-body-lg max-w-2xl mx-auto mt-6">
-            Deja tu email y te avisamos cuando aparece un lanzamiento que encaja con tu barrio, tu presupuesto y la etapa de obra que buscas. Antes de que salga a los portales.
-          </p>
-        </Container>
-      </section>
+      <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Acceso anticipado</p>
+        <h1 className="ds-title mt-4">
+          Enterate primero de los proyectos en pozo que te importan
+        </h1>
+        <p className="ds-lead mt-4">
+          Deja tu email y te avisamos cuando aparece un lanzamiento que encaja con tu barrio, tu presupuesto y la etapa de obra que buscas. Antes de que salga a los portales.
+        </p>
+      </PageHeaderDS>
 
       {/* Form + valor */}
-      <Container as="section" className="py-16 -mt-10 relative z-20">
+      <Container as="section" className="py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
           <div className="lg:col-span-7">
             <AlertasForm />

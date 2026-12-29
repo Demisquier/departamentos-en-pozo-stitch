@@ -2,6 +2,7 @@
 // + puente a conversión: proyectos en pozo en las zonas de mayor renta.
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import AlertaCTA from "../_ui/AlertaCTA";
@@ -37,10 +38,13 @@ export default async function RentabilidadPage() {
   ];
 
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-5xl">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-5xl">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Inversión · datos {M.mes}</p>
+        <h1 className="ds-title mt-4">Rentabilidad del alquiler en CABA por barrio ({M.mes})</h1>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12 max-w-5xl">
       <JsonLd data={schema} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">Inversión · datos {M.mes}</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Rentabilidad del alquiler en CABA por barrio ({M.mes})</h1>
       <div id="respuesta" className="mt-6 border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl">
         <p className="text-body-lg text-primary"><strong>Respuesta rápida:</strong> la renta bruta del alquiler en CABA es <strong>{pct(M.rentaCaba)} anual</strong> ({String(M.aniosRecupero).replace(".", ",")} años para recuperar la inversión). Los barrios que más rinden son {M.topRenta.join(" y ")} ({M.rentaMax[0]}: {pct(M.rentaMax[1])}) y el que menos, {M.rentaMin[0]} ({pct(M.rentaMin[1])}). Fuente: {M.fuente}, {M.mes}.</p>
       </div>
@@ -83,5 +87,6 @@ export default async function RentabilidadPage() {
       <p className="text-[12px] text-on-surface-variant mt-6">Información orientativa, no constituye asesoramiento financiero.</p>
       <div className="mt-10"><AlertaCTA fuente="rentabilidad" /></div>
     </Container>
+    </>
   );
 }

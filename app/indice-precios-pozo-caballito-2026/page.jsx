@@ -2,6 +2,7 @@ import { tituloSEO } from "../../lib/seo";
 import { getPageBySlug } from "../../lib/wp";
 import { SITE } from "../../lib/constants";
 import { sanitizarHtml, sanitizarInline } from "../../lib/sanitizar";
+import PageHeaderDS from "../_ui/PageHeader";
 
 const SLUG = "indice-precios-pozo-caballito-2026";
 
@@ -25,16 +26,13 @@ export default async function IndicePreciosPage() {
   const bodyHtml = page?.content?.rendered || "";
 
   return (
-    <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-20">
-      {/* Header Section */}
-      <section className="mb-16 border-b border-outline-variant pb-12">
+    <>
+      <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
           <div className="max-w-3xl">
-            <span className="text-label-caps font-label-caps text-secondary mb-4 block uppercase">
-              Reporte de Mercado Trimestral
-            </span>
+            <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Reporte de Mercado Trimestral</p>
             <h1
-              className="text-display-lg-mobile md:text-display-lg font-display-lg text-primary mb-4 leading-tight"
+              className="ds-title mt-4 mb-4"
               dangerouslySetInnerHTML={{ __html: sanitizarInline(titleHtml) }}
             />
             <div className="flex flex-wrap gap-6 text-on-surface-variant">
@@ -51,17 +49,18 @@ export default async function IndicePreciosPage() {
             </div>
           </div>
           <div className="flex gap-3">
-            <button className="border border-secondary text-secondary px-4 py-2 flex items-center gap-2 rounded-lg hover:bg-surface-container transition-colors">
+            <button className="ds-btn ds-btn--secondary">
               <span className="material-symbols-outlined">download</span>
               <span className="font-label-md uppercase tracking-wider">PDF</span>
             </button>
-            <button className="bg-secondary text-white px-4 py-2 flex items-center gap-2 rounded-lg hover:opacity-90 transition-opacity">
+            <button className="ds-btn ds-btn--primary">
               <span className="material-symbols-outlined">share</span>
               <span className="font-label-md uppercase tracking-wider">Citar</span>
             </button>
           </div>
         </div>
-      </section>
+      </PageHeaderDS>
+    <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-16">
 
       {/* Contenido real de WordPress (datos/tablas) con estética Stitch.
           No se inventan cifras: se renderiza el cuerpo tal cual viene de WP. */}
@@ -113,5 +112,6 @@ export default async function IndicePreciosPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }

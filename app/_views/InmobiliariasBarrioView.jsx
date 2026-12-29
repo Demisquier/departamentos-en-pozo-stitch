@@ -8,6 +8,7 @@ import { marcarInmoVerificadas } from "../../lib/sellos";
 import { ZONA_INMO_LABEL } from "../../lib/barrios";
 import { INMO_BARRIO_INTRO } from "../../lib/inmoBarrioIntros";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import FilterChip from "../_ui/FilterChip";
 import { sanitizarHtml } from "../../lib/sanitizar";
@@ -18,17 +19,19 @@ export default function InmobiliariasBarrioView({ zonaKey, items, schema }) {
   return (
     <article>
       <JsonLd data={schema} />
-      <Container as="main" className="py-10 md:py-14">
+      <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
+          <nav aria-label="Ruta" className="text-[13px] text-on-surface-variant mb-8 flex flex-wrap items-center gap-1.5">
+            <Link href="/" className="hover:text-secondary">Inicio</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/mejores-inmobiliarias-caba/" className="hover:text-secondary">Inmobiliarias CABA</Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-primary">{label}</span>
+          </nav>
+          <h1 className="ds-title">Inmobiliarias en {label}</h1>
+      </PageHeaderDS>
+      <Container as="main" className="py-10 md:py-12">
         {/* Breadcrumb (UX + refuerza el BreadcrumbList del schema) */}
-        <nav aria-label="Ruta" className="text-[13px] text-on-surface-variant mb-4 flex flex-wrap items-center gap-1.5">
-          <Link href="/" className="hover:text-secondary">Inicio</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/mejores-inmobiliarias-caba/" className="hover:text-secondary">Inmobiliarias CABA</Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-primary">{label}</span>
-        </nav>
 
-        <h1 className="ds-title mb-4">Inmobiliarias en {label}</h1>
 
         {intro && (
           <div className="wp-content prose max-w-none text-body-md text-on-surface-variant mb-6" dangerouslySetInnerHTML={{ __html: sanitizarHtml(intro) }} />

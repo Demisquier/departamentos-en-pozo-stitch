@@ -377,3 +377,89 @@ main h1, main h2 { letter-spacing: -0.012em; }
   .ds-legacy-header a:hover { color: #8C6A32; }
   .ds-legacy-header p { max-width: 68ch; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   CONSISTENCIA DS (barrido 29/12) — armoniza markup legacy que todavía no
+   usa primitivos: mismos radios, sombras, tipografía de títulos, tablas,
+   cajas de respuesta, botones e inputs en TODO el sitio. Selectores con
+   prefijo `main` para ganar a utilidades sueltas sin tocar header/footer.
+   Títulos sobre fondo oscuro (text-on-primary/white) quedan excluidos.
+   ══════════════════════════════════════════════════════════════════════ */
+@layer components {
+  .ds-h3 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; color: #0B1530; font-size: 20px; line-height: 1.3; }
+  .ds-sub { font-size: 15px; line-height: 1.6; color: #4A4F5A; }
+  .ds-callout {
+    background: #FFFFFF; border: 1px solid #E5E0D5; border-left: 2px solid #B8955A;
+    border-radius: 4px; padding: 20px 24px; color: #4A4F5A; line-height: 1.65; max-width: 68ch;
+  }
+  .ds-faq { border-top: 1px solid #E5E0D5; }
+  .ds-faq__item { border-bottom: 1px solid #E5E0D5; }
+  .ds-faq__item > summary::-webkit-details-marker { display: none; }
+  .ds-faq__q {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;
+    padding: 20px 0; cursor: pointer; list-style: none;
+    font-family: var(--font-serif), Georgia, serif; font-size: 18px; line-height: 1.4; color: #0B1530;
+  }
+  .ds-faq__icon { font-family: var(--font-sans), system-ui, sans-serif; font-size: 20px; line-height: 1; color: #8C6A32; transition: transform .2s ease; }
+  .ds-faq__item[open] .ds-faq__icon { transform: rotate(45deg); }
+  .ds-faq__a { padding: 0 0 22px; max-width: 68ch; color: #4A4F5A; line-height: 1.7; }
+}
+
+/* Radios: máx. 6px en contenedores, 4px en filetes laterales */
+main :is(.rounded-xl, .rounded-2xl, .rounded-3xl):not(.rounded-full) { border-radius: 6px; }
+main :is(.rounded-r-xl, .rounded-r-lg) { border-radius: 0 4px 4px 0; }
+main .rounded-t-2xl, main .rounded-t-xl { border-top-left-radius: 6px; border-top-right-radius: 6px; }
+
+/* Sombras: una sola elevación sutil */
+main :is(.shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl) { box-shadow: 0 1px 2px rgba(11,21,48,.04), 0 10px 28px -16px rgba(11,21,48,.18); }
+main :is(.hover\:shadow-md, .hover\:shadow-lg, .hover\:shadow-xl, .hover\:shadow-2xl):hover { box-shadow: 0 1px 2px rgba(11,21,48,.04), 0 10px 28px -16px rgba(11,21,48,.18); }
+
+/* Títulos legacy → serif del DS */
+main h1:is(.font-headline-md, .font-headline-lg, .font-display-lg, .font-display):not([class*="text-["]):not(.text-on-primary):not(.text-white):not([class*="text-on-primary"]) {
+  font-family: var(--font-serif), Georgia, serif; font-weight: 400;
+  font-size: 34px; line-height: 1.12; letter-spacing: -0.018em;
+}
+@media (min-width: 768px) { main h1:is(.font-headline-md, .font-headline-lg, .font-display-lg, .font-display):not([class*="text-["]):not(.text-on-primary):not(.text-white):not([class*="text-on-primary"]) { font-size: 46px; } }
+main :is(h2, h3):is(.font-headline-sm, .font-headline-md, .font-headline-lg):not(.text-on-primary):not(.text-white):not([class*="text-on-primary"]) {
+  font-family: var(--font-serif), Georgia, serif; font-weight: 400; letter-spacing: -0.01em;
+}
+main h2:is(.font-headline-sm, .font-headline-md, .font-headline-lg) { font-size: 24px; line-height: 1.25; }
+@media (min-width: 768px) { main h2:is(.font-headline-sm, .font-headline-md, .font-headline-lg) { font-size: 28px; } }
+main h3.font-headline-sm { font-size: 20px; line-height: 1.3; }
+
+/* Eyebrow legacy → ds-eyebrow */
+main p.font-label-caps.text-link-gold { font-size: 12px; letter-spacing: .16em; font-weight: 600; color: #8C6A32; }
+
+/* Caja "respuesta rápida" legacy → ds-callout */
+main .border-l-4.border-link-gold {
+  background: #FFFFFF; border: 1px solid #E5E0D5; border-left: 2px solid #B8955A;
+  border-radius: 4px; padding: 20px 24px;
+}
+
+/* Tablas */
+main table { border-collapse: collapse; }
+main .overflow-x-auto:has(> table) { border: 1px solid #E5E0D5; border-radius: 6px; background: #FFFFFF; }
+main table thead { background: #F4F1EA; }
+main table th { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; color: #6E6A60; }
+main table td { border-color: #EEEAE1; }
+
+/* Botones legacy (navy sólido / gold / outline) → forma del ds-btn */
+main :is(a, button)[class*="bg-primary"][class*="text-on-primary"][class*="px-"]:not(.ds-btn):not(.rounded-full),
+main :is(a, button)[class*="bg-link-gold"][class*="px-"]:not(.ds-btn):not(.rounded-full) {
+  border-radius: 4px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600;
+}
+main :is(a, button)[class*="bg-link-gold"][class*="px-"]:not(.ds-btn):not(.rounded-full) { background-color: #0B1530; color: #FFFFFF; }
+
+/* Formularios: inputs, selects y textareas con el mismo filete */
+main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]), select, textarea):not(.ds-field):not(.border-0):not(.bg-transparent) {
+  border: 1px solid #D6CFBF; border-radius: 4px; background-color: #FFFFFF; color: #0B1530;
+}
+main :is(input, select, textarea):not(.ds-field):focus-visible { outline: 2px solid #B8955A; outline-offset: 1px; }
+main label.font-label-caps, main label.text-label-caps { font-size: 12px; letter-spacing: .12em; font-weight: 600; color: #6E6A60; text-transform: uppercase; }
+
+/* Bandas navy legacy dentro de páginas internas → hero claro del DS */
+main .ds-legacy-hero { background: #FAF8F3 !important; color: #0B1530; border-bottom: 1px solid #E5E0D5; }
+/* H1 que llega desde WordPress (mejores-inmobiliarias, páginas WP) → misma tipografía que ds-title */
+main .wp-content h1 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; color: #0B1530; font-size: 34px; line-height: 1.12; letter-spacing: -0.018em; }
+@media (min-width: 768px) { main .wp-content h1 { font-size: 46px; } }
+main .wp-content h2 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; color: #0B1530; }

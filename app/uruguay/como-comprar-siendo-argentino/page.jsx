@@ -1,6 +1,7 @@
 // /uruguay/como-comprar-siendo-argentino/ — Guía paso a paso para el inversor argentino.
 import Link from "next/link";
 import Container from "../../_ui/Container";
+import PageHeaderDS from "../../_ui/PageHeader";
 import JsonLd from "../../_ui/JsonLd";
 import Faq from "../../_ui/Faq";
 import { NavUY, AvisoUY, GridUY } from "../_ui";
@@ -37,14 +38,17 @@ export default function ComoComprar() {
     ["¿Qué pasa con la doble imposición?", "Argentina y Uruguay tienen un convenio vigente desde 2013 que define qué país grava cada renta y permite computar lo pagado en Uruguay. Consultalo con un contador para tu caso."],
   ];
   return (
-    <Container as="main" className="py-10 md:py-14">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
+      <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Guía · Uruguay</p>
+      <h1 className="ds-title mt-4">Cómo comprar un departamento en Uruguay siendo argentino</h1>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12">
       <JsonLd data={[
         { "@context": "https://schema.org", "@type": "HowTo", name: "Cómo comprar un departamento en pozo en Uruguay siendo argentino", step: pasos.map(([n, t], i) => ({ "@type": "HowToStep", position: i + 1, name: n, text: t })) },
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
       ]} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">Guía · Uruguay</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Cómo comprar un departamento en Uruguay siendo argentino</h1>
-      <div className="mt-8"><NavUY actual="/uruguay/como-comprar-siendo-argentino/" /></div>
+      <div className="mb-8"><NavUY actual="/uruguay/como-comprar-siendo-argentino/" /></div>
       <div className="max-w-3xl leading-relaxed">
         <div className="border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl">
           Un argentino puede comprar en Uruguay sin restricciones y a distancia (<a className="underline" href={F.ext} target="_blank" rel="noopener">fuente</a>). En pozo, hoy hay {s.n} proyectos relevados{s.min ? <> con precios desde {usd(s.min)}</> : null}. Lo que más cambia el negocio: si el proyecto es <Link className="underline" href="/uruguay/vivienda-promovida/">Vivienda Promovida</Link> y cómo vas a declarar el alquiler en Argentina.
@@ -61,5 +65,6 @@ export default function ComoComprar() {
       <Faq items={faq} title="Preguntas frecuentes" />
       <AvisoUY />
     </Container>
+    </>
   );
 }

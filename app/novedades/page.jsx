@@ -4,6 +4,7 @@ import { cleanExcerpt, formatDate, categoria } from "../../lib/format";
 import { BARRIOS_PAGINA } from "../../lib/barrios";
 import { SITE } from "../../lib/constants";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import PostCard from "../_ui/PostCard";
 
 export const revalidate = 600;
@@ -50,18 +51,17 @@ export default async function NovedadesPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Index View: Editorial Grid */}
-      <Container as="section" className="py-16 md:py-24" id="guides-index">
-        <div className="mb-12 border-b border-outline-variant pb-8">
-          <h1 className="font-headline-md text-headline-md md:text-display-lg text-primary leading-tight mb-4">
+      <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
+        <div>
+          <h1 className="ds-title">
             Guías y Actualidad Inmobiliaria
           </h1>
-          <p className="text-on-surface-variant font-body-lg text-body-lg max-w-2xl">
+          <p className="ds-lead mt-4">
             Información estratégica y análisis profundo para el inversor sofisticado en el mercado de
             real estate premium.
           </p>
           {cats.length > 0 && (
-            <div className="flex md:flex-wrap gap-2.5 mt-6 overflow-x-auto md:overflow-visible -mx-4 px-4 md:mx-0 md:px-0 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex md:flex-wrap gap-2.5 mt-8 overflow-x-auto md:overflow-visible -mx-4 px-4 md:mx-0 md:px-0 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {cats.map((c) => (
                 <Link
                   key={c.id}
@@ -74,7 +74,9 @@ export default async function NovedadesPage() {
             </div>
           )}
         </div>
-
+      </PageHeaderDS>
+      {/* Index View: Editorial Grid */}
+      <Container as="section" className="py-12 md:py-16" id="guides-index">
         {posts.length === 0 ? (
           <p className="text-on-surface-variant font-body-lg text-body-lg">
             No hay novedades disponibles por el momento.

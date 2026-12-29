@@ -195,7 +195,7 @@ export default async function HubDesarrolladorasPage() {
   return (
     <>
       <JsonLd data={[...rmSchema.filter((s) => !["ItemList", "FAQPage", "BreadcrumbList"].includes(s && s["@type"])), ...extraSchema]} />
-      <main>
+      <div>
         <PageHeader
           breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Directorio", href: "/directorio/" }, { name: "Desarrolladoras" }]}
           eyebrow="Directorio · Desarrolladoras"
@@ -259,7 +259,7 @@ export default async function HubDesarrolladorasPage() {
             </ul>
           </nav>
         </Container>
-      </main>
+      </div>
     </>
   );
 }

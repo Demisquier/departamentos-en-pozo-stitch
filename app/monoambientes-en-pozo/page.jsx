@@ -2,6 +2,7 @@
 // Dato propio (catálogo) + dato externo citado con fuente y mes (Zonaprop Index).
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import ProjectCard from "../_ui/ProjectCard";
@@ -53,10 +54,13 @@ export default async function MonoPage() {
   const Card = (i) => <ProjectCard key={i.slug} slug={i.slug} nombre={i.nombre} barrio={i.barrio} direccion={i.direccion} precioDesde={i.precioDesde} precioM2={i.precioM2} img={i.imagen} etapa={i.etapa} ambientes={i.ambientes} entrega={i.entrega} desarrolladora={i.desarrolladora} sellos={i.sellos} destacado={!!(i.sellos && i.sellos.length)} />;
 
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-6xl">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-6xl">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Inversión · {mes}</p>
+        <h1 className="ds-title mt-4">Monoambientes en pozo para invertir: {items.length} proyectos desde {usd(min)}</h1>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12 max-w-6xl">
       <JsonLd data={schema} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">Inversión · {mes}</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Monoambientes en pozo para invertir: {items.length} proyectos desde {usd(min)}</h1>
       <div className="mt-6 border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl max-w-4xl">
         <p className="text-body-lg text-primary">
           <strong>Respuesta rápida:</strong> {items.length} proyectos en pozo de CABA y GBA ofrecen monoambientes, con precios desde <strong>{usd(min)}</strong> (mediana {usd(med)}). Como referencia, un monoambiente usado de 40 m² vale USD {M.monoUsd.toLocaleString("es-AR")} y la renta bruta promedio de CABA es <strong>{pct(M.rentaCaba)} anual</strong> ({M.fuente}, {M.mes}).
@@ -97,5 +101,6 @@ export default async function MonoPage() {
       <p className="text-[12px] text-on-surface-variant mt-6">Datos de mercado: <a href={M.url} className="underline" rel="nofollow noopener" target="_blank">{M.fuente}, {M.mes}</a>. Precios de proyectos: fichas activas del catálogo. Información orientativa, no es asesoramiento financiero.</p>
       <div className="mt-10"><AlertaCTA titulo="Avisame de monoambientes nuevos en pozo" fuente="pozo-mono" /></div>
     </Container>
+    </>
   );
 }

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import Button from "../_ui/Button";
 
 // Página de Contacto — diseño Stitch portado fielmente (hero + bloque 2 columnas).
@@ -54,26 +55,18 @@ export default function ContactoPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative h-[40vh] w-full overflow-hidden flex items-center justify-center">
-        <div className="absolute inset-0 z-0">
-          <div className="w-full h-full bg-primary-container brightness-50" />
-        </div>
-        <div className="relative z-10 text-center px-margin-mobile">
-          <span className="font-label-caps text-secondary-fixed tracking-widest block mb-4 uppercase">
-            Tu próxima inversión comienza aquí
-          </span>
-          <h1 className="text-display-lg-mobile md:text-display-lg font-display-lg text-white max-w-2xl mx-auto">
-            Hablemos de tu próxima inversión
-          </h1>
-        </div>
-      </section>
+      <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Tu próxima inversión comienza aquí</p>
+        <h1 className="ds-title mt-4">
+          Hablemos de tu próxima inversión
+        </h1>
+      </PageHeaderDS>
 
       {/* Contact Block */}
-      <Container as="section" className="py-20 -mt-20 relative z-20">
+      <Container as="section" className="py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
           {/* Form Column */}
-          <div className="lg:col-span-7 bg-white p-8 md:p-12 shadow-sm rounded-lg border border-outline-variant">
+          <div className="lg:col-span-7 bg-white p-8 md:p-12 rounded-md border border-[#E5E0D5]">
             <div className="mb-10">
               <h3 className="text-headline-sm font-headline-sm text-primary mb-2">
                 Escribinos

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import Breadcrumb from "../_ui/Breadcrumb";
 import JsonLd from "../_ui/JsonLd";
 import LogoAvatar from "../_ui/LogoAvatar";
@@ -46,11 +47,14 @@ export default async function Page() {
   ];
 
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-5xl">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-5xl">
+        <Breadcrumb tone="light" sep="/" className="mb-6" items={[{ name: "Inicio", href: "/" }, { name: "Inmobiliarias en CABA", href: "/mejores-inmobiliarias-caba/" }, { name: "Ranking verificado" }]} />
+        <h1 className="ds-title">{H1}</h1>
+        <p className="ds-lead mt-4">Actualizado: {fechaLarga("2026-11-14")} · revisión cada 6 meses · {lista.length} inmobiliarias con datos verificados</p>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12 max-w-5xl">
       <JsonLd data={schema} />
-      <Breadcrumb tone="light" sep="/" className="mb-6" items={[{ name: "Inicio", href: "/" }, { name: "Inmobiliarias en CABA", href: "/mejores-inmobiliarias-caba/" }, { name: "Ranking verificado" }]} />
-      <h1 className="font-headline-md text-headline-md md:text-display-lg text-primary leading-tight mb-3">{H1}</h1>
-      <p className="text-[13px] text-on-surface-variant mb-5">Actualizado: {fechaLarga("2026-11-14")} · revisión cada 6 meses · {lista.length} inmobiliarias con datos verificados</p>
       <div className="text-body-lg text-on-surface-variant max-w-3xl space-y-3 mb-8">
         <p>Al comprar en pozo, la inmobiliaria es quien te presenta el proyecto, te pasa la información y acompaña la operación. Este ranking reúne a las inmobiliarias que pudimos verificar con fuentes oficiales: <strong>matrícula vigente en el padrón del colegio</strong>, <strong>reconocimientos independientes del sector</strong> y <strong>situación normal en el BCRA</strong>.</p>
       </div>
@@ -87,5 +91,6 @@ export default async function Page() {
         ))}
       </nav>
     </Container>
+    </>
   );
 }

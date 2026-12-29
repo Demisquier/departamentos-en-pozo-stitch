@@ -5,6 +5,11 @@ import Container from "../../_ui/Container";
 import Breadcrumb from "../../_ui/Breadcrumb";
 import LogoAvatar from "../../_ui/LogoAvatar";
 import JsonLd from "../../_ui/JsonLd";
+import ProjectCard from "../../_ui/ProjectCard";
+import { mapDesarrollos } from "../../../lib/catalogo";
+import { conSellos } from "../../../lib/sellos";
+import Badge from "../../_ui/ds/Badge";
+import Stat from "../../_ui/ds/Stat";
 import { SellosChips, SellosDetalle } from "../../_ui/SellosDev";
 import { sellosDeSlug } from "../../../lib/sellos";
 import { devIndexable } from "../../../lib/indexabilidad";
@@ -107,105 +112,72 @@ export default async function DesarrolladoraLanding({ params }) {
   };
 
   return (
-    <Container as="main" className="py-10 md:py-14">
-      <JsonLd data={[faqSchema]} />
-      <Breadcrumb
-        tone="light"
-        sep="/"
-        sepAriaHidden={false}
-        className="mb-6"
-        items={[
-          { name: "Inicio", href: "/" },
-          { name: "Desarrolladoras", href: "/desarrolladoras-inmobiliarias-en-capital-federal/" },
-          { name: dev.nombre },
-        ]}
-      />
-
-      {/* Cabecera desarrolladora */}
-      <header className="flex items-start gap-5 border-b border-outline-variant pb-8 mb-8">
-        <LogoAvatar web={dev.web} iniciales={dev.iniciales} size={64} />
-        <div className="flex-1">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-headline-md text-headline-md md:text-display-lg text-primary leading-tight">{dev.nombre}</h1>
-            {dev.badge ? <span className="text-[12px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2.5 py-1 rounded-lg">{dev.badge}</span> : null}
+    <>
+    <header className="ds-pageheader">
+      <Container className="pt-8 pb-10 md:pt-10 md:pb-14">
+        <Breadcrumb
+          tone="light"
+          sep="/"
+          sepAriaHidden={false}
+          className="mb-8 md:mb-10"
+          items={[
+            { name: "Inicio", href: "/" },
+            { name: "Desarrolladoras", href: "/desarrolladoras-inmobiliarias-en-capital-federal/" },
+            { name: dev.nombre },
+          ]}
+        />
+        <div className="flex items-start gap-5 md:gap-6">
+          <LogoAvatar web={dev.web} iniciales={dev.iniciales} size={64} />
+          <div className="min-w-0 flex-1">
+            <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Desarrolladora</p>
+            <h1 className="ds-title mt-4">{dev.nombre}</h1>
+            <div className="flex flex-wrap items-center gap-2 mt-4">
+              {dev.badge ? <Badge tone="gold">{dev.badge}</Badge> : null}
+              {barrios.map((b) => <Badge key={b} tone="outline">{b}</Badge>)}
+            </div>
+            <SellosChips data={sellos} className="mt-3" />
+            {dev.anios ? <p className="ds-sub mt-3">{dev.anios}</p> : null}
+            {dev.desc && <p className="ds-lead mt-4">{dev.desc}</p>}
+            {(dev.estructura || dev.volumen) && (
+              <div className="flex flex-wrap gap-x-8 gap-y-2 mt-4 text-[14px]">
+                {dev.estructura && <span><strong className="text-primary font-semibold">Estructura:</strong> <span className="text-[#4A4F5A]">{dev.estructura}</span></span>}
+                {dev.volumen && <span><strong className="text-primary font-semibold">Volumen:</strong> <span className="text-[#4A4F5A]">{dev.volumen}</span></span>}
+              </div>
+            )}
+            {dev.web && (
+              <a href={dev.web.startsWith("http") ? dev.web : `https://${dev.web}`} target="_blank" rel="nofollow noopener" className="ds-link inline-block mt-5 text-[14px]">Sitio oficial ↗</a>
+            )}
           </div>
-          <SellosChips data={sellos} className="mt-2" />
-          {dev.anios ? <p className="text-on-surface-variant mt-1">{dev.anios}</p> : null}
-          {barrios.length > 0 && (
-            <div className="flex flex-wrap gap-2 mt-3">
-              {barrios.map((b) => <span key={b} className="text-[12px] bg-surface-container text-primary rounded-lg px-2.5 py-1">{b}</span>)}
-            </div>
-          )}
-          {dev.desc && <p className="text-body-md text-on-surface-variant mt-4 max-w-2xl leading-relaxed">{dev.desc}</p>}
-          {(dev.estructura || dev.volumen) && (
-            <div className="flex flex-wrap gap-x-8 gap-y-2 mt-4 text-[14px]">
-              {dev.estructura && <span><strong className="text-primary">Estructura:</strong> <span className="text-on-surface-variant">{dev.estructura}</span></span>}
-              {dev.volumen && <span><strong className="text-primary">Volumen:</strong> <span className="text-on-surface-variant">{dev.volumen}</span></span>}
-            </div>
-          )}
-          {dev.web && (
-            <a href={dev.web.startsWith("http") ? dev.web : `https://${dev.web}`} target="_blank" rel="nofollow noopener" className="inline-block mt-4 text-[14px] text-secondary hover:underline">Sitio oficial ↗</a>
-          )}
         </div>
-      </header>
+        {/* Stats verificables (solo si hay proyectos cargados) */}
+        {n > 0 && (
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-10 pt-6 border-t border-[#E5E0D5]">
+            <Stat label={`proyecto${n === 1 ? "" : "s"} en pozo`} value={n} />
+            <Stat label={barriosMostrar.length === 1 ? "barrio" : "barrios"} value={barriosMostrar.length || "—"} />
+            <Stat label="entregas estimadas" value={anioMin ? (anioMin === anioMax ? anioMin : `${anioMin}–${anioMax}`) : "—"} />
+            <Stat label="orden y análisis propios" value="Sin pauta" />
+          </dl>
+        )}
+      </Container>
+    </header>
+    <Container as="main" className="py-12 md:py-16">
+      <JsonLd data={[faqSchema]} />
 
       {sellos && <div className="mb-10"><SellosDetalle data={sellos} /></div>}
-      <p className="text-[13px] text-on-surface-variant -mt-6 mb-10">Compará con otras empresas en el <Link href="/ranking-desarrolladoras-confiables/" className="underline text-secondary">ranking de desarrolladoras confiables</Link> y en <Link href="/desarrolladoras-con-obras-entregadas/" className="underline text-secondary">desarrolladoras con obras entregadas</Link>.</p>
+      <p className="text-[13px] text-on-surface-variant -mt-4 mb-12">Compará con otras empresas en el <Link href="/ranking-desarrolladoras-confiables/" className="underline text-secondary">ranking de desarrolladoras confiables</Link> y en <Link href="/desarrolladoras-con-obras-entregadas/" className="underline text-secondary">desarrolladoras con obras entregadas</Link>.</p>
 
-      {/* Stats verificables (solo si hay proyectos cargados) */}
-      {n > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
-          {[
-            [n, `proyecto${n === 1 ? "" : "s"} en pozo`],
-            [barriosMostrar.length || "—", barriosMostrar.length === 1 ? "barrio" : "barrios"],
-            [anioMin ? (anioMin === anioMax ? anioMin : `${anioMin}–${anioMax}`) : "—", "entregas estimadas"],
-            ["Sin pauta", "orden y análisis propios"],
-          ].map(([v, l], i) => (
-            <div key={i} className="rounded-xl border border-outline-variant p-4">
-              <div className="font-headline-md text-headline-md text-primary leading-none">{v}</div>
-              <div className="text-[12px] text-on-surface-variant mt-1">{l}</div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      <h2 className="font-headline-sm text-headline-sm text-primary mb-6">
+      <h2 className="ds-h2 mb-6">
         {n > 0 ? `Proyectos de ${dev.nombre} en pozo` : "Proyectos"}
       </h2>
 
       {n > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
-          {proyectos.map((p) => {
-            const img = featuredImage(p);
-            const nombre = p.title?.rendered || "";
-            const barrio = barrioDe(p) || acf(p, "direccion") || "";
-            const precio = acf(p, "precio_m2");
-            const precioDesdeCard = acf(p, "precio_desde");
-            const fe = String(acf(p, "fecha_entrega") || "");
-            const entrega = /^\d{6}$/.test(fe) ? `${fe.slice(4, 6)}/${fe.slice(0, 4)}` : (/^\d{8}$/.test(fe) ? `${fe.slice(4, 6)}/${fe.slice(0, 4)}` : fe);
-            return (
-              <Link key={p.slug} href={`/desarrollos-inmobiliarios/${p.slug}/`} className="group flex flex-col bg-surface border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all">
-                <div className="relative aspect-[4/3] overflow-hidden bg-surface-container-high">
-                  {img ? <img src={img} alt={nombre} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /> : <div className="w-full h-full flex items-center justify-center"><span className="material-symbols-outlined text-outline-variant text-4xl">image</span></div>}
-                  <span className="absolute top-3 left-3 bg-primary/90 text-white px-2.5 py-1 rounded font-label-caps text-[12px] tracking-widest">EN POZO</span>
-                </div>
-                <div className="p-5 flex flex-col flex-1">
-                  <h3 className="font-headline-sm text-headline-sm text-primary leading-tight" dangerouslySetInnerHTML={{ __html: sanitizarInline(nombre) }} />
-                  {barrio && <p className="text-on-surface-variant text-[13px] mt-1">{barrio}</p>}
-                  <div className="mt-4 pt-4 border-t border-outline-variant flex items-end justify-between">
-                    <div>
-                      <span className="font-label-caps text-[12px] tracking-widest text-on-surface-variant block">DESDE</span>
-                      {precio ? <span className="text-primary font-headline-sm text-headline-sm">USD {String(precio).replace(/[^\d]/g, "")}<span className="text-[13px] text-on-surface-variant"> /m²</span></span> : (precioDesdeCard ? <span className="text-primary font-headline-sm text-headline-sm">USD {Number(String(precioDesdeCard).replace(/[^\d]/g, "")).toLocaleString("es-AR")}</span> : <span className="text-on-surface-variant font-headline-sm text-headline-sm">Consultar</span>)}
-                    </div>
-                    {entrega && <span className="text-[12px] text-on-surface-variant">Entrega {entrega}</span>}
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+        <div className="ds-grid">
+          {conSellos(mapDesarrollos(proyectos)).map((i) => (
+            <ProjectCard key={i.slug} slug={i.slug} nombre={i.nombre} barrio={i.barrio} direccion={i.direccion} precioDesde={i.precioDesde} precioM2={i.precioM2} img={i.imagen} etapa={i.etapa} ambientes={i.ambientes} entrega={i.entrega} desarrolladora={i.desarrolladora} sellos={i.sellos} />
+          ))}
         </div>
       ) : (
-        <div className="border border-outline-variant rounded-xl p-8 text-center">
+        <div className="ds-empty">
           <p className="text-on-surface-variant">Todavía no cargamos proyectos en pozo de esta desarrolladora. Estamos sumando su cartera.</p>
           <Link href="/desarrollos-inmobiliarios/" className="inline-block mt-4 text-secondary hover:underline">Ver todos los proyectos en pozo →</Link>
         </div>
@@ -221,11 +193,11 @@ export default async function DesarrolladoraLanding({ params }) {
 
       {/* FAQ con schema */}
       <section className="mt-12 max-w-3xl">
-        <h2 className="font-headline-sm text-headline-sm text-primary mb-5">Preguntas frecuentes sobre {dev.nombre}</h2>
-        <div className="divide-y divide-outline-variant border-y border-outline-variant">
+        <h2 className="ds-h2 mb-5">Preguntas frecuentes sobre {dev.nombre}</h2>
+        <div className="divide-y divide-[#E5E0D5] border-y border-[#E5E0D5]">
           {faq.map((f, i) => (
-            <div key={i} className="py-4">
-              <h3 className="font-medium text-primary text-[15px]">{f.q}</h3>
+            <div key={i} className="py-5">
+              <h3 className="font-serif text-[18px] text-primary leading-snug">{f.q}</h3>
               <p className="text-on-surface-variant text-[14px] leading-relaxed mt-1.5">{f.a}</p>
             </div>
           ))}
@@ -233,8 +205,8 @@ export default async function DesarrolladoraLanding({ params }) {
       </section>
 
       {/* Metodología / E-E-A-T + interlinks */}
-      <section className="mt-10 max-w-3xl rounded-xl bg-surface-container-low border border-outline-variant p-6">
-        <h2 className="font-headline-sm text-[16px] text-primary mb-2">Cómo analizamos las desarrolladoras</h2>
+      <section className="mt-12 max-w-3xl ds-callout">
+        <h2 className="ds-h3 mb-2">Cómo analizamos las desarrolladoras</h2>
         <p className="text-[13px] text-on-surface-variant leading-relaxed">
           Relevamos proyectos de fuentes públicas y de las propias comercializadoras, y los mostramos con criterio editorial propio — sin cobrar por posición. No publicamos afirmaciones que no podamos verificar y marcamos cuando un dato falta. Análisis a cargo del equipo de Departamentos en Pozo (Demian).
         </p>
@@ -245,5 +217,6 @@ export default async function DesarrolladoraLanding({ params }) {
         </div>
       </section>
     </Container>
+    </>
   );
 }

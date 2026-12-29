@@ -3,6 +3,7 @@
 // el comprador que quiere menos riesgo de obra que el pozo puro.
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import ProjectCard from "../_ui/ProjectCard";
@@ -51,10 +52,13 @@ export default async function EnConstruccionPage() {
   ];
 
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-6xl">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-6xl">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Obra en marcha · {mes}</p>
+        <h1 className="ds-title mt-4">Departamentos en construcción en CABA y GBA: {enObra.length} proyectos con obra en marcha</h1>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12 max-w-6xl">
       <JsonLd data={schema} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">Obra en marcha · {mes}</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Departamentos en construcción en CABA y GBA: {enObra.length} proyectos con obra en marcha</h1>
       <div className="mt-6 border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl max-w-4xl">
         <p className="text-body-lg text-primary"><strong>Respuesta rápida:</strong> hoy relevamos <strong>{enObra.length} edificios en construcción</strong> y <strong>{proximos.length} con entrega estimada {anioHoy()}–{anioHoy() + 1}</strong>. Comprar con la obra avanzada cuesta algo más que el pozo puro, pero baja el riesgo y acorta el tiempo hasta la posesión o la renta.</p>
       </div>
@@ -88,5 +92,6 @@ export default async function EnConstruccionPage() {
       <Faq items={faq} title="Preguntas frecuentes sobre departamentos en construcción" />
       <div className="mt-10"><AlertaCTA titulo="Avisame de proyectos próximos a entregar" fuente="en-construccion" /></div>
     </Container>
+    </>
   );
 }

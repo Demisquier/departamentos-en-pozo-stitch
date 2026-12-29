@@ -2,6 +2,7 @@
 // checklist) + proyectos del catálogo que declaran estructura de fideicomiso al costo.
 import Link from "next/link";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import AlertaCTA from "../_ui/AlertaCTA";
@@ -52,10 +53,13 @@ export default async function FideicomisoPage() {
   ];
 
   return (
-    <Container as="main" className="py-10 md:py-14 max-w-4xl">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-4xl">
+        <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Guía · {mes}</p>
+        <h1 className="ds-title mt-4">Fideicomiso al costo: qué es, riesgos y proyectos en CABA ({new Date().getFullYear()})</h1>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12 max-w-4xl">
       <JsonLd data={schema} />
-      <p className="font-label-caps text-label-caps text-link-gold uppercase tracking-widest">Guía · {mes}</p>
-      <h1 className="font-headline-md text-headline-md text-primary mt-2">Fideicomiso al costo: qué es, riesgos y proyectos en CABA ({new Date().getFullYear()})</h1>
       <div id="respuesta" className="mt-6 border-l-4 border-link-gold bg-surface-container-low p-5 rounded-r-xl">
         <p className="text-body-lg text-primary"><strong>Respuesta rápida:</strong> en un fideicomiso al costo pagás el <strong>costo real de obra</strong> de tu unidad (más honorarios), no un precio cerrado. Entrás más barato, pero si la obra se encarece, la diferencia la ponen los inversores con cuotas ajustadas o aportes extra. Antes de entrar, verificá fiduciario, terreno a nombre del fideicomiso y obras entregadas del desarrollador.</p>
       </div>
@@ -104,5 +108,6 @@ export default async function FideicomisoPage() {
       <p className="text-[12px] text-on-surface-variant mt-6">Información general, no constituye asesoramiento legal ni financiero.</p>
       <div className="mt-10"><AlertaCTA fuente="fideicomiso" /></div>
     </Container>
+    </>
   );
 }

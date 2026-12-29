@@ -2,6 +2,7 @@ import { tituloSEO } from "../../lib/seo";
 import { getPageBySlug } from "../../lib/wp";
 import { SITE } from "../../lib/constants";
 import { sanitizarHtml, sanitizarInline } from "../../lib/sanitizar";
+import PageHeaderDS from "../_ui/PageHeader";
 
 const SLUG = "guia-invertir-departamentos-en-pozo-argentina";
 
@@ -30,44 +31,33 @@ export default async function GuiaPillarPage() {
 
   return (
     <div>
-      {/* Editorial Hero Section */}
-      <section className="relative bg-primary-container text-on-primary overflow-hidden border-b border-outline-variant">
-        <div className="grid grid-cols-1 md:grid-cols-12 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop min-h-[70vh] items-center">
-          <div className="md:col-span-7 py-12 md:py-24 z-10">
-            <div className="inline-block border border-link-gold px-3 py-1 mb-6">
-              <span className="font-label-caps text-label-caps text-link-gold tracking-widest uppercase">
-                Inversión 2026
-              </span>
-            </div>
+      {/* Encabezado editorial DS (claro, hairline) */}
+      <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
+        <div className="grid gap-10 md:grid-cols-12 md:items-center">
+          <div className="md:col-span-7">
+            <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Inversión 2026</p>
             <h1
-              className="font-display-lg text-display-lg-mobile md:text-display-lg mb-8 leading-tight"
+              className="ds-title mt-4"
               dangerouslySetInnerHTML={{ __html: sanitizarInline(titleHtml) }}
             />
-            <p className="font-body-lg text-body-lg text-on-primary-container max-w-2xl mb-10">
+            <p className="ds-lead mt-4">
               Descubra las estrategias de capitalización más sólidas para el mercado inmobiliario
               argentino de 2026. Analizamos ciclos económicos, marcos legales y zonas con mayor
               proyección.
             </p>
-            <div className="flex flex-wrap gap-4">
-              <a
-                className="bg-link-gold text-primary-container px-8 py-4 rounded font-label-caps text-label-caps hover:brightness-110 transition-all uppercase"
-                href="#contenido"
-              >
-                Comenzar Guía
-              </a>
-              <div className="flex items-center gap-2 text-on-primary-container">
-                <span className="material-symbols-outlined">schedule</span>
-                <span className="text-label-md font-label-md">Lectura: 15 min</span>
-              </div>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <a className="ds-btn ds-btn--primary" href="#contenido">Comenzar Guía</a>
+              <span className="flex items-center gap-2 text-[13px] text-[#6E6A60]">
+                <span className="material-symbols-outlined text-[18px]">schedule</span>
+                Lectura: 15 min
+              </span>
             </div>
           </div>
-          <div className="md:col-span-5 relative h-full min-h-[400px]">
+          <div className="md:col-span-5 relative aspect-[4/3] overflow-hidden rounded-md border border-[#E5E0D5]">
             <img src={HERO_IMG} alt="" aria-hidden="true" fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
           </div>
         </div>
-        {/* Decorative Element */}
-        <div className="absolute bottom-0 left-0 w-full h-1 bg-link-gold opacity-50" />
-      </section>
+      </PageHeaderDS>
 
       {/* Main Content with Sidebar Navigation */}
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-gutter">

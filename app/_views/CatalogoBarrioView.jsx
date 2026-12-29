@@ -4,6 +4,7 @@ import { SITE } from "../../lib/wp";
 import { NEARBY_CATALOGO, BARRIO_CATALOGO, BARRIO_URL } from "../../lib/barrios";
 import CatalogoFiltros from "../desarrollos-inmobiliarios/CatalogoFiltros";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import AlertaCTA from "../_ui/AlertaCTA";
@@ -63,9 +64,9 @@ export default function CatalogoBarrioView({ slug, label, items, intro, schema }
       <JsonLd data={faqSchema} />
       <JsonLd data={speakableSchema} />
 
-      <Container as="main" className="py-10 md:py-14">
+      <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
         {/* Breadcrumb */}
-        <nav className="text-[13px] text-on-surface-variant mb-5 flex flex-wrap gap-1.5" aria-label="Ruta de navegación">
+        <nav className="text-[13px] text-on-surface-variant mb-8 flex flex-wrap gap-1.5" aria-label="Ruta de navegación">
           <Link href="/" className="hover:text-secondary">Inicio</Link>
           <span>/</span>
           <Link href="/desarrollos-inmobiliarios/" className="hover:text-secondary">Desarrollos inmobiliarios</Link>
@@ -73,23 +74,24 @@ export default function CatalogoBarrioView({ slug, label, items, intro, schema }
           <span className="text-primary">{label}</span>
         </nav>
 
-        <div className="mb-4 md:mb-5">
-          <h1 className="font-headline-md text-headline-md md:text-[30px] serif text-primary leading-tight">
+        <div>
+          <h1 className="ds-title">
             Departamentos en pozo en {label}: {n} desarrollo{n === 1 ? "" : "s"} inmobiliario{n === 1 ? "" : "s"}
           </h1>
           {(desde || medianaM2) && (
-            <p id="barrio-resumen" className="mt-2 text-[14px] text-on-surface-variant">
+            <p id="barrio-resumen" className="mt-4 text-[14px] text-[#4A4F5A]">
               {n} proyecto{n === 1 ? "" : "s"} en pozo en {label}{desde ? ` · desde ${fmt(desde)}` : ""}{medianaDesde && medianaDesde !== desde ? ` · precio típico ${fmt(medianaDesde)}` : ""}{medianaM2 ? ` · mediana ${fmt(medianaM2)}/m²` : ""}{conFinanciacion ? ` · ${conFinanciacion} con financiación en cuotas` : ""}{entregaMin ? ` · entregas ${entregaMin}${entregaMax && entregaMax !== entregaMin ? `–${entregaMax}` : ""}` : ""}.
             </p>
           )}
           {intro && (
             <div
-              className="mt-4 text-on-surface-variant font-body-lg text-body-lg max-w-2xl space-y-3 [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-2"
+              className="ds-lead mt-4 space-y-3 [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-2"
               dangerouslySetInnerHTML={{ __html: sanitizarHtml(intro) }}
             />
           )}
         </div>
-
+      </PageHeaderDS>
+      <Container as="main" className="py-10 md:py-12">
         <CatalogoFiltros items={items} barrioFijo={label} />
 
         {entrada.length > 0 && (

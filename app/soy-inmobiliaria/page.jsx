@@ -1,6 +1,7 @@
 // app/soy-inmobiliaria/page.jsx — Captación de inmobiliarias: que carguen su contacto comercial
 // para recibir directo las consultas de los proyectos que comercializan (sin costo).
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import { SITE } from "../../lib/wp";
 import SoyInmobiliariaForm from "./SoyInmobiliariaForm";
 
@@ -12,14 +13,16 @@ export const metadata = {
 
 export default function SoyInmobiliariaPage() {
   return (
-    <Container as="main" className="py-10 md:py-14">
-      <div className="max-w-2xl mx-auto">
-        <div className="text-center mb-8">
-          <h1 className="font-headline-md text-headline-md md:text-display-lg text-primary leading-tight mb-3">¿Comercializás proyectos en pozo?</h1>
-          <p className="text-on-surface-variant font-body-lg text-body-lg">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14" className="max-w-2xl">
+      <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Para inmobiliarias</p>
+      <h1 className="ds-title mt-4">¿Comercializás proyectos en pozo?</h1>
+      <p className="ds-lead mt-4">
             Dejanos tu contacto comercial y las consultas de compradores por tus proyectos te llegan directo. Sin costo, sin intermediarios.
-          </p>
-        </div>
+      </p>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12">
+      <div className="max-w-2xl mx-auto">
         <ul className="grid sm:grid-cols-3 gap-3 mb-6 text-[13.5px]">
           {[["mail", "Recibís el lead con nombre, WhatsApp y consulta"], ["verified", "Verificamos la matrícula para evitar suplantaciones"], ["bolt", "Activo apenas lo aprobamos"]].map(([i, t]) => (
             <li key={i} className="border border-outline-variant rounded-xl p-4 flex items-start gap-2.5 bg-surface-container-low">
@@ -33,5 +36,6 @@ export default function SoyInmobiliariaPage() {
         </p>
       </div>
     </Container>
+    </>
   );
 }

@@ -16,7 +16,7 @@ import Container from '../../_ui/Container';
 import JsonLd from '../../_ui/JsonLd';
 import Breadcrumb from '../../_ui/Breadcrumb';
 import AlertaCTA from '../../_ui/AlertaCTA';
-import { mapDesarrollos, similaresDesarrollos, resolveComercializadora, parseDevCom } from '../../../lib/catalogo';
+import { mapDesarrollos, similaresDesarrollos, resolveComercializadora, parseDevCom, entregaVigente } from '../../../lib/catalogo';
 import ProyectosSimilares from './ProyectosSimilares';
 import VistoTracker from './VistoTracker';
 import { inmobiliariaSlugPorNombre } from '../../../lib/content';
@@ -102,7 +102,7 @@ export async function generateMetadata({ params }) {
   const barrio = (d.title?.rendered || '').split('—')[1]?.trim() || '';
   const dev = acfAny(d, ['desarrolladora', 'constructora']);
   const m2 = toNumber(acfAny(d, ['precio_m2']));
-  const entregaMeta = fmtFecha(acfAny(d, ['fecha_entrega', 'entrega']));
+  const entregaMeta = entregaVigente(acfAny(d, ['fecha_entrega', 'entrega']), fmtFecha);
   const partes = [];
   if (m2) partes.push(`valor de referencia USD ${m2.toLocaleString('es-AR')}/m²`);
   if (dev && !/^\s*(a\s+confirmar|sin\s+dato|consultar|a\s+consultar)/i.test(String(dev))) partes.push(`desarrollado por ${dev}`);
@@ -141,7 +141,7 @@ export default async function FichaProyecto({ params }) {
   const barrio = (tituloRaw.split('—')[1] || '').trim() || acf(d, 'barrio') || 'Buenos Aires';
   const direccion = acfAny(d, ['direccion', 'direccion_completa']) || `${barrio}, CABA`;
 
-  const entrega = fmtFecha(acfAny(d, ['fecha_entrega', 'entrega']));
+  const entrega = entregaVigente(acfAny(d, ['fecha_entrega', 'entrega']), fmtFecha);
   const ambientes = fmtTipologias(acfAny(d, ['tipologias', 'ambientes']));
   const ajuste = acfAny(d, ['ajuste', 'ajuste_cuotas']);
   // Dev vs. inmobiliaria por separado (la ficha muestra las dos). Comercializadora: override > ACF > parseo.

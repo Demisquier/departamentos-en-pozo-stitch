@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { getDesarrolladoras, getDesarrolladoraBySlug, SITE } from "../../lib/wp";
 import Container from "../_ui/Container";
+import PageHeaderDS from "../_ui/PageHeader";
 import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import AlertaCTA from "../_ui/AlertaCTA";
@@ -104,17 +105,20 @@ export default async function RankingDesarrolladoras() {
   ];
 
   return (
-    <Container as="main" className="py-10 md:py-14">
+    <>
+    <PageHeaderDS py="pt-8 pb-10 md:pt-10 md:pb-14">
+        <nav className="text-[13px] text-on-surface-variant mb-8 flex flex-wrap gap-1.5" aria-label="Ruta de navegación">
+          <Link href="/" className="hover:text-secondary">Inicio</Link><span>/</span>
+          <Link href="/desarrolladoras-inmobiliarias-en-capital-federal/" className="hover:text-secondary">Desarrolladoras</Link><span>/</span>
+          <span className="text-primary">Más grandes de Argentina</span>
+        </nav>
+        <h1 className="ds-title">
+          Las desarrolladoras inmobiliarias más grandes de Argentina (2026)
+        </h1>
+    </PageHeaderDS>
+    <Container as="main" className="py-10 md:py-12">
       <JsonLd data={schema} />
-      <nav className="text-[13px] text-on-surface-variant mb-5 flex flex-wrap gap-1.5" aria-label="Ruta de navegación">
-        <Link href="/" className="hover:text-secondary">Inicio</Link><span>/</span>
-        <Link href="/desarrolladoras-inmobiliarias-en-capital-federal/" className="hover:text-secondary">Desarrolladoras</Link><span>/</span>
-        <span className="text-primary">Más grandes de Argentina</span>
-      </nav>
 
-      <h1 className="font-headline-md text-headline-md md:text-[30px] serif text-primary leading-tight">
-        Las desarrolladoras inmobiliarias más grandes de Argentina (2026)
-      </h1>
       <p id="ranking-resumen" className="mt-3 text-on-surface-variant text-body-md md:text-body-lg max-w-3xl">
         Por escala de obra, las desarrolladoras más grandes de Argentina son <strong>{topTxt}</strong>. Las ordenamos por
         la escala de sus proyectos insignia, no por facturación (no es pública) ni por pauta. Los sellos muestran
@@ -177,5 +181,6 @@ export default async function RankingDesarrolladoras() {
       </p>
       <GuiasRelacionadas />
     </Container>
+    </>
   );
 }

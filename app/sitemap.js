@@ -1,4 +1,4 @@
-import { terrenos as terrenosSitemap } from "../lib/terrenos";
+import { terrenos as terrenosSitemap, terrenosZonasSitemap } from "../lib/terrenos";
 import * as directorioLib from "../lib/directorio";
 import { getAllPages, getPosts, getDesarrollos, getCategories, getDesarrolladoras, getInmobiliarias, getInmobiliariasExtra, getDesarrolladoraBySlug, rel } from "../lib/wp";
 import { SITE as BASE } from "../lib/constants";
@@ -38,6 +38,7 @@ async function seccion(id) {
   if (id === "paginas") {
     for (const u of FIJAS) out.push(e(u));
     for (const t of terrenosSitemap()) out.push(e(`/terrenos/${t.slug}/`));
+    for (const p of terrenosZonasSitemap()) out.push(e(p));
     try {
       for (const p of (await getAllPages()) || []) out.push(e(rel(p.link)));
       for (const c of (await getCategories()) || []) if (c.slug && c.slug !== "uncategorized" && (c.count || 0) > 0) out.push(e(`/category/${c.slug}/`));
