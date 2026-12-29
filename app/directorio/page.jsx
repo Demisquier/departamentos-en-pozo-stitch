@@ -10,7 +10,7 @@ import { resumenRubros, RUBROS, hrefRubro, URL_DESTACADOS } from "../../lib/dire
 import FormDirectorio from "./FormDirectorio";
 
 export const metadata = {
-  title: { absolute: "Directorio del real estate en pozo: desarrolladoras, inmobiliarias y proveedores | Departamentos en Pozo" },
+  title: { absolute: "Directorio del real estate en pozo | Departamentos en Pozo" },
   description: "Directorio de empresas del ecosistema de departamentos en pozo en CABA y GBA: desarrolladoras, inmobiliarias que comercializan pozo, corralones y proveedores de obra. Filtrá por zona.",
   alternates: { canonical: `${SITE}/directorio/` },
 };
@@ -30,7 +30,7 @@ export default async function DirectorioHub() {
     hasPart: rubros.filter((r) => r.n > 0).map((r) => ({ "@type": "CollectionPage", name: r.nombre, url: `${SITE}${hrefRubro(r)}` })),
   };
   return (
-    <main>
+    <div>
       <JsonLd data={schema} />
       <PageHeader
         breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Directorio" }]}
@@ -39,6 +39,29 @@ export default async function DirectorioHub() {
         lead={`${total.toLocaleString("es-AR")} empresas reales: quién desarrolla, quién construye, quién proyecta, quién comercializa y quién provee. Filtrá por zona y entrá a cada ficha.`}
       />
       <Container className="py-12 md:py-16">
+        <section aria-labelledby="para-obra" className="mb-14">
+          <p className="ds-eyebrow flex items-center gap-3"><span className="ds-rule" aria-hidden="true" />Para constructoras y desarrolladoras</p>
+          <h2 id="para-obra" className="ds-h2 mt-3">Lo que más se busca para una obra</h2>
+          <ul className="mt-6 grid md:grid-cols-3 gap-6">
+            {[
+              ["pisos-y-revestimientos", "Pisos y revestimientos", "Madera, porcelanato, cerámicos, vinílicos/SPC y deck. Fabricantes y proveedores que venden a obra."],
+              ["constructoras", "Constructoras", "Empresas con obra residencial identificable en CABA y GBA."],
+              ["proveedores-de-obra", "Proveedores de obra", "Sanitarios, grifería, aberturas, seco, cemento, acero y ascensores."],
+            ].map(([slug, t, d]) => {
+              const r = rubros.find((x) => x.slug === slug);
+              return (
+                <li key={slug}>
+                  <Link href={`/directorio/${slug}/`} className="ds-card group p-6 md:p-7 h-full border-gold/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                    <span className="ds-card__title">{t}</span>
+                    <span className="block text-[13.5px] leading-relaxed text-on-surface-variant mt-2 flex-1">{d}</span>
+                    <span className="mt-6 pt-4 border-t border-surface-container flex items-center justify-between text-[13px] text-primary"><span>{r && r.n ? `${r.n} empresas` : "Ver"}</span><span className="ds-card__cta">→</span></span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+        <h2 className="ds-eyebrow mb-6">Todos los rubros</h2>
         <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {rubros.map((r) => (
             <li key={r.slug}>
@@ -60,6 +83,6 @@ export default async function DirectorioHub() {
         </section>
         <Faq items={FAQ} title="Preguntas frecuentes" />
       </Container>
-    </main>
+    </div>
   );
 }

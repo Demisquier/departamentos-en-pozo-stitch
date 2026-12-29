@@ -1,3 +1,4 @@
+import { tituloSEO } from "../../../lib/seo";
 // /uruguay/[ciudad]/ — Montevideo, Punta del Este, Ciudad de la Costa (con agrupación por barrio).
 // Mismo listado que el catálogo argentino (CatalogoFiltros region="uy"): filtros, orden, cards y paginación.
 import { notFound } from "next/navigation";
@@ -17,7 +18,7 @@ export function generateMetadata({ params }) {
   if (!c) return {};
   const st = stats(porCiudad(params.ciudad));
   return {
-    title: { absolute: `${c.h1}: ${st.n} proyectos${st.min ? " desde " + usd(st.min) : ""} (2026)` },
+    title: { absolute: tituloSEO(`${c.h1}: ${st.n} proyectos${st.min ? " desde " + usd(st.min) : ""} (2026)`) },
     description: `${st.n} proyectos en pozo y en construcción en ${c.label}${st.vp ? `, ${st.vp} de Vivienda Promovida` : ""}. Precio desde, entrega, tipologías y contacto directo con la desarrolladora.`,
     alternates: { canonical: `${SITE}/uruguay/${params.ciudad}/` },
   };
@@ -32,7 +33,7 @@ export default function CiudadUY({ params }) {
   for (const p of items) (barrios[p.barrio] = barrios[p.barrio] || []).push(p);
   const grupos = Object.entries(barrios).sort((a, b) => b[1].length - a[1].length);
   return (
-    <main>
+    <div>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", name: c.h1, itemListElement: items.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/uruguay/proyecto/${p.slug}/`, name: p.nombre })) }} />
       <PageHeader
         breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Uruguay", href: "/uruguay/" }, { name: c.label }]}
@@ -60,6 +61,6 @@ export default function CiudadUY({ params }) {
         </section>
         <AvisoUY />
       </Container>
-    </main>
+    </div>
   );
 }

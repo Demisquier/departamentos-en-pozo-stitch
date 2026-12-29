@@ -6,7 +6,7 @@ import { estimarExposicion, CPM } from "../../../lib/amplifica";
 const n = (v) => Math.round(v || 0).toLocaleString("es-AR");
 
 export default function EstimadorExposicion() {
-  const [pauta, setPauta] = useState(60);
+  const [pauta, setPauta] = useState(30);
   const [canal, setCanal] = useState("meta");
   const e = estimarExposicion(pauta, canal);
   const clicsMin = Math.round(e.impMin * 0.008), clicsMax = Math.round(e.impMax * 0.015);
@@ -17,7 +17,7 @@ export default function EstimadorExposicion() {
         <div className="space-y-5">
           <label className="block">
             <span className="flex justify-between text-[13px] font-semibold text-primary"><span>Pauta mensual incluida o adicional</span><span>USD {pauta}</span></span>
-            <input type="range" min={30} max={600} step={10} value={pauta} onChange={(ev) => setPauta(Number(ev.target.value))} className="w-full mt-2 accent-[#0C1A36]" aria-valuetext={`USD ${pauta}`} />
+            <input type="range" min={10} max={600} step={10} value={pauta} onChange={(ev) => setPauta(Number(ev.target.value))} className="w-full mt-2 accent-[#0C1A36]" aria-valuetext={`USD ${pauta}`} />
           </label>
           <fieldset>
             <legend className="text-[13px] font-semibold text-primary mb-2">Canal</legend>

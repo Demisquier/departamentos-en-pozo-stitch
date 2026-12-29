@@ -11,7 +11,7 @@ import { PageHeader } from "../_ui/ds";
 import { PLANES_DEV } from "../../lib/amplifica";
 
 export const metadata = {
-  title: { absolute: "Anunciantes: publicá tus proyectos en pozo y medí tus leads | Departamentos en Pozo" },
+  title: { absolute: "Anunciantes: publicá y medí tus leads | Departamentos en Pozo" },
   description: "Media kit para desarrolladoras e inmobiliarias: audiencia real, publicación gratis, reporte por proyecto, Destacados y campañas en Meta y Google con estimador de leads. Precios transparentes.",
   alternates: { canonical: `${SITE}/anunciantes/` },
   robots: { index: true, follow: true },
@@ -31,8 +31,9 @@ const PRODUCTOS = [
   ["storefront", "Publicación", "Gratis", "Ficha completa con precio, entrega, tipologías y fotos. Cada consulta te llega directo.", "Estar donde se comparan proyectos en pozo, sin pagar por aviso."],
   ["insights", "Panel y reporte", "Gratis", "Impresiones, visitas, WhatsApp y leads por proyecto, comparación con tu barrio y qué mejorar.", "Saber qué ficha rinde y qué cambiar para recibir más consultas."],
   ["verified", "Insignia “Datos verificados”", "Gratis", "Confirmás tus datos y tus fichas muestran la insignia durante 6 meses.", "Más confianza del comprador en el primer contacto."],
-  ["star", "Destacado", "USD 149/mes · incluye USD 50 de campaña", "Posición etiquetada en tu barrio y en la home, más una campaña mínima en Meta hacia tu ficha.", "Visibilidad + tráfico pago garantizado aunque el sitio todavía esté creciendo."],
-  ["campaign", "Amplificá", "Pauta desde USD 300 + fee", "Campañas en Meta y Google con la demanda real del sitio. La ficha es la landing.", "Un volumen de leads predecible, con costo por lead medido."],
+  ["bolt", "Impulso", "USD 59/mes por proyecto · USD 40 van a campaña", "Una campaña mensual en Meta hacia tu ficha, con audiencia por barrio, precio y ambientes.", "Consultas extra desde el primer mes, aunque el sitio todavía esté creciendo."],
+  ["trending_up", "Crecimiento", "USD 149/mes por proyecto · USD 100 van a campaña", "Meta + Google (búsqueda y remarketing), creatividades con tu material y optimización quincenal.", "Más volumen y mejor costo por consulta en proyectos que necesitan vender."],
+  ["campaign", "Amplificá", "Pauta desde USD 300 + fee 12% → 10%", "Campañas a medida para lanzamientos o varios proyectos. La ficha es la landing.", "Un volumen de leads predecible, con costo por lead medido."],
 ];
 const MEDIMOS = [
   ["Impresiones", "Cuántas veces tu proyecto se vio en un listado."],
@@ -46,21 +47,23 @@ const PASOS = [
   ["Escribinos", "Completá el formulario o mandá un mail a contacto@departamentosenpozo.com.ar."],
   ["Publicamos", "Cargamos o actualizamos tus fichas con el material de tu web. Gratis."],
   ["Medimos", "Te mandamos tu link privado al reporte cuando haya datos para mostrar."],
-  ["Crecés", "Si querés más, elegís Destacados o Amplificá. Sin permanencia mínima."],
+  ["Crecés", "Si querés más consultas, sumás Impulso, Crecimiento o Amplificá. Sin permanencia mínima."],
 ];
 
 const FAQ = [
-  ["¿Publicar cuesta algo?", "No. Publicar tus proyectos, recibir las consultas y ver tu reporte es gratis. Solo se paga para destacar o para campañas gestionadas."],
+  ["¿Publicar cuesta algo?", "No. Publicar tus proyectos, recibir las consultas y ver tu reporte es gratis. Solo se paga por campañas gestionadas que llevan más compradores a tus fichas."],
   ["¿Por qué cada plan trae campaña?", "Porque el sitio todavía está creciendo (unas 2.000 sesiones por mes). Para que lo que pagás tenga impacto real, una parte va a campañas en Meta o Google hacia tus fichas, y te mostramos el resultado en el reporte."],
   ["¿Puedo pagar para aparecer primero en el catálogo?", "No. El orden del catálogo no se vende. Los espacios pagos van etiquetados como “Destacado” y tienen un límite por página. Por eso los compradores confían en el sitio."],
   ["¿De dónde salen los números?", "Del tráfico propio del sitio (sin bots) y de Google Analytics. Si un dato no es confiable, no lo mostramos."],
-  ["¿Hay permanencia?", "No. Destacados y directorio se pagan mes a mes. En Amplificá recomendamos 3 meses para que las campañas aprendan, y con ese compromiso el setup queda bonificado."],
+  ["¿Hay permanencia?", "No. Los planes se pagan mes a mes. Si te comprometés a 3 meses accedés al precio fundador (Impulso USD 49, Crecimiento USD 129) y en Amplificá el setup queda bonificado."],
+  ["¿Y si no recibo consultas?", "Si en los primeros 60 días la campaña de Impulso o Crecimiento no generó ninguna consulta, el tercer mes de servicio es bonificado. La pauta se invierte igual porque se paga a Meta o Google."],
+  ["¿Por qué no venden posición destacada sola?", "Porque con el tráfico actual una posición sola no te garantiza resultados. La activamos cuando el sitio supere 5.000 sesiones por mes; mientras tanto, lo que pagás va a campañas medibles. Los clientes de Crecimiento la reciben sin costo extra cuando se active."],
 ];
 
 export default function AnunciantesPage() {
   const schema = { "@context": "https://schema.org", "@type": "WebPage", name: "Anunciantes — Departamentos en Pozo", url: `${SITE}/anunciantes/`, about: { "@type": "Organization", name: "Departamentos en Pozo", url: SITE, email: "contacto@departamentosenpozo.com.ar" } };
   return (
-    <main>
+    <div>
       <JsonLd data={schema} />
       <PageHeader
         breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Anunciantes" }]}
@@ -108,7 +111,7 @@ export default function AnunciantesPage() {
           <p className="ds-eyebrow">Planes</p>
           <h2 id="planes" className="font-headline-sm text-headline-sm text-primary mt-2">Cada plan pago incluye campaña</h2>
           <p className="ds-lead mt-3 max-w-3xl">Hoy el sitio recibe unas 2.000 sesiones por mes. Para que pagar tenga impacto real desde el día uno, una parte de cada plan va directo a una campaña que corremos nosotros hacia tus fichas. Te mostramos la división exacta.</p>
-          <div className="mt-10"><Planes planes={PLANES_DEV} destacado="destacado" nota="Sin permanencia. Destacado se paga mes a mes. En Amplificá recomendamos 3 meses para que las campañas aprendan (setup USD 300 bonificado)." /></div>
+          <div className="mt-10"><Planes planes={PLANES_DEV} destacado="impulso" nota="Sin permanencia: se paga mes a mes. Precio fundador con compromiso de 3 meses; el descuento es sobre el servicio, la pauta se invierte completa. Garantía: si en 60 días la campaña no generó consultas, el tercer mes de servicio es bonificado." /></div>
           <p className="mt-6 rounded-xl bg-surface-container-low border-l-4 border-[#C9A04A] p-5 text-[15px] text-primary">Nunca se paga para aparecer, <b>solo para destacar.</b> Todo lo pago va etiquetado.</p>
         </section>
 
@@ -147,6 +150,6 @@ export default function AnunciantesPage() {
 
         <div className="max-w-3xl"><Faq items={FAQ} title="Preguntas frecuentes" className="mt-20" /></div>
       </Container>
-    </main>
+    </div>
   );
 }

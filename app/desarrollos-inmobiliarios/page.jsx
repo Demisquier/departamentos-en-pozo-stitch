@@ -57,7 +57,7 @@ export default async function CatalogoPage() {
   ];
 
   return (
-    <main>
+    <div>
       <JsonLd data={schema} />
       <PageHeader
         breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Proyectos en pozo" }]}
@@ -105,6 +105,6 @@ export default async function CatalogoPage() {
       {/* Interlinking a las guías de decisión de compra. */}
       <GuiasRelacionadas />
     </Container>
-    </main>
+    </div>
   );
 }

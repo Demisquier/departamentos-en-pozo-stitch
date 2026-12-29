@@ -1,3 +1,4 @@
+import { tituloSEO } from "../../../../lib/seo";
 // /uruguay/proyecto/[slug]/ — Ficha de un proyecto en pozo en Uruguay.
 // Misma lógica y componentes que la ficha argentina (/desarrollos-inmobiliarios/[slug]/): galería con
 // lightbox, precio héroe, datos y características, CTAs (asesor que capta el lead + WhatsApp si la
@@ -23,7 +24,7 @@ export function generateMetadata({ params }) {
   const p = proyectoUY(params.slug);
   if (!p) return {};
   return {
-    title: { absolute: `${p.nombre}: departamentos en pozo en ${p.barrio}, ${p.ciudad.replace(/ \(.*\)/, "")}` },
+    title: { absolute: tituloSEO(`${p.nombre}: departamentos en pozo en ${p.barrio}, ${p.ciudad.replace(/ \(.*\)/, "")}`) },
     description: `${p.nombre} de ${p.desarrolladora} en ${p.barrio}, ${p.ciudad}.${p.viviendaPromovida ? " Vivienda Promovida." : ""}${p.precioDesde ? " Desde " + usd(p.precioDesde) + "." : ""}${p.entrega ? " Entrega " + entregaTxt(p.entrega) + "." : ""} Fotos, tipologías y contacto directo.`,
     alternates: { canonical: `${SITE}/uruguay/proyecto/${p.slug}/` },
     openGraph: { images: (p.fotos || []).slice(0, 1) },

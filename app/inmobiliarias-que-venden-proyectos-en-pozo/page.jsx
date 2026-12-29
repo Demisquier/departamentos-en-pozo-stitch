@@ -6,6 +6,7 @@ import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import { PageHeader } from "../_ui/ds";
 import { URL_DESTACADOS, RUBROS, hrefRubro } from "../../lib/directorio";
+import ListadoDirectorio from "../directorio/ListadoDirectorio";
 import { SITE } from "../../lib/wp";
 import { inmobiliariaSlugPorNombre } from "../../lib/content";
 import { sellosInmoDeNombre } from "../../lib/sellos";
@@ -68,36 +69,34 @@ export default async function ComercializadorasPage() {
         title="Inmobiliarias que venden proyectos en pozo y en construcción en CABA"
         lead="Las comercializadoras con más proyectos en pozo de nuestro catálogo: cuántos venden, en qué barrios y si su matrícula está verificada."
       />
-    <Container className="py-12 md:py-16 max-w-5xl">
+    <Container className="py-12 md:py-16">
       <div className="border-l-2 border-gold bg-white p-5 rounded-r-md">
         <p className="text-body-lg text-primary"><strong>Respuesta rápida:</strong> {lista.length} inmobiliarias comercializan 2 o más proyectos en pozo de nuestro catálogo. Las que más venden hoy: {lista.slice(0, 3).map((r) => `${r.nombre} (${r.n})`).join(", ")}. Comprar por la comercializadora o directo a la desarrolladora suele tener el mismo precio.</p>
       </div>
 
-      <div className="overflow-x-auto border border-outline-variant rounded-xl mt-8">
-        <table className="w-full text-[14px]">
-          <thead className="bg-surface-container-low text-on-surface-variant"><tr>{["#", "Inmobiliaria", "Proyectos en pozo", "Barrios principales", "Matrícula"].map((h) => <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>)}</tr></thead>
-          <tbody>
-            {lista.map((r, k) => (
-              <tr key={r.nombre} className="border-t border-outline-variant">
-                <td className="px-3 py-2 text-on-surface-variant">{k + 1}</td>
-                <td className="px-3 py-2">{r.slug ? <Link href={`/inmobiliaria/${r.slug}/`} className="text-primary font-medium hover:underline">{r.nombre}</Link> : <span className="text-primary font-medium">{r.nombre}</span>}</td>
-                <td className="px-3 py-2 font-semibold">{r.n}</td>
-                <td className="px-3 py-2 text-on-surface-variant">{r.topBarrios.join(", ")}</td>
-                <td className="px-3 py-2">{r.matricula ? <span className="text-link-gold font-medium">✓ Verificada</span> : "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="mt-10">
+        <ListadoDirectorio
+          entradas={lista.map((r, k) => ({
+            slug: r.slug || r.nombre.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+            nombre: r.nombre,
+            iniciales: r.nombre.split(/\s+/).slice(0, 2).map((w) => (w[0] || "").toUpperCase()).join(""),
+            href: r.slug ? `/inmobiliaria/${r.slug}/` : "",
+            zona: r.topBarrios.join(", "),
+            zonaKeys: [],
+            servicios: [r.matricula ? "Matrícula verificada" : "", `#${k + 1} en proyectos en pozo`].filter(Boolean),
+            proyectos: r.n,
+            patrocinado: false,
+          }))}
+          zonas={[]}
+          rubroNombre="Inmobiliarias que venden pozo"
+          urlDestacados={URL_DESTACADOS}
+        />
+        <p className="text-[12.5px] text-on-surface-variant mt-4">Fuente: comercializadora informada en cada ficha activa. Matrícula verificada en el padrón CUCICBA. Actualizado {mes}.</p>
       </div>
-      <p className="text-[12.5px] text-on-surface-variant mt-2">Fuente: comercializadora informada en cada ficha activa. Matrícula verificada en el padrón CUCICBA. Actualizado {mes}.</p>
 
-      <a href={URL_DESTACADOS} className="mt-10 flex items-center justify-between gap-4 rounded-md border border-dashed border-gold/60 bg-white p-5 hover:border-gold transition-colors">
-        <span><span className="block text-[12px] uppercase tracking-[0.14em] text-link-gold">Espacio destacado disponible</span><span className="block text-[15px] text-primary mt-1">Tu inmobiliaria primero en este listado, etiquetada como patrocinada.</span></span>
-        <span className="text-primary text-[13px] shrink-0">Ver planes →</span>
-      </a>
-      <div className="mt-10 grid md:grid-cols-3 gap-4">
+      <div className="mt-16 grid md:grid-cols-3 gap-6">
         {[["Mejores inmobiliarias de CABA", "/mejores-inmobiliarias-caba/"], ["Desarrolladoras y constructoras en CABA", "/desarrolladoras-inmobiliarias-en-capital-federal/"], ["¿Sos inmobiliaria? Publicá tus proyectos", "/soy-inmobiliaria/"]].map(([t, h]) => (
-          <Link key={h} href={h} className="block rounded-xl border border-outline-variant p-4 hover:border-link-gold font-semibold text-primary">{t} →</Link>
+          <Link key={h} href={h} className="ds-card p-6 text-[15px] text-primary hover:border-primary">{t} →</Link>
         ))}
       </div>
       <Faq items={faq} title="Preguntas frecuentes" />

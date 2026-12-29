@@ -68,8 +68,8 @@ export default function ProjectCard({
       mediaFallback={
         <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-primary to-[#1A2647] text-on-primary">
           <span className="material-symbols-outlined text-3xl text-gold-light" aria-hidden="true">apartment</span>
-          <span className="font-label-caps text-[10px] tracking-[0.18em] opacity-90">{barrio || "En pozo"}</span>
-          <span className="text-[11px] opacity-70">Render en preparación</span>
+          <span className="font-label-caps text-[12px] tracking-[0.18em] opacity-90">{barrio || "En pozo"}</span>
+          <span className="text-[12px] opacity-70">Render en preparación</span>
         </div>
       }
       badges={<>
@@ -89,7 +89,7 @@ export default function ProjectCard({
       cta="Ver"
       fine={devLine(desarrolladora)}
       extra={sellos && sellos.length > 0 ? (
-        <p className="relative group/sello mt-3 inline-flex self-start items-center gap-1.5 text-[10.5px] font-label-caps uppercase tracking-[0.14em] text-primary cursor-help">
+        <p className="relative group/sello mt-3 inline-flex self-start items-center gap-1.5 text-[12px] font-label-caps uppercase tracking-[0.14em] text-primary cursor-help">
           <span className="material-symbols-outlined icon-fill text-[15px] text-gold" aria-hidden="true">verified</span>Sello de confianza
           <span role="tooltip" className="pointer-events-none absolute left-0 bottom-full mb-2 z-20 w-64 normal-case tracking-normal font-body-md text-[12px] leading-snug text-white bg-primary rounded px-3 py-2 shadow-soft opacity-0 group-hover/sello:opacity-100 transition-opacity">
             Verificamos con fuentes públicas a quien desarrolla o comercializa este proyecto: obras entregadas, premios, situación en el BCRA o matrícula. Entrá a la ficha para ver el detalle y las fuentes.

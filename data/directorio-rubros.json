@@ -401,17 +401,20 @@
   },
   {
    "nombre": "Cerámica San Lorenzo",
-   "zona": "Nacional",
+   "zona": "CABA · Nacional",
    "zonaKeys": [
+    "caba",
     "nacional"
    ],
    "servicios": [
     "Porcelanato",
-    "Pisos",
-    "Revestimientos"
+    "Cerámicos",
+    "Área profesional"
    ],
-   "web": "https://www.ceramicasanlorenzo.com.ar",
-   "fuente": "CNCE 2024 / directorio de fábricas"
+   "web": "https://ceramicasanlorenzo.com.ar",
+   "fuente": "sitio oficial (verificado 28/12/2026)",
+   "desc": "Fabricante de cerámicos y porcelanato (Grupo Lamosa). Showroom en Av. del Libertador 6550, CABA, con área profesional para arquitectos y constructoras.",
+   "showroom": "Av. del Libertador 6550, CABA"
   },
   {
    "nombre": "Canteras Cerro Negro",
@@ -420,11 +423,13 @@
     "nacional"
    ],
    "servicios": [
-    "Pisos y revestimientos",
-    "Ladrillos"
+    "Porcellanato",
+    "Cerámicos",
+    "Exterior antideslizante"
    ],
-   "web": "https://www.cerronegro.com.ar",
-   "fuente": "CNCE 2024 / ARQA"
+   "web": "https://cerronegro.com.ar",
+   "fuente": "sitio oficial (verificado 28/12/2026)",
+   "desc": "Fabricante de cerámicos y porcellanatos con showroom, Club de Arquitectos y acceso para clientes. Líneas símil madera, cemento, mármoles y exterior con grip."
   },
   {
    "nombre": "ILVA",
@@ -451,6 +456,58 @@
    ],
    "web": "https://www.cortines.com.ar",
    "fuente": "Directorio de fábricas"
+  },
+  {
+   "nombre": "Patagonia Flooring",
+   "zona": "CABA · GBA Norte · Nacional",
+   "zonaKeys": [
+    "caba",
+    "gba-norte",
+    "nacional"
+   ],
+   "servicios": [
+    "Pisos de madera",
+    "Vinílicos y SPC",
+    "Deck composite"
+   ],
+   "web": "https://patagoniaflooring.com",
+   "showroom": "Av. del Libertador 6699, Núñez (CABA) · Puerto Madero · Pilar",
+   "mayorista": true,
+   "desc": "Pisos de madera natural, multiestrato y de ingeniería, pisos SPC, decks y revestimientos. Colocación con equipos propios y obras en edificios residenciales de Puerto Madero.",
+   "fuente": "sitio oficial (verificado 28/12/2026)"
+  },
+  {
+   "nombre": "Interfloor Argentina",
+   "zona": "GBA Oeste · AMBA",
+   "zonaKeys": [
+    "gba-oeste",
+    "caba"
+   ],
+   "servicios": [
+    "Pisos técnicos",
+    "Pisos vinílicos",
+    "Alfombras modulares"
+   ],
+   "web": "https://interfloor.com.ar",
+   "mayorista": true,
+   "desc": "Más de 30 años en venta y colocación de pisos técnicos, vinílicos y alfombras para empresas, constructoras y obras corporativas. Base en Castelar.",
+   "fuente": "sitio oficial (verificado 28/12/2026)"
+  },
+  {
+   "nombre": "Blangino",
+   "zona": "Córdoba · Nacional",
+   "zonaKeys": [
+    "cordoba",
+    "nacional"
+   ],
+   "servicios": [
+    "Mosaicos y pisos",
+    "Terrazo",
+    "Adoquines"
+   ],
+   "web": "https://www.blangino.com.ar",
+   "desc": "Fábrica de mosaicos y pisos (Juan Blangino S.A.) con líneas terrazo, urbana, accesibilidad y premoldeados. Red de puntos de venta en todo el país.",
+   "fuente": "sitio oficial (verificado 28/12/2026)"
   }
  ],
  "proveedores-de-obra": [
@@ -524,6 +581,104 @@
     "Ascensores"
    ],
    "web": "https://www.otis.com"
+  },
+  {
+   "nombre": "FV",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Grifería",
+    "Sanitarios"
+   ],
+   "web": "https://www.fvsa.com",
+   "desc": "Fabricante argentino de grifería y sanitarios.",
+   "fuente": "marca nacional; dominio sin verificación automática"
+  },
+  {
+   "nombre": "Roca Argentina",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Sanitarios",
+    "Grifería"
+   ],
+   "web": "https://www.roca.com.ar",
+   "desc": "Sanitarios, grifería y muebles de baño.",
+   "fuente": "marca nacional; dominio sin verificación automática"
+  },
+  {
+   "nombre": "Rotoplas",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Tanques de agua",
+    "Conducción de agua"
+   ],
+   "web": "https://www.rotoplas.com.ar",
+   "desc": "Tanques, cisternas y sistemas de conducción de agua.",
+   "fuente": "marca nacional; dominio sin verificación automática"
+  },
+  {
+   "nombre": "Knauf",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Construcción en seco",
+    "Placas de yeso"
+   ],
+   "web": "https://www.knauf.com.ar",
+   "desc": "Sistemas de construcción en seco y placas de yeso.",
+   "fuente": "marca nacional; dominio sin verificación automática"
+  },
+  {
+   "nombre": "Loma Negra",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Cemento",
+    "Hormigón"
+   ],
+   "web": "https://www.lomanegra.com",
+   "desc": "Cementera argentina: cemento, cal y hormigón.",
+   "fuente": "marca nacional; dominio sin verificación automática"
+  },
+  {
+   "nombre": "Acindar",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Acero para construcción",
+    "Mallas"
+   ],
+   "web": "https://www.acindar.com.ar",
+   "desc": "Aceros largos para la construcción (Grupo ArcelorMittal).",
+   "fuente": "marca nacional; dominio sin verificación automática"
+  },
+  {
+   "nombre": "Tigre",
+   "zona": "Nacional",
+   "zonaKeys": [
+    "nacional"
+   ],
+   "servicios": [
+    "Caños y conexiones",
+    "Instalaciones sanitarias"
+   ],
+   "web": "https://www.tigre.com.ar",
+   "desc": "Tubos y conexiones para instalaciones de agua y desagüe.",
+   "fuente": "marca nacional; dominio sin verificación automática"
   }
  ],
  "financiacion-y-creditos": [

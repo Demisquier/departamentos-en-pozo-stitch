@@ -15,8 +15,8 @@ import { getDesarrollos } from "../../../lib/wp";
 import { mapDesarrollos } from "../../../lib/catalogo";
 
 export const metadata = {
-  title: { absolute: "Amplificá tus leads con campañas en Meta y Google | Departamentos en Pozo" },
-  description: "Campañas en Meta y Google para proyectos en pozo, armadas con datos reales de búsqueda por barrio, precio y ambientes. Fee desde 15% de la pauta, fijo USD 750 en presupuestos altos. Reporte mensual.",
+  title: { absolute: "Amplificá tus leads con Meta y Google | Departamentos en Pozo" },
+  description: "Campañas en Meta y Google para proyectos en pozo, armadas con datos reales de búsqueda por barrio, precio y ambientes. Fee desde 12% de la pauta (10% y fijo USD 600 en presupuestos altos). Planes por proyecto desde USD 59. Reporte mensual.",
   alternates: { canonical: `${SITE}/desarrolladoras/amplifica/` },
 };
 
@@ -31,8 +31,9 @@ const FAQ = [
   ["¿Tengo que crear una cuenta publicitaria?", "No. Las campañas corren desde la cuenta de Departamentos en Pozo: no tenés que configurar nada en Meta ni en Google. Pagás por adelantado la pauta del mes más el fee, y te mandamos factura."],
   ["¿La pauta se devuelve si cancelo?", "La pauta que todavía no se invirtió, sí. La ya invertida en Meta o Google no es reembolsable. El fee cubre la gestión del mes en curso."],
   ["¿Cuántos leads voy a recibir?", "No prometemos un número fijo: depende del producto, el precio y el presupuesto. Como referencia, el costo por lead inmobiliario en Meta en Argentina suele rondar USD 13–20; nuestro objetivo es bajarlo usando la ficha del proyecto como landing y audiencias armadas con búsquedas reales del sitio. Lo vas a ver en el reporte mensual."],
-  ["¿Hay permanencia mínima?", "No. Recomendamos al menos 3 meses para que las campañas aprendan y se optimicen; si te comprometés a 3 meses, el setup de USD 300 queda bonificado. Podés pausar avisando con 15 días."],
-  ["¿Cómo se calcula el fee?", "Es escalonado sobre la inversión mensual en pauta: hasta USD 2.000, 15% (mínimo USD 150/mes); de USD 2.001 a 6.000, 12%; más de USD 6.000, fijo USD 750/mes. A más inversión, menor porcentaje."],
+  ["¿Hay permanencia mínima?", "No. Recomendamos al menos 3 meses para que las campañas aprendan y se optimicen; si te comprometés a 3 meses, el setup de USD 150 queda bonificado. Podés pausar avisando con 15 días."],
+  ["¿Cómo se calcula el fee?", "Es escalonado sobre la inversión mensual en pauta: hasta USD 2.000, 12% (mínimo USD 60/mes); de USD 2.001 a 6.000, 10%; más de USD 6.000, fijo USD 600/mes. A más inversión, menor porcentaje. Si el primer mes el costo por lead supera el doble del estimado, el fee del segundo mes es la mitad."],
+  ["¿Hay algo más chico para un solo proyecto?", "Sí. Impulso (USD 59/mes, USD 40 van a campaña) y Crecimiento (USD 149/mes, USD 100 van a campaña) son planes por proyecto con campaña incluida. Los ves en /anunciantes/."],
   ["¿Y si todavía no recibo consultas en el sitio?", "Amplificá funciona mejor cuando la ficha ya demostró que convierte (3 o más contactos en 30 días). Si todavía no llegaste, dejanos tus datos: completamos la ficha con más material y te avisamos cuando tengas data para arrancar."],
   ["¿Qué necesito para empezar?", "Una ficha publicada en Departamentos en Pozo y el material del proyecto: fotos, renders, un video corto o brochure. No necesitás cuentas publicitarias propias."],
 ];
@@ -42,7 +43,7 @@ export default async function AmplificaPage() {
   try { proyectos = mapDesarrollos(await getDesarrollos()).map((i) => ({ slug: i.slug, nombre: i.nombre, barrio: i.barrio || "" })).sort((a, b) => a.nombre.localeCompare(b.nombre, "es")); } catch (e) { proyectos = []; }
   const schema = { "@context": "https://schema.org", "@type": "Service", name: "Amplificá tus leads — campañas gestionadas en Meta y Google", provider: { "@type": "Organization", name: "Departamentos en Pozo", url: SITE }, areaServed: "AR", url: `${SITE}/desarrolladoras/amplifica/` };
   return (
-    <main>
+    <div>
       <JsonLd data={schema} />
       <PageHeader
         breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Anunciantes", href: "/anunciantes/" }, { name: "Amplificá" }]}
@@ -102,14 +103,16 @@ export default async function AmplificaPage() {
         <section id="precios" className="scroll-mt-24 mt-16">
         <h2 className="font-headline-sm text-headline-sm text-primary mb-4">Precios, sin letra chica</h2>
         <div className="grid sm:grid-cols-3 gap-4">
-          {[["15%", "Pauta hasta USD 2.000/mes. Fee mínimo USD 150."], ["12%", "Pauta de USD 2.001 a 6.000/mes."], ["USD 750", "Fijo mensual con pauta de más de USD 6.000."]].map(([v, d]) => (
+          {[["12%", "Pauta hasta USD 2.000/mes. Fee mínimo USD 60."], ["10%", "Pauta de USD 2.001 a 6.000/mes."], ["USD 600", "Fijo mensual con pauta de más de USD 6.000."]].map(([v, d]) => (
             <div key={v} className="rounded-xl border-2 border-[#C9A04A]/60 p-5 text-center">
               <p className="text-[28px] font-bold text-[#0C1A36]">{v}</p><p className="text-[13.5px] text-on-surface-variant mt-1">{d}</p>
             </div>
           ))}
         </div>
         <ul className="text-[13.5px] text-on-surface-variant mt-3 space-y-1 list-disc pl-5">
-          <li>Setup único USD 300: estructura de campañas, audiencias, keywords, creatividades y tracking. Bonificado si te comprometés a 3 meses.</li>
+          <li>Setup único USD 150: estructura de campañas, audiencias, keywords, creatividades y tracking. Bonificado si te comprometés a 3 meses.</li>
+          <li>Garantía de costo: si el primer mes el costo por lead supera el doble del estimado, el fee del segundo mes es la mitad.</li>
+          <li>¿Un solo proyecto y presupuesto chico? Mirá los planes <a href="/anunciantes/#planes" className="underline decoration-[#C9A04A] underline-offset-4 text-primary">Impulso y Crecimiento</a>.</li>
           <li>Pauta mínima USD 300/mes, prepaga junto con el fee (MercadoPago o transferencia). La pauta ya invertida no es reembolsable.</li>
         </ul>
         <div className="mt-5"><CalculadoraFee /></div>
@@ -133,6 +136,6 @@ export default async function AmplificaPage() {
         </section>
 
       </Container>
-    </main>
+    </div>
   );
 }

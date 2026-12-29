@@ -40,7 +40,7 @@ export default function GuardarBtn({ card, variant = "icon", className = "" }) {
       onClick={onClick}
       aria-label={saved ? "Quitar de mi selección" : "Guardar en mi selección"}
       aria-pressed={saved}
-      className={`absolute top-3 right-3 z-10 w-9 h-9 flex items-center justify-center rounded-full bg-white/95 shadow hover:bg-white active:scale-95 transition ${className}`}
+      className={`absolute top-2 right-2 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/95 shadow hover:bg-white active:scale-95 transition ${className}`}
     >
       <span className={`material-symbols-outlined text-[20px] ${saved ? "icon-fill text-secondary" : "text-primary"}`}>
         favorite

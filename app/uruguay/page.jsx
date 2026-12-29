@@ -9,7 +9,7 @@ import { AvisoUY, paraCatalogoUY, CIUDADES_UY } from "./_ui";
 import { proyectosUY, ordenar, stats, usd, CIUDADES, SITE, porCiudad } from "../../lib/uruguay";
 
 export const metadata = {
-  title: { absolute: "Departamentos en Pozo en Uruguay: Montevideo y Punta del Este (2026)" },
+  title: { absolute: "Departamentos en pozo en Uruguay: Montevideo y Punta (2026)" },
   description: "Proyectos en pozo en Uruguay para invertir desde Argentina: Montevideo, Punta del Este y Ciudad de la Costa. Vivienda Promovida, precios desde, entrega y contacto directo con la desarrolladora.",
   alternates: { canonical: `${SITE}/uruguay/` },
 };
@@ -30,7 +30,7 @@ export default function UruguayHub() {
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
   return (
-    <main>
+    <div>
       <JsonLd data={schema} />
       <PageHeader
         breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Uruguay" }]}
@@ -70,6 +70,6 @@ export default function UruguayHub() {
       <Faq items={faq} title="Preguntas frecuentes" />
       <AvisoUY />
     </Container>
-    </main>
+    </div>
   );
 }

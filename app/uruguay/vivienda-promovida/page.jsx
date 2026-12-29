@@ -7,7 +7,7 @@ import { GridUY, NavUY, AvisoUY } from "../_ui";
 import { proyectosUY, ordenar, SITE } from "../../../lib/uruguay";
 
 export const metadata = {
-  title: { absolute: "Vivienda Promovida en Uruguay (Ley 18.795): beneficios reales y proyectos 2026" },
+  title: { absolute: "Vivienda Promovida en Uruguay (Ley 18.795): guía 2026" },
   description: "Qué exonera la Ley de Vivienda Promovida en Uruguay: ITP en la primera venta, IRPF/IRNR al alquilar (100% o 60%) e Impuesto al Patrimonio, con sus condiciones. Proyectos promovidos en pozo en Montevideo y Punta del Este.",
   alternates: { canonical: `${SITE}/uruguay/vivienda-promovida/` },
 };

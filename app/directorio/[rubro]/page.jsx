@@ -1,3 +1,4 @@
+import { tituloSEO } from "../../../lib/seo";
 // /directorio/[rubro]/ — Listado visual de un rubro con filtros (zona, nombre, orden) y espacios
 // patrocinados etiquetados. Los rubros que ya tenían página propia (desarrolladoras, inmobiliarias,
 // corralones) siguen funcionando en su URL histórica y esta página apunta su canonical ahí para no
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }) {
   if (!r) return {};
   const n = (await entradasRubro(r.slug)).length;
   return {
-    title: { absolute: `${r.nombre}${n ? ` (${n})` : ""}: directorio para proyectos en pozo | Departamentos en Pozo` },
+    title: { absolute: tituloSEO(`${r.nombre}${n ? ` (${n})` : ""}: directorio para proyectos en pozo | Departamentos en Pozo`) },
     description: `${r.corto} Directorio con filtros por zona${n ? `: ${n} empresas` : ""}. Sumá o destacá tu empresa.`,
     alternates: { canonical: `${SITE}${hrefRubro(r)}` },
     ...(n ? {} : { robots: { index: false, follow: true } }),
@@ -54,7 +55,7 @@ export default async function RubroPage({ params }) {
   const faq = faqDe(r, entradas.length);
   const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return (
-    <main>
+    <div>
       <JsonLd data={[itemList, faqSchema].filter(Boolean)} />
       <PageHeader
         breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Directorio", href: "/directorio/" }, { name: r.nombre }]}
@@ -114,6 +115,6 @@ export default async function RubroPage({ params }) {
           </ul>
         </nav>
       </Container>
-    </main>
+    </div>
   );
 }

@@ -6,7 +6,8 @@ import { PageHeader } from "../_ui/ds";
 import { URL_DESTACADOS, RUBROS, hrefRubro } from "../../lib/directorio";
 import AlertaCTA from "../_ui/AlertaCTA";
 import Faq from "../_ui/Faq";
-import DirectorioCorralones from "./DirectorioCorralones";
+import ListadoDirectorio from "../directorio/ListadoDirectorio";
+import { entradasRubro, zonasDe } from "../../lib/directorio";
 
 export const dynamicParams = !process.env.EXPORT;
 export const revalidate = 600;
@@ -32,6 +33,8 @@ const FAQ = [
 export default async function CorralonesPage() {
   let items = [];
   try { items = await getCorralones(); } catch (e) { items = []; }
+  let entradasCorr = [];
+  try { entradasCorr = await entradasRubro("corralones-y-materiales"); } catch (e) { entradasCorr = []; }
 
   const schema = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -58,11 +61,7 @@ export default async function CorralonesPage() {
         lead="Corralones, homecenters y fabricantes con presencia verificable, para quien encara una obra o refacción. No cobramos por aparecer: ordenamos por criterios comprobables."
       />
       <Container className="py-12 md:py-16">
-        <DirectorioCorralones items={items} />
-        <a href={URL_DESTACADOS} className="mt-8 flex items-center justify-between gap-4 rounded-md border border-dashed border-gold/60 bg-white p-5 hover:border-gold transition-colors">
-          <span><span className="block text-[12px] uppercase tracking-[0.14em] text-link-gold">Espacio destacado disponible</span><span className="block text-[15px] text-primary mt-1">Tu corralón o marca primero en este directorio, etiquetado como patrocinado.</span></span>
-          <span className="text-primary text-[13px] shrink-0">Ver planes →</span>
-        </a>
+        <ListadoDirectorio entradas={entradasCorr} zonas={zonasDe(entradasCorr)} rubroNombre="Corralones y materiales" urlDestacados={URL_DESTACADOS} />
 
         <div className="wp-content max-w-none mt-12">
           <p>Comprar materiales bien puede definir el margen de una obra tanto como el precio del terreno. El costo de construir en Argentina se mueve casi tanto como el índice CAC —el mismo que ajusta las cuotas de un departamento en pozo— y los materiales son su componente principal. Este directorio reúne corralones de barrio, homecenters y fabricantes con presencia verificable en CABA y GBA, para que compares proveedores por rubro y zona antes de pedir presupuesto. Si querés ver cuánto pesa ese ajuste, podés <Link href="/simulador-cuota-cac-pozo/">simular cómo el CAC mueve una cuota en pozo</Link> o leer <Link href="/ajuste-por-cac-en-departamentos-en-pozo-como-funciona-y-como-protegerte/">cómo funciona el ajuste por CAC y cómo protegerte</Link>.</p>

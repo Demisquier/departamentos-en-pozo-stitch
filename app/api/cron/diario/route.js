@@ -1,3 +1,4 @@
+import { cronAutorizado } from "../../../../lib/cronAuth";
 // Chequeo diario único: corre en serie
 //  1) /api/cron/leads-destino — que cada ficha tenga a quién derivarle el lead.
 //  2) (la bandeja contacto@ la revisa el Apps Script revisarBandeja: IMAP desde Vercel fallaba)
@@ -38,7 +39,8 @@ const resumen = (j) => {
 
 export async function GET(req) {
   const ahora = Date.now();
-  const forzar = /vercel-cron/i.test(req.headers.get("user-agent") || "");
+  // Solo un cron autorizado (CRON_SECRET / secret) salta el enfriamiento; el UA solo no alcanza.
+  const forzar = cronAutorizado(req, "diario");
   if (!forzar && ahora - ultimo < COOLDOWN) return Response.json({ ok: true, skip: "ya corrió hace menos de 6 h" });
   ultimo = ahora;
   const r = reqInterno(req);

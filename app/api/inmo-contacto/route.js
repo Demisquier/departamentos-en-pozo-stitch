@@ -1,3 +1,4 @@
+import { verificarHmacMail } from "../../../lib/secretos";
 // app/api/inmo-contacto/route.js — "Cargá el contacto de esta inmobiliaria una sola vez".
 // El link llega en tu copia interna del lead, firmado con HMAC (MAIL_SECRET): sólo quien tiene
 // el mail puede usarlo. Guarda en la pestaña ContactosInmo (Estado = aprobado) y desde ese
@@ -17,7 +18,7 @@ const page = (body) => new Response(
   '<title>Cargar contacto</title><body style="font-family:Arial,sans-serif;max-width:460px;margin:40px auto;padding:0 16px;color:#1c2431">' + body + "</body>",
   { headers: { "Content-Type": "text/html; charset=utf-8" } });
 
-function valido(n, t) { return n && t && t === firmar(n); }
+function valido(n, t) { return n && t && verificarHmacMail("inmo:" + n, t, 32); }
 
 export async function GET(req) {
   const u = new URL(req.url);

@@ -1,4 +1,5 @@
 import { terrenos as terrenosSitemap } from "../lib/terrenos";
+import * as directorioLib from "../lib/directorio";
 import { getAllPages, getPosts, getDesarrollos, getCategories, getDesarrolladoras, getInmobiliarias, getInmobiliariasExtra, getDesarrolladoraBySlug, rel } from "../lib/wp";
 import { SITE as BASE } from "../lib/constants";
 import { ZONA_INMO_LABEL, BARRIO_CATALOGO, matchBarrioCatalogo } from "../lib/barrios";
@@ -72,6 +73,14 @@ async function seccion(id) {
     return out;
   }
   if (id === "empresas") {
+    // Landings de empresas del directorio (rubros B2B). Opcional: solo si lib/directorio la exporta.
+    try {
+      const fn = directorioLib && directorioLib.directorioEmpresasSitemap;
+      if (typeof fn === "function") for (const it of (await fn()) || []) {
+        const u = typeof it === "string" ? it : it && (it.url || it.href);
+        if (u) out.push(e(u.startsWith("/") ? u : `/${u}`, it && it.lastmod ? d(it.lastmod) : undefined));
+      }
+    } catch { /* sin directorio de empresas: se omite */ }
     try {
       const [desa, devs, inmo, inmoExtra] = await Promise.all([getDesarrollos(5000), getDesarrolladoras(), getInmobiliarias(), getInmobiliariasExtra()]);
       const pub = new Set((desa || []).map((x) => x.slug));

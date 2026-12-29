@@ -4,7 +4,7 @@ const u = (v) => `USD ${Number(v).toLocaleString("es-AR")}`;
 export default function Planes({ planes, destacado, ctaHref = "#contacto", nota }) {
   return (
     <div>
-      <div className="grid md:grid-cols-3 gap-5">
+      <div className={`grid md:grid-cols-2 ${planes.length > 3 ? "xl:grid-cols-4" : "lg:grid-cols-3"} gap-5`}>
         {planes.map((p) => {
           const top = p.id === destacado;
           const fee = p.precio ? p.precio - p.pauta : null;
@@ -13,8 +13,9 @@ export default function Planes({ planes, destacado, ctaHref = "#contacto", nota 
               {top && <span className="absolute -top-3 left-6 rounded-full bg-[#C9A04A] text-[#0C1A36] text-[11px] font-semibold uppercase tracking-wide px-3 py-1">Recomendado</span>}
               <h3 className={`font-headline-sm text-[22px] ${top ? "text-white" : "text-primary"}`}>{p.nombre}</h3>
               <p className={`mt-2 text-[28px] font-semibold leading-none ${top ? "text-white" : "text-primary"}`}>
-                {p.precio === 0 ? "Gratis" : p.precio ? <>{u(p.precio)}<span className={`text-[13px] font-normal ${top ? "text-white/70" : "text-on-surface-variant"}`}> /mes</span></> : <span className="text-[20px]">Pauta desde {u(p.pauta)} + fee</span>}
+                {p.precio === 0 ? "Gratis" : p.precio ? <>{u(p.precio)}<span className={`text-[13px] font-normal ${top ? "text-white/70" : "text-on-surface-variant"}`}> /mes{p.unidad ? ` ${p.unidad}` : ""}</span></> : <span className="text-[20px]">Pauta desde {u(p.pauta)} + fee</span>}
               </p>
+              {p.fundador ? <p className={`mt-2 text-[12.5px] ${top ? "text-[#E6C77E]" : "text-[#8a6a22]"}`}>Precio fundador {u(p.fundador)} con 3 meses</p> : null}
               {p.pauta > 0 && p.precio ? (
                 <div className="mt-4">
                   <div className="flex h-2 rounded-full overflow-hidden" aria-hidden="true">

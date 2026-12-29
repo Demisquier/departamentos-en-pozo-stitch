@@ -39,8 +39,13 @@ const ZONA_HREFS = ZONAS.flatMap((z) => [...z.links.map((l) => l[1]), ...(z.todo
 const DIRECTORIOS = [
   { label: "Todo el directorio", href: "/directorio/" },
   { label: "Desarrolladoras", href: "/desarrolladoras-inmobiliarias-en-capital-federal/" },
-  { label: "Inmobiliarias", href: "/mejores-inmobiliarias-caba/" },
-  { label: "Desarrolladoras confiables (ranking)", href: "/ranking-desarrolladoras-confiables/" },
+  { label: "Inmobiliarias", href: "/inmobiliarias-que-venden-proyectos-en-pozo/" },
+  { label: "Constructoras", href: "/directorio/constructoras/" },
+  { label: "Estudios de arquitectura", href: "/directorio/estudios-de-arquitectura/" },
+  { label: "Pisos y revestimientos", href: "/directorio/pisos-y-revestimientos/" },
+  { label: "Proveedores de obra", href: "/directorio/proveedores-de-obra/" },
+  { label: "Financiación y créditos", href: "/directorio/financiacion-y-creditos/" },
+  { label: "Escribanías", href: "/directorio/escribanias/" },
   { label: "Terrenos para desarrollar", href: "/terrenos/" },
 ];
 
@@ -87,14 +92,11 @@ export default function Header() {
           />
         </Link>
 
-        <button className="md:hidden p-2 text-primary" onClick={() => setOpen(!open)} aria-label="Abrir menú" aria-expanded={open} aria-controls="mobile-nav">
+        <button className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 text-primary" onClick={() => setOpen(!open)} aria-label="Abrir menú" aria-expanded={open} aria-controls="mobile-nav">
           <span className="material-symbols-outlined">menu</span>
         </button>
 
         <nav aria-label="Principal" className="hidden md:flex items-center gap-5 lg:gap-8">
-          <Link href="/explorar/" className="inline-flex items-center gap-1.5 whitespace-nowrap border-b border-transparent pb-1 text-secondary text-label-caps font-label-caps hover:border-gold transition-colors">
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">forum</span> BUSCÁ CONVERSANDO
-          </Link>
           {NAV.map((n) => (
             <Link
               key={n.href}
@@ -158,7 +160,7 @@ export default function Header() {
               <span className="material-symbols-outlined text-[16px] transition-transform group-hover:rotate-180" aria-hidden="true">expand_more</span>
             </button>
             <div className="absolute right-0 top-full pt-2 hidden group-hover:block group-focus-within:block">
-              <div className="bg-white border border-outline-variant rounded-md shadow-soft py-3 min-w-[250px]">
+              <div className="bg-white border border-outline-variant rounded-md shadow-soft py-3 min-w-[260px] max-h-[70vh] overflow-y-auto">
                 {DIRECTORIOS.map((d) => (
                   <Link key={d.href} href={d.href} aria-current={isActive(d.href) ? "page" : undefined}
                     className={`block px-5 py-2.5 text-[14px] ${isActive(d.href) ? "text-secondary" : "text-primary"} hover:bg-surface-container-low transition-colors`}>
@@ -182,15 +184,15 @@ export default function Header() {
 
           {/* CONTACTO salió del header (pedido de producto): libera espacio. Sigue en el menú
               mobile y en el footer, así que la vía de contacto no se pierde. */}
+          <Link href="/publica-tu-proyecto/" className="hidden lg:inline-flex items-center whitespace-nowrap border border-primary/70 text-primary rounded-sm px-3.5 py-1.5 text-label-caps font-label-caps hover:bg-primary hover:text-ivory transition-colors">
+            PUBLICÁ TU PROYECTO
+          </Link>
           <AuthButton />
         </nav>
       </div>
 
       {open && (
         <div id="mobile-nav" className="md:hidden bg-ivory border-t border-outline-variant absolute w-full left-0 px-margin-mobile py-6 space-y-5 shadow-soft font-label-caps text-primary max-h-[calc(100dvh-64px)] overflow-y-auto">
-          <Link href="/explorar/" className="flex items-center gap-2 text-secondary font-bold" onClick={() => setOpen(false)}>
-            <span className="material-symbols-outlined text-[18px]">forum</span> BUSCÁ CONVERSANDO
-          </Link>
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="block" onClick={() => setOpen(false)}>
               {n.label}
@@ -205,7 +207,7 @@ export default function Header() {
               <div id="menu-zonas-m" className="mt-3 space-y-4 pl-1">
                 {ZONAS.map((z) => (
                   <div key={z.titulo}>
-                    <p className="text-on-surface-variant/70 text-[11px] tracking-wide mb-1.5">{z.titulo.toUpperCase()}</p>
+                    <p className="text-on-surface-variant/70 text-[12px] tracking-wide mb-1.5">{z.titulo.toUpperCase()}</p>
                     <div className="flex flex-wrap gap-x-4 gap-y-2 font-body-md normal-case text-[14px]">
                       {[...(z.todos ? [z.todos] : []), ...z.links].map(([l, h]) => (
                         <Link key={h} href={h} onClick={() => setOpen(false)}>{l}</Link>
@@ -219,7 +221,7 @@ export default function Header() {
           </div>
           {/* Directorios: grupo expandido inline en mobile. */}
           <div>
-            <p className="text-on-surface-variant/70 text-[11px] tracking-wide mb-1.5">DIRECTORIOS</p>
+            <p className="text-on-surface-variant/70 text-[12px] tracking-wide mb-1.5">DIRECTORIOS</p>
             <div className="space-y-2 pl-1">
               {DIRECTORIOS.map((d) => (
                 <Link key={d.href} href={d.href} className="block" onClick={() => setOpen(false)}>{d.label}</Link>
@@ -231,6 +233,9 @@ export default function Header() {
               {n.label}
             </Link>
           ))}
+          <Link href="/publica-tu-proyecto/" className="block" onClick={() => setOpen(false)}>
+            PUBLICÁ TU PROYECTO
+          </Link>
           <Link href="/contacto/" className="block font-bold" onClick={() => setOpen(false)}>
             CONTACTO
           </Link>

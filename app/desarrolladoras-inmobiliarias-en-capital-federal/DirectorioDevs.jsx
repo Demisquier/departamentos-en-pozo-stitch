@@ -4,6 +4,7 @@ import Link from "next/link";
 import { deaccent } from "../../lib/format";
 import { BARRIO_LABEL, BARRIO_URL } from "../../lib/barrios";
 import LogoAvatar from "../_ui/LogoAvatar";
+import { ListingCard, Badge, ResultsGrid, FIELD } from "../_ui/ds";
 
 // Directorio unificado de desarrolladoras (CPT `desarrolladora`). Server-rendered:
 // el listado sale en el HTML (SEO). Buscador + filtro por barrio = enhancement client.
@@ -11,62 +12,25 @@ import LogoAvatar from "../_ui/LogoAvatar";
 // página curada, para chips navegables) viven en lib/format y lib/barrios.
 
 function Card({ d }) {
-  const barrios = (d.barrios || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const n = d.proyectosCount ?? (d.proyectosSlug ? d.proyectosSlug.length : 0);
+  const meta = [d.anios, d.estructura, d.obraActiva ? "Obra activa" : null].filter(Boolean).map((label) => ({ label }));
+  const badge = d.badge ? <Badge tone="gold">{d.badge}</Badge> : d.destacada ? <Badge tone="gold">Destacada</Badge> : null;
   return (
-    <li className={`rounded-xl p-4 flex flex-col ${d.destacada ? "border-2 border-link-gold ring-1 ring-link-gold/40 shadow-md bg-link-gold/5" : "bg-surface border border-outline-variant"}`}>
-      <div className="flex items-start gap-3">
-        <LogoAvatar web={d.web} iniciales={d.iniciales} />
-        <div className="flex-1 min-w-0">
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="font-headline-sm text-[16px] leading-tight text-primary">{d.nombre}</h3>
-            {d.badge ? (
-              <span className="shrink-0 text-[12px] font-label-caps uppercase tracking-wider bg-link-gold/15 text-secondary px-2.5 py-1 rounded-lg">
-                {d.badge}
-              </span>
-            ) : d.destacada ? (
-              <span className="shrink-0 inline-flex items-center gap-1 text-[12px] font-label-caps uppercase tracking-wider bg-link-gold text-white px-2.5 py-1 rounded-md shadow-sm">★ Destacada</span>
-            ) : null}
-          </div>
-          {d.anios ? <p className="text-[13px] font-medium text-on-surface-variant mt-1">{d.anios}</p> : null}
-          {d.obraActiva ? (
-            <span className="mt-1.5 inline-flex items-center gap-1 text-[12px] font-label-caps uppercase tracking-wider bg-surface-container text-secondary px-2 py-0.5 rounded-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span> Obra activa
-            </span>
-          ) : null}
-        </div>
-      </div>
-
-      {barrios.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 mt-3">
-          {barrios.slice(0, 4).map((b) => (
-            <span key={b} className="text-[12px] bg-surface-container text-primary rounded-md px-2 py-0.5">{b}</span>
-          ))}
-        </div>
-      )}
-
-      {(d.proyecto || d.estructura || d.volumen) && (
-        <dl className="mt-3 space-y-1.5 text-[13px]">
-          {d.proyecto && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[12px] shrink-0 w-16 pt-0.5">Proyecto</dt><dd className="text-primary flex-1">{d.proyecto}</dd></div>)}
-          {d.estructura && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[12px] shrink-0 w-16 pt-0.5">Estructura</dt><dd className="text-primary flex-1">{d.estructura}</dd></div>)}
-          {d.volumen && (<div className="flex gap-1.5"><dt className="font-label-caps uppercase text-on-surface-variant text-[12px] shrink-0 w-16 pt-0.5">Volumen</dt><dd className="text-primary flex-1">{d.volumen}</dd></div>)}
-        </dl>
-      )}
-
-      {d.desc && <p className="text-[12.5px] text-on-surface-variant mt-3 leading-relaxed line-clamp-2">{d.desc}</p>}
-
-      <div className="mt-auto pt-3 border-t border-outline-variant flex flex-wrap items-center gap-x-4 gap-y-2">
-        <a href={`/desarrolladoras/${d.slug}/`} className="inline-flex items-center gap-1.5 rounded-lg bg-primary text-on-primary px-3.5 py-2 text-[13px] font-semibold hover:bg-primary/90 transition-colors">
-          {(() => {
-            const n = d.proyectosCount ?? (d.proyectosSlug ? d.proyectosSlug.length : 0);
-            return n > 0 ? `Ver ${n} proyecto${n === 1 ? "" : "s"} →` : "Ver perfil →";
-          })()}
-        </a>
-        {d.web && (
-          <a href={d.web.startsWith("http") ? d.web : `https://${d.web}`} target="_blank" rel="nofollow noopener" className="text-[13px] text-on-surface-variant hover:text-secondary">
-            {d.web.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗
-          </a>
-        )}
-      </div>
+    <li>
+      <ListingCard
+        variant="entity"
+        href={`/desarrolladoras/${d.slug}/`}
+        featured={!!d.destacada}
+        media={<LogoAvatar web={d.web} iniciales={d.iniciales} size={52} />}
+        badges={badge}
+        title={d.nombre}
+        subtitle={d.barrios || null}
+        description={d.desc || null}
+        meta={meta}
+        kicker={n > 0 ? "En el catálogo" : null}
+        value={n > 0 ? `${n} ${n === 1 ? "proyecto" : "proyectos"}` : null}
+        cta={n > 0 ? "Ver proyectos" : "Ver perfil"}
+      />
     </li>
   );
 }
@@ -129,7 +93,7 @@ export default function DirectorioDevs({ devs = [], barrioFijo = "", chipsComoLi
 
       <div className="flex flex-col gap-3 mb-6">
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por nombre o barrio…" aria-label="Buscar desarrolladora"
-          className="w-full border border-outline-variant rounded-lg px-4 py-2.5 text-[15px] bg-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" />
+          className={FIELD} />
         {/* En el hub: chips = LINKS a la página del barrio (filtro navegable, URL propia).
             En la página de barrio: sin chips (ya está pre-filtrado). */}
         {!barrioFijo && barrios.length > 0 && (
@@ -137,15 +101,15 @@ export default function DirectorioDevs({ devs = [], barrioFijo = "", chipsComoLi
             {chipsComoLinks
               ? barrios.map((b) => (
                   <Link key={b} href={`/desarrolladoras-inmobiliarias-en-${BARRIO_URL[b] || b}/`}
-                    className="px-3 py-1.5 rounded-full text-[13px] border border-outline-variant text-primary hover:border-secondary transition-colors">
+                    className="px-4 py-2 rounded border border-outline-variant bg-white text-[13.5px] text-primary hover:border-primary transition-colors">
                     {BARRIO_LABEL[b] || b}
                   </Link>
                 ))
               : (<>
-                  <button type="button" onClick={() => setBarrio("")} className={`px-3 py-1.5 rounded-full text-[13px] border transition-colors ${barrio === "" ? "bg-primary-container text-on-primary border-primary-container" : "border-outline-variant text-primary hover:border-secondary"}`}>Todos</button>
+                  <button type="button" onClick={() => setBarrio("")} className={`px-4 py-2 rounded border text-[13.5px] transition-colors ${barrio === "" ? "bg-primary text-white border-primary" : "border-outline-variant bg-white text-primary hover:border-primary"}`}>Todos</button>
                   {barrios.map((b) => (
                     <button key={b} type="button" onClick={() => setBarrio(barrio === b ? "" : b)}
-                      className={`px-3 py-1.5 rounded-full text-[13px] border transition-colors ${barrio === b ? "bg-primary-container text-on-primary border-primary-container" : "border-outline-variant text-primary hover:border-secondary"}`}>
+                      className={`px-4 py-2 rounded border text-[13.5px] transition-colors ${barrio === b ? "bg-primary text-white border-primary" : "border-outline-variant bg-white text-primary hover:border-primary"}`}>
                       {BARRIO_LABEL[b] || b}
                     </button>
                   ))}
@@ -156,9 +120,9 @@ export default function DirectorioDevs({ devs = [], barrioFijo = "", chipsComoLi
 
       <p className="text-[13px] text-on-surface-variant mb-4">{filtered.length} resultado{filtered.length === 1 ? "" : "s"}</p>
 
-      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-stretch">
-        {filtered.map((d) => <Card key={d.id} d={d} />)}
-      </ul>
+      <ResultsGrid>
+        {filtered.map((d) => <Card key={d.id || d.slug} d={d} />)}
+      </ResultsGrid>
 
       {filtered.length === 0 && <p className="text-center text-on-surface-variant py-10">No encontramos desarrolladoras con ese criterio.</p>}
     </section>

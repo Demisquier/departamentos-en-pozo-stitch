@@ -1,3 +1,4 @@
+import { verificarHmacMail } from "../../../lib/secretos";
 // app/api/lead-feedback/route.js — Loop con la desarrolladora/inmobiliaria.
 // Links firmados del mail del lead: "Ya lo contacté" / "No pude" / "Cambiar a dónde recibo".
 // Cada clic te llega a contacto@ como "[Feedback lead]" (asunto filtrable en Gmail) → tasa de
@@ -22,7 +23,7 @@ function leer(sp) {
   const g = (k) => sp.get(k) || "";
   return { a: g("a"), id: g("id"), to: g("to"), n: g("n"), p: g("p"), t: g("t") };
 }
-const valido = (f) => TXT[f.a] && f.id && f.to && f.t === firmarFeedback(f.id, f.a, f.to);
+const valido = (f) => TXT[f.a] && f.id && f.to && verificarHmacMail("fb:" + f.id + ":" + f.a + ":" + f.to, f.t, 24);
 
 // GET: solo muestra confirmación. Los antivirus/escáneres de mail (Outlook Safe Links, Proofpoint,
 // etc.) abren TODOS los links del mail: si el GET registrara, llegaban los 3 feedbacks juntos.
