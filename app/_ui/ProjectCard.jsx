@@ -37,6 +37,7 @@ export default function ProjectCard({
   precioDesde,   // precio TOTAL "desde" (héroe cuando existe)
   precioM2,      // valor de referencia por m²
   img,
+  imgs,          // fotos alternativas: si `img` no carga se prueba la siguiente (sin hosting propio)
   etapa,
   ambientes,
   entrega,
@@ -64,7 +65,7 @@ export default function ProjectCard({
       newTab={nuevaPestana}
       dataAttrs={{ "data-imp-slug": impSlug || slug }}
       featured={destacado}
-      media={img ? { src: img, alt: `${nombre} — ${barrio}` } : null}
+      media={img ? { src: img, alt: `${nombre} — ${barrio}`, fallbacks: (imgs || []).filter((u) => u && u !== img).slice(0, 3) } : null}
       mediaFallback={
         <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-primary to-[#1A2647] text-on-primary">
           <span className="material-symbols-outlined text-3xl text-gold-light" aria-hidden="true">apartment</span>

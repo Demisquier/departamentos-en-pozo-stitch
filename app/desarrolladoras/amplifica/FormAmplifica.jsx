@@ -3,7 +3,7 @@
 // Proyecto con autocompletado del catálogo (datalist nativo: accesible por teclado y lector de pantalla). Prefill de empresa con ?e={slug}.
 import { useState, useId, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import { feeAmplifica, costoPauta, PAUTA_MINIMA } from "../../../lib/amplifica";
+import { feeServicio, costoPauta, PAUTA_MINIMA_TOTAL as PAUTA_MINIMA } from "../../../lib/amplifica";
 
 const CANALES = ["Ambos", "Meta", "Google"];
 const OBJETIVOS = ["Más leads", "Leads más calificados", "Lanzamiento"];
@@ -21,7 +21,7 @@ export default function FormAmplifica({ proyectos = [] }) {
   const porNombre = useMemo(() => new Map(proyectos.map((p) => [`${p.nombre} · ${p.barrio}`, p.slug])), [proyectos]);
   useEffect(() => { const e = sp && sp.get("e"); if (e) setF((x) => (x.empresa ? x : { ...x, empresa: titulo(e) })); }, [sp]);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
-  const fee = feeAmplifica(Number(f.presupuesto) || 0);
+  const fee = feeServicio(Number(f.presupuesto) || 0);
 
   const enviar = async (e) => {
     e.preventDefault();

@@ -3,7 +3,8 @@ import { guard } from "../../../lib/seguridad";
 // Valida, filtra bots (honeypot + tiempo mínimo), limita 1 envío / 30 s por IP, crea la solicitud con id y link privado firmado,
 // manda el mail de "Recibida" al cliente (copia oculta a contacto@) y el aviso interno a contacto@ con el link de gestión.
 import { sendMail } from "../../../lib/resend";
-import { PAUTA_MINIMA } from "../../../lib/amplifica";
+import { PAUTA_MINIMA_TOTAL as PAUTA_MINIMA } from "../../../lib/amplifica";
+import { enviarCapiLead } from "../../../lib/adsServer";
 import { nuevoId, guardarNueva, linkEstado, notificar, persistente, CONTACTO, SITE } from "../../../lib/amplificaStore";
 
 export const dynamic = "force-dynamic";
@@ -56,8 +57,10 @@ export async function POST(req) {
       <table style="border-collapse:collapse">${fila("Mail", email)}${fila("WhatsApp", whatsapp)}${fila("Pauta mensual (USD)", presupuesto)}${fila("Canales", b.canales)}${fila("Objetivo", b.objetivo)}${fila("Material", o.material)}${fila("Comentarios", o.comentarios)}${fila("Origen", o.origen)}</table>
       <p>Link del cliente: <a href="${linkEstado(o.id)}">${linkEstado(o.id)}</a></p>
       <p>Gestionar (cargar propuesta, confirmar pago, material, activar): <a href="${adm}&k=TU_PANEL_KEY">${adm}&amp;k=…</a> (agregá tu PANEL_KEY).</p>
-      ${guardada.ok ? "" : `<p style="color:#b00"><b>Sin Google Sheets: la solicitud NO quedó guardada.</b> Cargala a mano. Datos:</p><pre style="background:#f4f4f4;padding:10px;white-space:pre-wrap">${esc(JSON.stringify(o, null, 2))}</pre>`}</div>` });
+      ${guardada.ok ? "" : `<p style="color:#b00"><b>La solicitud NO quedó guardada en la planilla (falta APPS_SCRIPT_SECRET / patch del Apps Script, o Google Sheets).</b> Cargala a mano. Datos:</p><pre style="background:#f4f4f4;padding:10px;white-space:pre-wrap">${esc(JSON.stringify(o, null, 2))}</pre>`}</div>` });
     await notificar(o, "recibida");
   } catch (e) { return Response.json({ ok: false, error: "mail" }, { status: 500 }); }
+  // Meta CAPI (sólo si META_CAPI_TOKEN + NEXT_PUBLIC_META_PIXEL_ID): mismo event_id que el Pixel → deduplica.
+  await enviarCapiLead({ sheet: { email, whatsapp, proyecto: "Amplificá · " + proyecto, proyectoSlug, url: SITE + "/desarrolladoras/amplifica/" }, eventId: typeof b.eventId === "string" ? b.eventId : "", req, atribucion: b.atribucion }).catch(() => {});
   return Response.json({ ok: true, id: o.id, estado: linkEstado(o.id), persistida: guardada.ok && persistente() });
 }

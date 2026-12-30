@@ -16,7 +16,7 @@ import { mapDesarrollos } from "../../../lib/catalogo";
 
 export const metadata = {
   title: { absolute: "Amplificá tus leads con Meta y Google | Departamentos en Pozo" },
-  description: "Campañas en Meta y Google para proyectos en pozo, armadas con datos reales de búsqueda por barrio, precio y ambientes. Fee desde 10% de la pauta (escalonado 15%, 12% y 10%). Planes por proyecto desde USD 55. Reporte mensual.",
+  description: "Campañas en Meta y Google para proyectos en pozo, armadas con datos reales de búsqueda por barrio, precio y ambientes. Fee escalonado 18%, 15% y 12% de la pauta. Plan Campaña por proyecto desde USD 199. Reporte mensual.",
   alternates: { canonical: `${SITE}/desarrolladoras/amplifica/` },
 };
 
@@ -31,9 +31,9 @@ const FAQ = [
   ["¿Tengo que crear una cuenta publicitaria?", "No. Las campañas corren desde la cuenta de Departamentos en Pozo: no tenés que configurar nada en Meta ni en Google. Pagás por adelantado la pauta del mes más el fee, y te mandamos factura."],
   ["¿La pauta se devuelve si cancelo?", "La pauta que todavía no se invirtió, sí (menos los costos bancarios). La ya invertida en Meta o Google no es reembolsable. El fee cubre la gestión del mes en curso."],
   ["¿Cuántos leads voy a recibir?", "No prometemos un número fijo: depende del producto, el precio y el presupuesto. Como referencia, el costo por lead inmobiliario en Meta en Argentina suele rondar USD 13–20; nuestro objetivo es bajarlo usando la ficha del proyecto como landing y audiencias armadas con búsquedas reales del sitio. Lo vas a ver en el reporte mensual."],
-  ["¿Hay permanencia mínima?", "No. Recomendamos al menos 3 meses para que las campañas aprendan y se optimicen; si te comprometés a 3 meses, el setup de USD 150 queda a mitad de precio (USD 75). Podés pausar avisando con 15 días."],
-  ["¿Cómo se calcula el fee?", "Es escalonado sobre la inversión mensual en pauta: hasta USD 2.000, 15% (mínimo USD 120/mes); de USD 2.001 a 6.000, 12%; más de USD 6.000, 10% (mínimo USD 720). Aparte, la pauta lleva los impuestos de la plataforma a costo y un 6% de costos impositivos y bancarios. A más inversión, menor porcentaje. Si el primer mes el costo por lead supera el doble del estimado, rehacemos la estrategia sin cargo y sumamos un mes de ficha destacada gratis."],
-  ["¿Hay algo más chico para un solo proyecto?", "Sí. Impulso (USD 55/mes + pauta desde USD 50) y Crecimiento (USD 139/mes + pauta desde USD 150) son planes por proyecto con campaña incluida. Los ves en /anunciantes/."],
+  ["¿Hay permanencia mínima?", "No. Recomendamos al menos 3 meses para que las campañas aprendan y se optimicen. El setup de Amplificá (USD 250) se cobra una sola vez. Podés pausar avisando con 15 días."],
+  ["¿Cómo se calcula el fee?", "Es escalonado sobre la inversión mensual en pauta: de USD 1.500 a 5.000, 18% (mínimo USD 390/mes); de USD 5.001 a 10.000, 15%; más de USD 10.000, 12% (mínimo USD 1.500). Aparte, la pauta lleva los impuestos de la plataforma a costo y un 6% de costos impositivos y bancarios. A más inversión, menor porcentaje. Si el primer mes el costo por lead supera el doble del estimado, rehacemos la estrategia sin cargo de servicio el mes siguiente."],
+  ["¿Hay algo más chico para un solo proyecto?", "Sí. El plan Campaña es por proyecto: USD 199/mes (o 20% de la pauta, lo que sea mayor) + pauta desde USD 300. Lo ves en /anunciantes/."],
   ["¿Y si todavía no recibo consultas en el sitio?", "Amplificá funciona mejor cuando la ficha ya demostró que convierte (3 o más contactos en 30 días). Si todavía no llegaste, dejanos tus datos: completamos la ficha con más material y te avisamos cuando tengas data para arrancar."],
   ["¿Qué necesito para empezar?", "Una ficha publicada en Departamentos en Pozo y el material del proyecto: fotos, renders, un video corto o brochure. No necesitás cuentas publicitarias propias."],
 ];
@@ -53,7 +53,7 @@ export default async function AmplificaPage() {
         aside={<a href="#pedido" className="inline-block rounded-lg bg-primary text-white px-6 py-3 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A04A]">Pedir propuesta</a>}
       >
         <dl className="grid grid-cols-3 gap-4 mt-8 max-w-xl">
-          {[["USD 500", "pauta mínima/mes"], ["48 h", "de material a campaña activa"], ["0", "cuentas que configurar"]].map(([v, l]) => (
+          {[["USD 1.500", "pauta mínima/mes"], ["48 h", "de material a campaña activa"], ["0", "cuentas que configurar"]].map(([v, l]) => (
             <div key={l} className="border-t border-[#C9A04A] pt-3"><dt className="sr-only">{l}</dt><dd className="font-headline-sm text-[26px] text-primary leading-none">{v}</dd><dd className="text-[12.5px] text-on-surface-variant mt-1">{l}</dd></div>
           ))}
         </dl>
@@ -103,17 +103,17 @@ export default async function AmplificaPage() {
         <section id="precios" className="scroll-mt-24 mt-16">
         <h2 className="font-headline-sm text-headline-sm text-primary mb-4">Precios, sin letra chica</h2>
         <div className="grid sm:grid-cols-3 gap-4">
-          {[["15%", "Pauta hasta USD 2.000/mes. Fee mínimo USD 120."], ["12%", "Pauta de USD 2.001 a 6.000/mes."], ["10%", "Pauta de más de USD 6.000/mes. Mínimo USD 720."]].map(([v, d]) => (
+          {[["18%", "Pauta de USD 1.500 a 5.000/mes. Fee mínimo USD 390."], ["15%", "Pauta de USD 5.001 a 10.000/mes."], ["12%", "Pauta de más de USD 10.000/mes. Mínimo USD 1.500."]].map(([v, d]) => (
             <div key={v} className="rounded-xl border-2 border-[#C9A04A]/60 p-5 text-center">
               <p className="text-[28px] font-bold text-[#0C1A36]">{v}</p><p className="text-[13.5px] text-on-surface-variant mt-1">{d}</p>
             </div>
           ))}
         </div>
         <ul className="text-[13.5px] text-on-surface-variant mt-3 space-y-1 list-disc pl-5">
-          <li>Setup único USD 150: estructura de campañas, audiencias, keywords, creatividades y tracking. USD 75 si te comprometés a 3 meses.</li>
+          <li>Setup único USD 250: estructura de campañas, audiencias, keywords, creatividades y tracking.</li>
           <li>Compromiso de resultado: si el primer mes el costo por lead supera el doble del estimado, rehacemos la estrategia sin cargo y sumamos un mes de ficha destacada gratis.</li>
-          <li>¿Un solo proyecto y presupuesto chico? Mirá los planes <a href="/anunciantes/#planes" className="underline decoration-[#C9A04A] underline-offset-4 text-primary">Impulso y Crecimiento</a>.</li>
-          <li>Pauta mínima USD 500/mes, prepaga junto con el fee. Transferencia sin recargo; MercadoPago +8%. Precios + IVA. La pauta lleva los impuestos que cobra la plataforma (a costo, se factura el real) y un 6% de costos impositivos y bancarios. La pauta ya invertida no es reembolsable.</li>
+          <li>¿Un solo proyecto y presupuesto chico? Mirá el plan <a href="/anunciantes/#planes" className="underline decoration-[#C9A04A] underline-offset-4 text-primary">Campaña</a> (desde USD 199 + pauta desde USD 300).</li>
+          <li>Pauta mínima USD 1.500/mes, prepaga junto con el fee. Transferencia sin recargo; MercadoPago +8%. Precios + IVA. La pauta lleva los impuestos que cobra la plataforma (a costo, se factura el real) y un 6% de costos impositivos y bancarios. La pauta ya invertida no es reembolsable.</li>
         </ul>
         <div className="mt-5"><CalculadoraFee /></div>
         </section>

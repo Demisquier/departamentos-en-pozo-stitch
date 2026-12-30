@@ -1,7 +1,7 @@
 "use client";
-// Calculadora del fee escalonado de Amplificá. Debe coincidir con lib/amplifica.js (feeAmplifica).
+// Calculadora del fee (Campaña / Amplificá). Usa lib/amplifica.js (feeServicio).
 import { useState, useId } from "react";
-import { feeAmplifica, costoPauta, PAUTA_MINIMA } from "../../../lib/amplifica";
+import { feeServicio, costoPauta, PAUTA_MINIMA_TOTAL as PAUTA_MINIMA } from "../../../lib/amplifica";
 
 const usd = (n) => "USD " + Math.round(n).toLocaleString("es-AR");
 
@@ -9,7 +9,7 @@ export default function CalculadoraFee() {
   const id = useId();
   const [v, setV] = useState("1000");
   const inv = Math.max(0, Number(String(v).replace(/[^\d]/g, "")) || 0);
-  const { fee, tramo } = feeAmplifica(inv);
+  const { fee, tramo } = feeServicio(inv);
   const cp = costoPauta(inv);
   const bajo = inv > 0 && inv < PAUTA_MINIMA;
   return (

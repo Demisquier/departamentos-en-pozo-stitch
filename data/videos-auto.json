@@ -1,5 +1,4 @@
 {
-  "_note": "Snapshot generado por scripts/actualizar-videos.mjs (RSS de data/youtube-canales.json). El sitio además lee los RSS en vivo (revalidación diaria), así que este archivo es respaldo: si YouTube no responde, se muestran estos.",
-  "_actualizado": null,
-  "videos": []
+ "_note": "Snapshot generado por scripts/actualizar-videos.mjs (RSS de data/youtube-canales.json). El sitio además lee los RSS en vivo (revalidación diaria), así que este archivo es respaldo: si YouTube no responde, se muestran estos.",
+ "videos": []
 }

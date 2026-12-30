@@ -347,7 +347,7 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
   }, [vista, esMobile]);
 
   const renderCard = (i) => (
-    <ProjectCard key={i.slug} slug={i.slug} nombre={i.nombre} barrio={i.barrio} direccion={i.direccion} precioDesde={i.precioDesde} precioM2={i.precioM2} img={i.imagen} etapa={i.etapa} ambientes={i.ambientes} entrega={i.entrega} desarrolladora={i.desarrolladora} sellos={i.sellos} destacado={esSellado(i)}
+    <ProjectCard key={i.slug} slug={i.slug} nombre={i.nombre} barrio={i.barrio} direccion={i.direccion} precioDesde={i.precioDesde} precioM2={i.precioM2} img={i.imagen} imgs={i.imagenAlt ? [i.imagenAlt] : undefined} etapa={i.etapa} ambientes={i.ambientes} entrega={i.entrega} desarrolladora={i.desarrolladora} sellos={i.sellos} destacado={esSellado(i)}
       href={i.href} badgeExtra={i.badgeExtra} sinGuardar={i.sinGuardar} impSlug={i.impSlug} nuevaPestana={!UY} />
   );
 

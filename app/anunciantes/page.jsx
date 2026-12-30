@@ -31,9 +31,8 @@ const PRODUCTOS = [
   ["storefront", "Publicación", "Gratis", "Ficha completa con precio, entrega, tipologías y fotos. Cada consulta te llega directo.", "Estar donde se comparan proyectos en pozo, sin pagar por aviso."],
   ["insights", "Panel y reporte", "Gratis", "Impresiones, visitas, WhatsApp y leads por proyecto, comparación con tu barrio y qué mejorar.", "Saber qué ficha rinde y qué cambiar para recibir más consultas."],
   ["verified", "Insignia “Datos verificados”", "Gratis", "Confirmás tus datos y tus fichas muestran la insignia durante 6 meses.", "Más confianza del comprador en el primer contacto."],
-  ["bolt", "Impulso", "USD 55/mes por proyecto + pauta desde USD 50", "Una campaña mensual en Meta hacia tu ficha, con audiencia por barrio, precio y ambientes.", "Consultas extra desde el primer mes, aunque el sitio todavía esté creciendo."],
-  ["trending_up", "Crecimiento", "USD 139/mes por proyecto + pauta desde USD 150", "Meta + Google (búsqueda y remarketing), creatividades con tu material y optimización quincenal.", "Más volumen y mejor costo por consulta en proyectos que necesitan vender."],
-  ["campaign", "Amplificá", "Pauta desde USD 500 + fee 15% → 12% → 10%", "Campañas a medida para lanzamientos o varios proyectos. La ficha es la landing.", "Un volumen de leads predecible, con costo por lead medido."],
+  ["trending_up", "Campaña", "USD 199/mes por proyecto (o 20% de la pauta) + pauta desde USD 300", "Formularios de lead en Meta + remarketing hacia tu ficha, con audiencia por barrio, precio y ambientes.", "Consultas medidas desde el primer mes, por menos que el fee de una agencia."],
+  ["campaign", "Amplificá", "Pauta desde USD 1.500 + fee 18% → 15% → 12% (mín. USD 390) + setup USD 250", "Campañas a medida en Meta y Google para lanzamientos o varios proyectos. La ficha es la landing.", "Un volumen de leads predecible, con costo por lead medido."],
 ];
 const MEDIMOS = [
   ["Impresiones", "Cuántas veces tu proyecto se vio en un listado."],
@@ -47,17 +46,17 @@ const PASOS = [
   ["Escribinos", "Completá el formulario o mandá un mail a contacto@departamentosenpozo.com.ar."],
   ["Publicamos", "Cargamos o actualizamos tus fichas con el material de tu web. Gratis."],
   ["Medimos", "Te mandamos tu link privado al reporte cuando haya datos para mostrar."],
-  ["Crecés", "Si querés más consultas, sumás Impulso, Crecimiento o Amplificá. Sin permanencia mínima."],
+  ["Crecés", "Si querés más consultas, sumás Campaña o Amplificá. Sin permanencia mínima."],
 ];
 
 const FAQ = [
   ["¿Publicar cuesta algo?", "No. Publicar tus proyectos, recibir las consultas y ver tu reporte es gratis. Solo se paga por campañas gestionadas que llevan más compradores a tus fichas."],
-  ["¿Por qué cada plan trae campaña?", "Porque el sitio todavía está creciendo (unas 2.400 sesiones por mes). Para que lo que pagás tenga impacto real, cada plan corre campañas en Meta o Google hacia tus fichas. La pauta se paga aparte y va 100% a la plataforma; nosotros cobramos solo el servicio, y te mostramos el resultado en el reporte."],
+  ["¿Por qué los planes pagos son campañas?", "Porque el sitio todavía está creciendo (unas 2.400 sesiones por mes). Para que lo que pagás tenga impacto real, los planes corren campañas en Meta o Google hacia tus fichas. La pauta se paga aparte y va 100% a la plataforma; nosotros cobramos solo el servicio, y te mostramos el resultado en el reporte."],
   ["¿Puedo pagar para aparecer primero en el catálogo?", "No. El orden del catálogo no se vende. Los espacios pagos van etiquetados como “Destacado” y tienen un límite por página. Por eso los compradores confían en el sitio."],
   ["¿De dónde salen los números?", "Del tráfico propio del sitio (sin bots) y de Google Analytics. Si un dato no es confiable, no lo mostramos."],
-  ["¿Hay permanencia?", "No. Los planes se pagan mes a mes. Si te comprometés a 3 meses accedés al precio fundador (Impulso USD 49, Crecimiento USD 129) durante esos 3 meses, y en Amplificá el setup queda a mitad de precio."],
-  ["¿Y si no recibo consultas?", "Si en los primeros 60 días la campaña de Impulso o Crecimiento no generó ninguna consulta, te damos un mes extra de ficha destacada sin cargo. La pauta no se reintegra porque ya se pagó a Meta o Google."],
-  ["¿Por qué no venden posición destacada sola?", "Porque con el tráfico actual una posición sola no te garantiza resultados. La activamos cuando el sitio supere 5.000 sesiones por mes; mientras tanto, lo que pagás va a campañas medibles. Los clientes de Crecimiento la reciben sin costo extra cuando se active."],
+  ["¿Hay permanencia?", "No. Los planes se pagan mes a mes y por adelantado. Recomendamos 3 meses para que la campaña aprenda, pero no es obligatorio. No hay descuentos por permanencia: el precio es el mismo para todos."],
+  ["¿Y si no recibo consultas?", "Si en los primeros 60 días la Campaña no generó ninguna consulta, rehacemos la estrategia sin cargo de servicio el mes siguiente. La pauta no se reintegra porque ya se pagó a Meta o Google."],
+  ["¿Por qué no venden posición destacada sola?", "Porque con el tráfico actual una posición sola no te garantiza resultados. La activamos cuando el sitio supere 5.000 sesiones por mes (USD 79/mes por proyecto); mientras tanto, lo que pagás va a campañas medibles."],
 ];
 
 export default function AnunciantesPage() {
@@ -111,7 +110,7 @@ export default function AnunciantesPage() {
           <p className="ds-eyebrow">Planes</p>
           <h2 id="planes" className="font-headline-sm text-headline-sm text-primary mt-2">Cada plan pago incluye campaña</h2>
           <p className="ds-lead mt-3 max-w-3xl">Hoy el sitio recibe unas 2.000 sesiones por mes. Para que pagar tenga impacto real desde el día uno, una parte de cada plan va directo a una campaña que corremos nosotros hacia tus fichas. Te mostramos la división exacta.</p>
-          <div className="mt-10"><Planes planes={PLANES_DEV} destacado="impulso" nota="Sin permanencia: se paga mes a mes. Precio fundador con compromiso de 3 meses; el descuento es sobre el servicio, la pauta se invierte completa. Garantía: si en 60 días la campaña no generó consultas, el tercer mes de servicio es bonificado." /></div>
+          <div className="mt-10"><Planes planes={PLANES_DEV} destacado="campana" nota="Sin permanencia: se paga mes a mes y por adelantado. La pauta se invierte completa en Meta/Google. Si en 60 días la Campaña no generó consultas, el mes siguiente rehacemos la estrategia sin cargo de servicio." /></div>
           <p className="mt-6 rounded-xl bg-surface-container-low border-l-4 border-[#C9A04A] p-5 text-[15px] text-primary">Nunca se paga para aparecer, <b>solo para destacar.</b> Todo lo pago va etiquetado.</p>
         </section>
 

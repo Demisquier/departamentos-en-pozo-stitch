@@ -3,13 +3,14 @@
 // pie con kicker+valor y CTA. Lo específico de cada vertical entra por props, no por estilos propios.
 //
 //   href, external (abre fuera, rel nofollow), newTab, dataAttrs ({ "data-imp-slug": … })
-//   media: { src, alt } | ReactNode (p.ej. LogoAvatar)  · mediaFallback: ReactNode
+//   media: { src, alt, fallbacks?: [urls] } | ReactNode (p.ej. LogoAvatar)  · mediaFallback: ReactNode (también se muestra si TODAS las fotos fallan)
 //   badges: ReactNode (esq. sup. izq.) · badgeRight: ReactNode · overlay: ReactNode (p.ej. GuardarBtn)
 //   title, subtitle (string|node), description (≤2 líneas), meta: [{ icon, label }] (máx. 3), kicker, value, cta (default "Ver")
 //   fine: línea final chica (desarrolladora, web) · extra: nodo bajo el pie (sellos)
 //   featured: filete oro superior + borde cálido (destacados / patrocinados)
 //   variant: "media" (foto 4:3, default) | "entity" (logo + nombre en fila, sin foto)
 import Link from "next/link";
+import SafeImg from "../SafeImg";
 
 export default function ListingCard({
   href, external, newTab, dataAttrs = {},
@@ -22,7 +23,8 @@ export default function ListingCard({
   const mediaNode = isEntity ? null : (
     <div className="ds-card__media">
       {media && media.src
-        ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={media.src} alt={media.alt || ""} loading="lazy" referrerPolicy="no-referrer" />
+        ? <SafeImg srcs={[media.src, ...(Array.isArray(media.fallbacks) ? media.fallbacks : [])]} alt={media.alt || ""}
+            placeholder={mediaFallback || <div className="w-full h-full bg-gradient-to-br from-primary to-[#1A2647]" />} />
         : (mediaFallback || <div className="w-full h-full bg-gradient-to-br from-primary to-[#1A2647]" />)}
       {badges && <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 z-[3]">{badges}</div>}
       {badgeRight && <div className="absolute top-3.5 right-3.5 z-[3]">{badgeRight}</div>}

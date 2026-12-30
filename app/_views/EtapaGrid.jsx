@@ -11,7 +11,7 @@ export default function EtapaGrid({ items = [] }) {
       etiqueta="proyectos"
       render={(i) => (
         <ProjectCard slug={i.slug} nombre={i.nombre} barrio={i.barrio} direccion={i.direccion} precioDesde={i.precioDesde} precioM2={i.precioM2}
-          img={i.imagen} etapa={i.etapa} ambientes={i.ambientes} entrega={i.entrega} desarrolladora={i.desarrolladora} sellos={i.sellos}
+          img={i.imagen} imgs={i.imagenAlt ? [i.imagenAlt] : undefined} etapa={i.etapa} ambientes={i.ambientes} entrega={i.entrega} desarrolladora={i.desarrolladora} sellos={i.sellos}
           destacado={!!(i.sellos && i.sellos.length)} />
       )}
     />

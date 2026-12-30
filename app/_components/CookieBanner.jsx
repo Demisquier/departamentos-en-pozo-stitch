@@ -20,6 +20,7 @@ export default function CookieBanner() {
   const elegir = (v) => {
     try { localStorage.setItem(KEY, v); } catch {}
     try { window.gtag && window.gtag("consent", "update", { analytics_storage: v === "aceptado" ? "granted" : "denied", ad_storage: v === "aceptado" ? "granted" : "denied", ad_user_data: v === "aceptado" ? "granted" : "denied", ad_personalization: v === "aceptado" ? "granted" : "denied" }); } catch {}
+    try { window.dispatchEvent(new CustomEvent("dpp-consent", { detail: v })); } catch {}
     setShow(false);
   };
 

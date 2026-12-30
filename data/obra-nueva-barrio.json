@@ -1,8 +1,7 @@
 {
-  "_note": "Agregado de obras registradas en CABA por barrio y año, desde datos abiertos del GCBA (Dirección General Registro de Obras y Catastro). Lo genera scripts/actualizar-obra-nueva.mjs. Vacío = todavía no se corrió (la página queda en noindex hasta tener datos).",
-  "_fuente": "https://data.buenosaires.gob.ar/dataset/obras-registradas",
-  "_licencia": "Datos abiertos GCBA (CC BY 2.5 AR)",
-  "_actualizado": null,
-  "anios": [],
-  "barrios": []
+ "_note": "Agregado de obras registradas en CABA por barrio y año, desde datos abiertos del GCBA (Dirección General Registro de Obras y Catastro). Lo genera scripts/actualizar-obra-nueva.mjs. Vacío = todavía no se corrió (la página queda en noindex hasta tener datos).",
+ "_fuente": "https://data.buenosaires.gob.ar/dataset/obras-registradas",
+ "_licencia": "Datos abiertos GCBA (CC BY 2.5 AR)",
+ "anios": [],
+ "barrios": []
 }

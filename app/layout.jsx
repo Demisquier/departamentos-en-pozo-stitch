@@ -52,6 +52,8 @@ export const metadata = {
     locale: "es_AR",
   },
   robots: { index: true, follow: true },
+  // Verificación de dominio de Meta Business (NEXT_PUBLIC_FB_DOMAIN_VERIFICATION = el código del meta tag).
+  ...(process.env.NEXT_PUBLIC_FB_DOMAIN_VERIFICATION ? { other: { "facebook-domain-verification": process.env.NEXT_PUBLIC_FB_DOMAIN_VERIFICATION } } : {}),
 };
 
 export default function RootLayout({ children }) {

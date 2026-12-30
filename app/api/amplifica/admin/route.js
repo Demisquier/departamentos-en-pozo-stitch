@@ -25,7 +25,7 @@ function ficha(o, k, msg = "") {
   <p>${esc(o.nombre)} · ${esc(o.email)} · ${esc(o.whatsapp)}<br>Proyecto: <b>${esc(o.proyecto)}</b> · Pedido: USD ${esc(o.presupuesto)}/mes · ${esc(o.canales)} · ${esc(o.objetivo)}<br>Material: ${esc(o.material) || "—"}<br>Comentarios: ${esc(o.comentarios) || "—"}</p>
   <p>Estado: <b>${esc(PASOS[i][1])}</b>${o.total ? ` · Propuesta: pauta USD ${esc(o.pauta)} + fee USD ${esc(o.fee)} = <b>USD ${esc(o.total)}</b>` : ""}${o.mpLink ? ` · <a href="${esc(o.mpLink)}">link de MercadoPago</a>` : ""}</p>
   <p>Link del cliente: <a href="${linkEstado(o.id)}">${linkEstado(o.id)}</a></p><hr>
-  ${form("propuesta", "Enviar propuesta", `<label>Pauta mensual USD <input name="pauta" type="number" min="500" step="50" required value="${esc(o.pauta || o.presupuesto)}" style="width:110px;padding:7px"></label>`)}
+  ${form("propuesta", "Enviar propuesta", `<label>Pauta mensual USD <input name="pauta" type="number" min="300" step="50" required value="${esc(o.pauta || o.presupuesto)}" style="width:110px;padding:7px"></label>`)}
   ${form("pagado", "Confirmar pago recibido")}
   ${form("material", "Material OK")}
   ${form("activa", "Campaña activa")}
@@ -36,7 +36,7 @@ function ficha(o, k, msg = "") {
 export async function GET(req) {
   const u = new URL(req.url), k = u.searchParams.get("k");
   if (!autorizado(k)) return html("<p>Acceso denegado.</p>", 403);
-  if (!persistente()) return html("<p>Falta configurar Google Sheets (GOOGLE_SA_EMAIL, GOOGLE_SA_KEY, LEADS_SHEET_ID): sin eso las solicitudes no se guardan y no se pueden gestionar acá. Llegan igual por mail a contacto@.</p>", 503);
+  if (!persistente()) return html("<p>Falta configurar dónde se guardan las solicitudes: o bien APPS_SCRIPT_SECRET (modo híbrido: las guarda el Apps Script del webhook de leads, ver AppsScript-amplifica-patch.gs) o bien Google Sheets (GOOGLE_SA_EMAIL, GOOGLE_SA_KEY, LEADS_SHEET_ID). Mientras tanto llegan igual por mail a contacto@.</p>", 503);
   const id = u.searchParams.get("id");
   if (id) { const o = await leer(id); return o ? html(ficha(o, k)) : html("<p>No existe esa solicitud.</p>", 404); }
   const todas = (await listar()).reverse();
@@ -54,7 +54,7 @@ export async function POST(req) {
   let cambios = null;
   if (accion === "propuesta") {
     const p = calcularPropuesta(f.get("pauta"));
-    if (p.pauta < 500) return html(ficha(o, k, "La pauta mínima es USD 500."), 400);
+    if (p.pauta < 300) return html(ficha(o, k, "La pauta mínima es USD 300."), 400);
     cambios = { ...p, estado: "propuesta", metodo: "transferencia", mpLink: "" };
     try { const mp = await crearPreferenciaMP({ ...o, ...p }); if (mp) { cambios.metodo = "mercadopago"; cambios.mpLink = mp.link; } } catch (e) { cambios.metodo = "transferencia"; }
   } else if (["pagado", "material", "activa"].includes(accion)) cambios = { estado: accion };
