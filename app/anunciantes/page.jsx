@@ -31,9 +31,9 @@ const PRODUCTOS = [
   ["storefront", "Publicación", "Gratis", "Ficha completa con precio, entrega, tipologías y fotos. Cada consulta te llega directo.", "Estar donde se comparan proyectos en pozo, sin pagar por aviso."],
   ["insights", "Panel y reporte", "Gratis", "Impresiones, visitas, WhatsApp y leads por proyecto, comparación con tu barrio y qué mejorar.", "Saber qué ficha rinde y qué cambiar para recibir más consultas."],
   ["verified", "Insignia “Datos verificados”", "Gratis", "Confirmás tus datos y tus fichas muestran la insignia durante 6 meses.", "Más confianza del comprador en el primer contacto."],
-  ["bolt", "Impulso", "USD 59/mes por proyecto · USD 40 van a campaña", "Una campaña mensual en Meta hacia tu ficha, con audiencia por barrio, precio y ambientes.", "Consultas extra desde el primer mes, aunque el sitio todavía esté creciendo."],
-  ["trending_up", "Crecimiento", "USD 149/mes por proyecto · USD 100 van a campaña", "Meta + Google (búsqueda y remarketing), creatividades con tu material y optimización quincenal.", "Más volumen y mejor costo por consulta en proyectos que necesitan vender."],
-  ["campaign", "Amplificá", "Pauta desde USD 300 + fee 12% → 10%", "Campañas a medida para lanzamientos o varios proyectos. La ficha es la landing.", "Un volumen de leads predecible, con costo por lead medido."],
+  ["bolt", "Impulso", "USD 55/mes por proyecto + pauta desde USD 50", "Una campaña mensual en Meta hacia tu ficha, con audiencia por barrio, precio y ambientes.", "Consultas extra desde el primer mes, aunque el sitio todavía esté creciendo."],
+  ["trending_up", "Crecimiento", "USD 139/mes por proyecto + pauta desde USD 150", "Meta + Google (búsqueda y remarketing), creatividades con tu material y optimización quincenal.", "Más volumen y mejor costo por consulta en proyectos que necesitan vender."],
+  ["campaign", "Amplificá", "Pauta desde USD 500 + fee 15% → 12% → 10%", "Campañas a medida para lanzamientos o varios proyectos. La ficha es la landing.", "Un volumen de leads predecible, con costo por lead medido."],
 ];
 const MEDIMOS = [
   ["Impresiones", "Cuántas veces tu proyecto se vio en un listado."],
@@ -52,11 +52,11 @@ const PASOS = [
 
 const FAQ = [
   ["¿Publicar cuesta algo?", "No. Publicar tus proyectos, recibir las consultas y ver tu reporte es gratis. Solo se paga por campañas gestionadas que llevan más compradores a tus fichas."],
-  ["¿Por qué cada plan trae campaña?", "Porque el sitio todavía está creciendo (unas 2.000 sesiones por mes). Para que lo que pagás tenga impacto real, una parte va a campañas en Meta o Google hacia tus fichas, y te mostramos el resultado en el reporte."],
+  ["¿Por qué cada plan trae campaña?", "Porque el sitio todavía está creciendo (unas 2.400 sesiones por mes). Para que lo que pagás tenga impacto real, cada plan corre campañas en Meta o Google hacia tus fichas. La pauta se paga aparte y va 100% a la plataforma; nosotros cobramos solo el servicio, y te mostramos el resultado en el reporte."],
   ["¿Puedo pagar para aparecer primero en el catálogo?", "No. El orden del catálogo no se vende. Los espacios pagos van etiquetados como “Destacado” y tienen un límite por página. Por eso los compradores confían en el sitio."],
   ["¿De dónde salen los números?", "Del tráfico propio del sitio (sin bots) y de Google Analytics. Si un dato no es confiable, no lo mostramos."],
-  ["¿Hay permanencia?", "No. Los planes se pagan mes a mes. Si te comprometés a 3 meses accedés al precio fundador (Impulso USD 49, Crecimiento USD 129) y en Amplificá el setup queda bonificado."],
-  ["¿Y si no recibo consultas?", "Si en los primeros 60 días la campaña de Impulso o Crecimiento no generó ninguna consulta, el tercer mes de servicio es bonificado. La pauta se invierte igual porque se paga a Meta o Google."],
+  ["¿Hay permanencia?", "No. Los planes se pagan mes a mes. Si te comprometés a 3 meses accedés al precio fundador (Impulso USD 49, Crecimiento USD 129) durante esos 3 meses, y en Amplificá el setup queda a mitad de precio."],
+  ["¿Y si no recibo consultas?", "Si en los primeros 60 días la campaña de Impulso o Crecimiento no generó ninguna consulta, te damos un mes extra de ficha destacada sin cargo. La pauta no se reintegra porque ya se pagó a Meta o Google."],
   ["¿Por qué no venden posición destacada sola?", "Porque con el tráfico actual una posición sola no te garantiza resultados. La activamos cuando el sitio supere 5.000 sesiones por mes; mientras tanto, lo que pagás va a campañas medibles. Los clientes de Crecimiento la reciben sin costo extra cuando se active."],
 ];
 

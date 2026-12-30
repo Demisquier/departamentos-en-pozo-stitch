@@ -61,6 +61,7 @@ export default async function PrensaPage() {
       <ul className="mt-4 list-disc pl-6 space-y-2">
         <li><Link className="underline" href="/precio-departamentos-en-pozo-caba/">Índice completo: precio por m² en pozo por barrio</Link> (tabla, rango y metodología).</li>
         <li><Link className="underline" href="/precio-departamentos-en-pozo-caba/#precio-por-ambientes">Cuánto cuesta entrar en pozo según ambientes, por barrio</Link>.</li>
+        <li><Link className="underline" href="/indice-precios-pozo/">Índice mensual de precios en pozo</Link>: serie histórica, variación mes a mes, cómo citar y <a className="underline" href="/indice-precios-pozo/datos.csv">CSV de la serie</a>.</li>
         <li><a className="underline" href="/prensa/indice.csv">Descargar el índice en CSV</a> (barrio, mediana USD/m², rango, precio desde, cantidad de proyectos).</li>
       </ul>
 

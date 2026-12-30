@@ -32,6 +32,7 @@ export default function Footer() {
             ["Zona Norte", "/departamentos-en-pozo-zona-norte/"],
             ["Uruguay", "/uruguay/"],
             ["En cuotas", "/departamentos-en-pozo-en-cuotas/"],
+            ["Entrega inmediata", "/departamentos-entrega-inmediata/"],
             ["De desarrolladoras confiables", "/proyectos-en-pozo-de-desarrolladoras-confiables/"],
             ["Invertir desde el exterior", "/invertir-desde-el-exterior/"],
             ["Videos de emprendimientos", "/videos-de-emprendimientos-en-pozo/"],
@@ -55,6 +56,8 @@ export default function Footer() {
           <FootCol title="Herramientas" links={[
             ["Asesor IA (beta)", "/asesor-ia/"],
             ["Simulador de cuota CAC", "/simulador-cuota-cac-pozo/"],
+            ["Índice de precios en pozo", "/indice-precios-pozo/"],
+            ["¿Está caro este m²?", "/calculadora-precio-m2/"],
             ["Alertas de lanzamientos", "/alertas-de-lanzamientos-en-pozo/"],
             ["Guías y novedades", "/novedades/"],
           ]} />
@@ -66,6 +69,8 @@ export default function Footer() {
             ["Anunciantes y media kit", "/anunciantes/"],
             ["Media kit directorios", "/anunciantes/directorios/"],
             ["Nosotros", "/sobre-nosotros/"],
+            ["Equipo editorial", "/equipo-editorial/"],
+            ["Usar con ChatGPT y Claude", "/usar-con-chatgpt-y-claude/"],
             ["About (EN)", "/about/"],
           ]} />
         </div>

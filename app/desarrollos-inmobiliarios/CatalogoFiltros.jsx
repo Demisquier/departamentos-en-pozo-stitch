@@ -377,6 +377,7 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
   };
   const puedeGuardar = !UY && (hayFiltros || !!barrioFijo);
   const nVp = items.filter((i) => i.vp).length;
+  const nTerminado = items.filter((i) => i.etapa === 'Terminado').length;
   const hayM2 = items.some((i) => i.precio != null);
   const hayCoords = items.some((i) => i.lat != null);
   const ciudadLabel = (k) => (ciudades.find(([v]) => v === k) || [k, k])[1];
@@ -389,7 +390,7 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
     if (amb) a.push([`${amb} amb`, () => setAmb('')]);
     if (precio !== 'todos') a.push([PRECIO_M2_LBL[precio] || 'Precio/m²', () => setPrecio('todos')]);
     if (precioTotal !== 'todos') a.push([PRECIO_TOTAL[precioTotal].label, () => setPrecioTotal('todos')]);
-    if (etapa) a.push([etapa === 'en pozo' ? 'En pozo' : 'En construcción', () => setEtapa('')]);
+    if (etapa) a.push([(etapa === 'en pozo' ? 'En pozo' : etapa === 'terminado' ? 'Entrega inmediata' : 'En construcción'), () => setEtapa('')]);
     if (entregaMax) a.push([`Entrega hasta ${entregaMax}`, () => setEntregaMax('')]);
     if (fin) a.push(['Con financiación', () => setFin(false)]);
     if (confianza) a.push(['Con sello de confianza', () => setConfianza(false)]);
@@ -447,6 +448,7 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
     <>
       <button type="button" aria-pressed={etapa === 'en pozo'} className={chip(etapa === 'en pozo')} onClick={() => setEtapa(etapa === 'en pozo' ? '' : 'en pozo')}>En pozo</button>
       <button type="button" aria-pressed={etapa === 'en construcción'} className={chip(etapa === 'en construcción')} onClick={() => setEtapa(etapa === 'en construcción' ? '' : 'en construcción')}>En construcción</button>
+      {nTerminado > 0 && <button type="button" aria-pressed={etapa === 'terminado'} className={chip(etapa === 'terminado')} onClick={() => setEtapa(etapa === 'terminado' ? '' : 'terminado')}>Entrega inmediata</button>}
       {nVp > 0 && (
         <button type="button" aria-pressed={vp} className={chip(vp)} onClick={() => setVp((v) => !v)} title="Proyectos con beneficios impositivos de la Ley 18.795">
           <span className="material-symbols-outlined text-[16px] align-[-3px] mr-0.5" aria-hidden="true">verified</span>Vivienda Promovida
@@ -558,7 +560,7 @@ export default function CatalogoFiltros({ items, barrioFijo = null, toggle = nul
           <FiltroMenu label="Precio" activeLabel={precioTotal !== 'todos' ? PRECIO_TOTAL[precioTotal].chip : null} panelClass="w-[260px]">
             <div className="flex flex-wrap gap-2">{precioTotalChips()}</div>
           </FiltroMenu>
-          <FiltroMenu label="Etapa" activeLabel={etapa ? (etapa === 'en pozo' ? 'En pozo' : 'En construcción') : null} panelClass="min-w-[200px]">
+          <FiltroMenu label="Etapa" activeLabel={etapa ? (etapa === 'en pozo' ? 'En pozo' : etapa === 'terminado' ? 'Entrega inmediata' : 'En construcción') : null} panelClass="min-w-[200px]">
             <div className="flex flex-wrap gap-2">{etapaChips()}</div>
           </FiltroMenu>
           <button

@@ -1,0 +1,12 @@
+{
+  "_note": "Canales oficiales de YouTube de desarrolladoras (link tomado de su sitio oficial). lib/videos.js lee el RSS público de cada canal (https://www.youtube.com/feeds/videos.xml?channel_id=...) y suma solo los videos que nombran un proyecto del catálogo. Para sumar un canal: agregá {dev, channelId | handle, fuente}. Con 'handle' (sin @) el sitio resuelve el channelId solo.",
+  "_actualizado": "2026-12-29",
+  "canales": [
+    { "dev": "Argencons", "channelId": "UCrH57n5rcBlwfuKfiXGDViQ", "fuente": "https://argencons.com/site/" },
+    { "dev": "TGLT", "channelId": "UCvhCL8PQ-W2c7T4H6n9_XJg", "fuente": "https://www.tglt.com/" },
+    { "dev": "Criba", "channelId": "UCV0a0no6FIdGGXQKTyY-07w", "fuente": "https://www.criba.com.ar/" },
+    { "dev": "Vizora", "channelId": "UCHyLFyaIn4BYrFdzf0D384g", "fuente": "https://vizora.com.ar/" },
+    { "dev": "GNV Group", "handle": "gnvgroup.", "fuente": "https://gnvgroup.com/" },
+    { "dev": "Newland", "handle": "NewlandArgentina", "fuente": "https://newland.com.ar/" }
+  ]
+}

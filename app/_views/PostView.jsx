@@ -23,6 +23,9 @@ export default async function PostView({ node, slug, content, img, title, rmSche
   const fecha = node.date
     ? new Date(node.date).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" })
     : "";
+  const actualizada = node.modified && node.modified.slice(0, 10) !== String(node.date || "").slice(0, 10)
+    ? new Date(node.modified).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" })
+    : "";
   const tituloPlano = stripHtml(title);
   let related = [];
   try {
@@ -72,10 +75,11 @@ export default async function PostView({ node, slug, content, img, title, rmSche
           <p className="mt-5 text-on-primary/80 font-body-lg text-body-lg max-w-2xl">{bajada}</p>
         )}
         <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-on-primary-fixed-variant">
-          <Link href="/sobre-nosotros/" className="text-link-gold font-medium hover:underline">Equipo Departamentos en Pozo</Link>
+          <Link href="/equipo-editorial/" className="text-link-gold font-medium hover:underline">Equipo editorial de Departamentos en Pozo</Link>
           <span aria-hidden="true">·</span>
-          <span>liderado por Demian Squiersky</span>
+          <span>Revisado por <Link href="/equipo-editorial/#equipo" className="hover:underline">Demian Squiersky</Link></span>
           {fecha && (<><span aria-hidden="true">·</span><time dateTime={node.date}>{fecha}</time></>)}
+          {actualizada && (<><span aria-hidden="true">·</span><span>Actualizada el <time dateTime={node.modified}>{actualizada}</time></span></>)}
           <span aria-hidden="true">·</span>
           <span>{minutes} min de lectura</span>
         </div>
@@ -171,7 +175,7 @@ export default async function PostView({ node, slug, content, img, title, rmSche
                 Más de 10 años en real estate digital, con experiencia liderando producto en los portales
                 inmobiliarios líderes de Latinoamérica. Escribimos con criterio propio, sin intermediar ni
                 cobrar comisión.{" "}
-                <Link href="/sobre-nosotros/" className="text-secondary font-medium hover:underline">Conocé al equipo</Link>
+                <Link href="/equipo-editorial/" className="text-secondary font-medium hover:underline">Equipo editorial y método</Link>
                 {" · "}
                 <a href="https://ar.linkedin.com/in/demiansquiersky" target="_blank" rel="noopener noreferrer nofollow" className="text-secondary font-medium hover:underline">LinkedIn</a>
               </p>

@@ -15,6 +15,7 @@ import JsonLd from "./_ui/JsonLd";
 import MiPlanHome from "./_components/MiPlanHome";
 import MiPlanInicio from "./_components/MiPlanInicio";
 import { AI_FAQ } from "./_lib_geo/ai";
+import EtapaNav from "./_views/EtapaNav";
 
 // Schema de ENTIDAD para el home: consolida "Departamentos en Pozo" como Organization/WebSite
 // (ancla a la que apunta cada publisher del resto del sitio) — clave para Google y buscadores IA.
@@ -214,6 +215,35 @@ export default async function HomePage() {
 
 
 
+      {/* Intención + etapa (benchmark DESI/AEstrenar dic-2026): dos puertas de entrada claras
+          (vivir / invertir) y los 3 hubs por etapa de obra. */}
+      <section className="ds-section bg-surface-container-low" aria-labelledby="que-buscas">
+        <Container>
+          <p className="ds-eyebrow flex items-center gap-3 mb-3"><span className="ds-rule" aria-hidden="true" />Empezá por acá</p>
+          <h2 id="que-buscas" className="ds-h2 mb-8">¿Qué estás buscando?</h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            {[
+              ["home", "Quiero comprar para vivir", "Proyectos por barrio, ambientes y etapa. Filtrá por cuotas y elegí cuándo querés mudarte.", "/desarrollos-inmobiliarios/", [["Entrega inmediata", "/departamentos-entrega-inmediata/"], ["En cuotas", "/departamentos-en-pozo-en-cuotas/"], ["Simulador de cuota CAC", "/simulador-cuota-cac-pozo/"]], "home_vivir"],
+              ["trending_up", "Quiero invertir", "Precio por m² por barrio, rentabilidad de alquiler y cómo evaluar a la desarrolladora antes de señar.", "/invertir-en-ladrillo/", [["Índice de precios en pozo", "/indice-precios-pozo/"], ["Rentabilidad por barrio", "/rentabilidad-alquiler-caba-por-barrio/"], ["¿Está caro este m²?", "/calculadora-precio-m2/"]], "home_invertir"],
+            ].map(([ic, h, p, href, links]) => (
+              <div key={href} className="flex flex-col rounded-md border border-outline-variant bg-white p-6 md:p-7">
+                <Link href={href} className="group">
+                  <span className="material-symbols-outlined text-[30px] text-link-gold" aria-hidden="true">{ic}</span>
+                  <h3 className="font-headline-sm text-[22px] text-primary mt-2 group-hover:text-secondary flex items-center gap-2">{h}<span className="material-symbols-outlined text-[20px] opacity-60 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span></h3>
+                  <p className="text-on-surface-variant text-body-md mt-1.5 leading-relaxed">{p}</p>
+                </Link>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {links.map(([t, u]) => (
+                    <li key={u}><Link href={u} className="inline-flex items-center min-h-[44px] px-4 rounded-full border border-outline-variant text-primary text-[14px] hover:border-secondary hover:text-secondary">{t}</Link></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <EtapaNav className="mt-12" />
+        </Container>
+      </section>
+
       {/* Departamentos en pozo por barrio: tabla con datos propios (señal de contenido único) */}
       <Container as="section" className="ds-section">
         <p className="ds-eyebrow flex items-center gap-3 mb-3"><span className="ds-rule" aria-hidden="true" />Datos propios</p>
@@ -328,6 +358,8 @@ export default async function HomePage() {
             <span className="font-label-caps text-label-caps text-on-surface-variant mr-1">MÁS HERRAMIENTAS:</span>
             {[
               ["Precio m² en pozo por barrio", "/precio-departamentos-en-pozo-caba/"],
+              ["Índice de precios en pozo", "/indice-precios-pozo/"],
+              ["¿Está caro este m²?", "/calculadora-precio-m2/"],
               ["Departamentos en pozo en cuotas", "/departamentos-en-pozo-en-cuotas/"],
               ["Inmobiliarias que venden pozo", "/inmobiliarias-que-venden-proyectos-en-pozo/"],
               ["Monoambientes en pozo", "/monoambientes-en-pozo/"],

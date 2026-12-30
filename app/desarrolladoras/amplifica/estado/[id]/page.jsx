@@ -45,7 +45,8 @@ export default async function EstadoAmplifica({ params, searchParams }) {
           <h2 id="prop" className="font-semibold text-[18px] text-[#0C1A36]">Propuesta mensual</h2>
           <dl className="mt-3 grid grid-cols-2 gap-y-2 text-[15px]">
             <dt className="text-slate-600">Pauta (se invierte en Meta / Google)</dt><dd className="text-right font-semibold">{usd(o.pauta)}</dd>
-            <dt className="text-slate-600">Fee de gestión</dt><dd className="text-right font-semibold">{usd(o.fee)}</dd>
+            <dt className="text-slate-600">Impuestos de plataforma y costos de la pauta</dt><dd className="text-right font-semibold">{usd(Number(o.total) - Number(o.pauta) - Number(o.fee))}</dd>
+            <dt className="text-slate-600">Fee de gestión (+ IVA)</dt><dd className="text-right font-semibold">{usd(o.fee)}</dd>
             <dt className="text-[#0C1A36] font-semibold border-t border-slate-200 pt-2">Total a pagar</dt><dd className="text-right font-bold text-[#0C1A36] border-t border-slate-200 pt-2">{usd(o.total)}</dd>
           </dl>
           {i === 1 && (o.mpLink ? (

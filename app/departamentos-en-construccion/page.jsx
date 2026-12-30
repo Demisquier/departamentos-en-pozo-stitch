@@ -8,6 +8,7 @@ import JsonLd from "../_ui/JsonLd";
 import Faq from "../_ui/Faq";
 import ProjectCard from "../_ui/ProjectCard";
 import AlertaCTA from "../_ui/AlertaCTA";
+import EtapaNav from "../_views/EtapaNav";
 import { SITE } from "../../lib/wp";
 import { catalogoConSellos, statsPorBarrio, usd, mesAnio } from "../../lib/statsPozo";
 
@@ -89,6 +90,7 @@ export default async function EnConstruccionPage() {
           <Link key={h} href={h} className="block rounded-xl border border-outline-variant p-4 hover:border-link-gold font-semibold text-primary">{t} →</Link>
         ))}
       </div>
+      <EtapaNav actual="construccion" className="mt-12" />
       <Faq items={faq} title="Preguntas frecuentes sobre departamentos en construcción" />
       <div className="mt-10"><AlertaCTA titulo="Avisame de proyectos próximos a entregar" fuente="en-construccion" /></div>
     </Container>

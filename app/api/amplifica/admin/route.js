@@ -25,7 +25,7 @@ function ficha(o, k, msg = "") {
   <p>${esc(o.nombre)} · ${esc(o.email)} · ${esc(o.whatsapp)}<br>Proyecto: <b>${esc(o.proyecto)}</b> · Pedido: USD ${esc(o.presupuesto)}/mes · ${esc(o.canales)} · ${esc(o.objetivo)}<br>Material: ${esc(o.material) || "—"}<br>Comentarios: ${esc(o.comentarios) || "—"}</p>
   <p>Estado: <b>${esc(PASOS[i][1])}</b>${o.total ? ` · Propuesta: pauta USD ${esc(o.pauta)} + fee USD ${esc(o.fee)} = <b>USD ${esc(o.total)}</b>` : ""}${o.mpLink ? ` · <a href="${esc(o.mpLink)}">link de MercadoPago</a>` : ""}</p>
   <p>Link del cliente: <a href="${linkEstado(o.id)}">${linkEstado(o.id)}</a></p><hr>
-  ${form("propuesta", "Enviar propuesta", `<label>Pauta mensual USD <input name="pauta" type="number" min="300" step="50" required value="${esc(o.pauta || o.presupuesto)}" style="width:110px;padding:7px"></label>`)}
+  ${form("propuesta", "Enviar propuesta", `<label>Pauta mensual USD <input name="pauta" type="number" min="500" step="50" required value="${esc(o.pauta || o.presupuesto)}" style="width:110px;padding:7px"></label>`)}
   ${form("pagado", "Confirmar pago recibido")}
   ${form("material", "Material OK")}
   ${form("activa", "Campaña activa")}
@@ -54,7 +54,7 @@ export async function POST(req) {
   let cambios = null;
   if (accion === "propuesta") {
     const p = calcularPropuesta(f.get("pauta"));
-    if (p.pauta < 300) return html(ficha(o, k, "La pauta mínima es USD 300."), 400);
+    if (p.pauta < 500) return html(ficha(o, k, "La pauta mínima es USD 500."), 400);
     cambios = { ...p, estado: "propuesta", metodo: "transferencia", mpLink: "" };
     try { const mp = await crearPreferenciaMP({ ...o, ...p }); if (mp) { cambios.metodo = "mercadopago"; cambios.mpLink = mp.link; } } catch (e) { cambios.metodo = "transferencia"; }
   } else if (["pagado", "material", "activa"].includes(accion)) cambios = { estado: accion };

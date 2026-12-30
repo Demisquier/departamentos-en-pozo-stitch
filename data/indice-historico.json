@@ -1,0 +1,145 @@
+{
+  "_nota": "Cortes mensuales cerrados del Índice de precios en pozo. Lo agrega scripts/snapshot-indice.mjs (no editar a mano salvo correcciones). El mes en curso se calcula en vivo.",
+  "meses": [
+    {
+      "mes": "2026-11",
+      "corte": "2026-11-24",
+      "parcial": false,
+      "global": {
+        "medM2": 3013,
+        "p25": 2486,
+        "p75": 3884,
+        "nM2": 52,
+        "nTotal": 653,
+        "medDesde": 115000,
+        "conCuotas": 48
+      },
+      "barrios": {
+        "la-plata": {
+          "label": "La Plata",
+          "medM2": 1400
+        },
+        "saavedra": {
+          "label": "Saavedra",
+          "medM2": 2710
+        },
+        "villa-urquiza": {
+          "label": "Villa Urquiza",
+          "medM2": 2892
+        },
+        "nunez": {
+          "label": "Núñez",
+          "medM2": 2937
+        },
+        "vicente-lopez": {
+          "label": "Vicente López",
+          "medM2": 2937
+        },
+        "caballito": {
+          "label": "Caballito",
+          "medM2": 3615
+        },
+        "palermo": {
+          "label": "Palermo",
+          "medM2": 3880
+        },
+        "belgrano": {
+          "label": "Belgrano",
+          "medM2": 3884
+        },
+        "puerto-madero": {
+          "label": "Puerto Madero",
+          "medM2": 6877
+        }
+      }
+    },
+    {
+      "mes": "2026-12",
+      "corte": "2026-12-29",
+      "parcial": true,
+      "global": {
+        "medM2": 3013,
+        "p25": 2400,
+        "p75": 3884,
+        "nM2": 49,
+        "nTotal": 636,
+        "medDesde": 115485,
+        "conCuotas": 58
+      },
+      "barrios": {
+        "palermo": {
+          "label": "Palermo",
+          "medM2": 3700,
+          "p25": 3000,
+          "p75": 3880,
+          "n": 5,
+          "minDesde": 54400
+        },
+        "caballito": {
+          "label": "Caballito",
+          "medM2": 3615,
+          "p25": 3610,
+          "p75": 3994,
+          "n": 7,
+          "minDesde": 62000
+        },
+        "puerto-madero": {
+          "label": "Puerto Madero",
+          "medM2": 6877,
+          "p25": 5175,
+          "p75": 6877,
+          "n": 4,
+          "minDesde": 160000
+        },
+        "belgrano": {
+          "label": "Belgrano",
+          "medM2": 3884,
+          "p25": null,
+          "p75": null,
+          "n": 3,
+          "minDesde": 70800
+        },
+        "nunez": {
+          "label": "Núñez",
+          "medM2": 2937,
+          "p25": 2600,
+          "p75": 3013,
+          "n": 5,
+          "minDesde": 85083
+        },
+        "villa-urquiza": {
+          "label": "Villa Urquiza",
+          "medM2": 2518,
+          "p25": null,
+          "p75": null,
+          "n": 3,
+          "minDesde": 35000
+        },
+        "saavedra": {
+          "label": "Saavedra",
+          "medM2": 2710,
+          "p25": null,
+          "p75": null,
+          "n": 3,
+          "minDesde": 72495
+        },
+        "la-plata": {
+          "label": "La Plata",
+          "medM2": 1400,
+          "p25": 1200,
+          "p75": 1400,
+          "n": 4,
+          "minDesde": 39875
+        },
+        "vicente-lopez": {
+          "label": "Vicente López",
+          "medM2": 2937,
+          "p25": null,
+          "p75": null,
+          "n": 3,
+          "minDesde": 94280
+        }
+      }
+    }
+  ]
+}

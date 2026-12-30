@@ -29,14 +29,14 @@ const POR_QUE = [
   ["groups", "Audiencia de compra", "Quien entra a un directorio de proveedores de obra está armando o comprando un proyecto: desarrolladoras, constructoras y compradores en pozo."],
   ["campaign", "Campaña incluida", "Como el directorio es nuevo, cada plan pago incluye pauta que corremos nosotros a desarrolladoras y constructoras. La exposición no depende solo del tráfico orgánico."],
   ["sell", "Leads B2B directos", "Las consultas te llegan por mail o WhatsApp, sin intermediarios. Medimos visitas y contactos de tu perfil."],
-  ["workspace_premium", "Precio fundador", "Con compromiso de 3 meses: Perfil Pro USD 24 y Destacado USD 59. Los primeros de cada rubro lo mantienen 12 meses."],
+  ["workspace_premium", "Precio fundador", "Con compromiso de 3 meses: Perfil Pro USD 35 y Destacado USD 85 durante los primeros 3 meses. Precios + IVA."],
 ];
 
 const FAQ = [
   ["¿Cuánto tráfico tiene el directorio?", `Es una sección nueva: hoy el sitio completo recibe unas ${PANEL.sesiones28d.toLocaleString("es-AR")} sesiones en 28 días. Por eso cada plan pago incluye una campaña: la exposición garantizada viene de la pauta, y el tráfico orgánico se suma a medida que el directorio posiciona en Google.`],
   ["¿Qué significa “Destacado”?", "Tu empresa aparece entre los primeros 3 lugares de su rubro con la etiqueta “Destacado · patrocinado”. Hay como máximo 3 por rubro."],
   ["¿Cómo se usa la pauta incluida?", "La invertimos en Meta o LinkedIn con segmentación a desarrolladoras, constructoras y profesionales del sector, llevando el tráfico a tu perfil. Te informamos impresiones, visitas y contactos reales cada mes."],
-  ["¿Hay permanencia?", "No. Se paga mes a mes. El precio fundador pide 3 meses de compromiso y se mantiene 12 meses mientras sigas activo. El descuento es sobre el servicio: la pauta se invierte completa."],
+  ["¿Hay permanencia?", "No. Se paga mes a mes. El precio fundador pide 3 meses de compromiso y rige esos 3 meses. El descuento es sobre el servicio: la pauta se invierte completa."],
   ["¿Por qué tan accesible?", "Queremos que muchas empresas del sector estén y que vean resultados medibles para renovar. Cuando el directorio tenga más tráfico propio, los precios de lista van a acompañar ese valor; quien entra como fundador lo mantiene."],
 ];
 
@@ -88,7 +88,7 @@ export default function AnunciantesDirectorios() {
         <section aria-labelledby="planes" className="mt-20">
           <p className="ds-eyebrow">Planes · precio fundador</p>
           <h2 id="planes" className="font-headline-sm text-headline-sm text-primary mt-2">Cada plan pago incluye campaña</h2>
-          <div className="mt-10"><Planes planes={PLANES_DIR} destacado="destacado" nota="Mes a mes, sin permanencia. Precio fundador con 3 meses de compromiso, congelado 12 meses. Máximo 3 destacados por rubro. Hoy el valor principal es la campaña incluida; la posición suma a medida que crece el tráfico." /></div>
+          <div className="mt-10"><Planes planes={PLANES_DIR} destacado="destacado" nota="Mes a mes, sin permanencia. Precio fundador con 3 meses de compromiso, solo esos 3 meses. Máximo 3 destacados por rubro. Hoy el valor principal es la campaña incluida; la posición suma a medida que crece el tráfico." /></div>
         </section>
 
         <section aria-labelledby="est" className="mt-20">

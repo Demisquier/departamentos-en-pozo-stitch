@@ -3,7 +3,7 @@
 // Proyecto con autocompletado del catálogo (datalist nativo: accesible por teclado y lector de pantalla). Prefill de empresa con ?e={slug}.
 import { useState, useId, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import { feeAmplifica, PAUTA_MINIMA } from "../../../lib/amplifica";
+import { feeAmplifica, costoPauta, PAUTA_MINIMA } from "../../../lib/amplifica";
 
 const CANALES = ["Ambos", "Meta", "Google"];
 const OBJETIVOS = ["Más leads", "Leads más calificados", "Lanzamiento"];
@@ -81,7 +81,7 @@ export default function FormAmplifica({ proyectos = [] }) {
           <label htmlFor={id + "presupuesto"} className={lab}>Pauta mensual (USD)<span aria-hidden="true"> *</span></label>
           <input id={id + "presupuesto"} type="number" inputMode="numeric" min={PAUTA_MINIMA} step={50} className={inp("presupuesto")} value={f.presupuesto} onChange={set("presupuesto")} required {...a11y("presupuesto")} aria-describedby={err.presupuesto ? id + "presupuesto-e" : id + "fee"} />
           {ayuda("presupuesto")}
-          {!err.presupuesto && <p id={id + "fee"} className="text-[12px] text-on-surface-variant mt-1" aria-live="polite">{Number(f.presupuesto) >= PAUTA_MINIMA ? `Fee ${usd(fee.fee)} · total ${usd(Number(f.presupuesto) + fee.fee)}/mes` : `Mínimo USD ${PAUTA_MINIMA}`}</p>}
+          {!err.presupuesto && <p id={id + "fee"} className="text-[12px] text-on-surface-variant mt-1" aria-live="polite">{Number(f.presupuesto) >= PAUTA_MINIMA ? `Fee ${usd(fee.fee)} · total estimado ${usd(costoPauta(Number(f.presupuesto)).total + fee.fee)}/mes con impuestos de la pauta` : `Mínimo USD ${PAUTA_MINIMA}`}</p>}
         </div>
         {sel("canales", "Canales", CANALES)}
         {sel("objetivo", "Objetivo", OBJETIVOS)}

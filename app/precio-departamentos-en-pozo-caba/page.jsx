@@ -133,6 +133,7 @@ export default async function PrecioPozoPage() {
       <h2 className="font-headline-sm text-headline-sm text-primary mt-12 mb-2">Metodología</h2>
       <p className="text-body-md text-on-surface-variant">Usamos la <strong>mediana</strong> del USD/m² de lista de cada proyecto activo en pozo o en construcción, agrupado por barrio. Solo mostramos barrios con 3 o más proyectos. No incluye descuentos negociados, cocheras ni ajustes por CAC posteriores. El índice se recalcula todos los días a partir del catálogo.</p>
 
+      <p className="mt-10 text-[14px] text-on-surface-variant">¿Cómo evolucionó mes a mes? Mirá el <Link href="/indice-precios-pozo/" className="text-secondary underline">índice mensual de precios en pozo</Link> o calculá si una unidad <Link href="/calculadora-precio-m2/" className="text-secondary underline">está cara para su barrio</Link>.</p>
       <Faq items={faq} title="Preguntas frecuentes" />
       <div className="mt-12"><AlertaCTA fuente="precio-pozo" /></div>
     </Container>

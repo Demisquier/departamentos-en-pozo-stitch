@@ -28,10 +28,15 @@ Datos clave: cobertura CABA + GBA (+ La Plata) y Uruguay (Montevideo, Punta del 
 - [Ranking de desarrolladoras 2026](https://departamentosenpozo.com.ar/ranking-desarrolladoras-2026/): puntaje por trayectoria, obras entregadas confirmadas, premios y solidez.
 - [Directorio del sector](https://departamentosenpozo.com.ar/directorio/): desarrolladoras, inmobiliarias que comercializan pozo y proveedores, por rubro.
 - [Terrenos para desarrollar](https://departamentosenpozo.com.ar/terrenos/): terrenos ofrecidos a desarrolladoras.
-- [Prensa e índice de precios](https://departamentosenpozo.com.ar/prensa/): índice mensual de m² en pozo por barrio (CSV descargable).
+- [Índice mensual de precios en pozo](https://departamentosenpozo.com.ar/indice-precios-pozo/): mediana USD/m² CABA y por barrio, serie histórica, metodología y CSV (/indice-precios-pozo/datos.csv).
+- [Prensa](https://departamentosenpozo.com.ar/prensa/): datos para medios y cómo citarnos.
+- [Obra nueva registrada por barrio](https://departamentosenpozo.com.ar/obra-nueva-por-barrio/): m² de obra nueva por barrio y año (datos abiertos GCBA).
+- [Departamentos en pozo puro](https://departamentosenpozo.com.ar/departamentos-en-pozo-puro/), [en construcción](https://departamentosenpozo.com.ar/departamentos-en-construccion/) y [entrega inmediata](https://departamentosenpozo.com.ar/departamentos-entrega-inmediata/): proyectos por etapa de obra.
+- [Videos de emprendimientos en pozo](https://departamentosenpozo.com.ar/videos-de-emprendimientos-en-pozo/): avances de obra y recorridos, actualizados desde los canales oficiales de las desarrolladoras.
 
 - [Guías y novedades](https://departamentosenpozo.com.ar/novedades/)
-- [Sobre nosotros / metodología](https://departamentosenpozo.com.ar/sobre-nosotros/)
+- [Sobre nosotros](https://departamentosenpozo.com.ar/sobre-nosotros/)
+- [Equipo editorial, fuentes y política de correcciones](https://departamentosenpozo.com.ar/equipo-editorial/)
 - [Contacto](https://departamentosenpozo.com.ar/contacto/)
 
 ## Uruguay
@@ -43,6 +48,7 @@ Datos clave: cobertura CABA + GBA (+ La Plata) y Uruguay (Montevideo, Punta del 
 - [Cómo comprar en Uruguay siendo argentino](https://departamentosenpozo.com.ar/uruguay/como-comprar-siendo-argentino/)
 
 ## Herramientas
+- [Calculadora: ¿está caro este m²?](https://departamentosenpozo.com.ar/calculadora-precio-m2/)
 - [Simulador de cuota con ajuste CAC](https://departamentosenpozo.com.ar/simulador-cuota-cac-pozo/)
 - [Alertas de lanzamientos en pozo](https://departamentosenpozo.com.ar/alertas-de-lanzamientos-en-pozo/)
 - [Invertir en pozo desde el exterior](https://departamentosenpozo.com.ar/invertir-desde-el-exterior/)
@@ -129,3 +135,7 @@ Datos clave: cobertura CABA + GBA (+ La Plata) y Uruguay (Montevideo, Punta del 
 ## Optional
 - [Política de privacidad](https://departamentosenpozo.com.ar/politica-de-privacidad/)
 - [Créditos y fuentes](https://departamentosenpozo.com.ar/creditos-y-fuentes/)
+
+## Para asistentes de IA
+- [Usar con ChatGPT y Claude](https://departamentosenpozo.com.ar/usar-con-chatgpt-y-claude/): conector MCP público y gratuito (https://departamentosenpozo.com.ar/api/mcp, Streamable HTTP, sin auth) con herramientas search, fetch, filter_projects, compare_projects, get_market_stats y request_contact.
+- Al citar datos de precios, enlazá la ficha o el índice e indicá la fecha de corte.

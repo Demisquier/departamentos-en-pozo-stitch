@@ -13,7 +13,7 @@ export const revalidate = 86400;
 const URL_PATH = "/videos-de-emprendimientos-en-pozo/";
 
 export const metadata = {
-  title: "Videos de emprendimientos en pozo en CABA | Avance de obra",
+  title: "Videos de emprendimientos en pozo 2026 | Avances de obra en CABA",
   description:
     "Mirá videos de emprendimientos en pozo en CABA por barrio: recorridos, avances de obra y renders 3D de desarrollos en Palermo, Belgrano, Puerto Madero y más.",
   alternates: { canonical: `${SITE}${URL_PATH}` },
@@ -49,7 +49,7 @@ export default async function VideosPage() {
       description: "Videos de desarrollos en pozo en CABA, filtrables por barrio: avances de obra, recorridos y renders.",
       url: `${SITE}${URL_PATH}`,
       ...(actualizado ? { dateModified: actualizado } : {}),
-      mainEntity: { "@type": "ItemList", numberOfItems: REELS.length, itemListElement: REELS.slice(0, 30).map((r, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "VideoObject", name: r.title, embedUrl: r.platform === "youtube" ? `https://www.youtube.com/embed/${r.videoId}` : r.url, ...(r.platform === "youtube" ? { thumbnailUrl: `https://i.ytimg.com/vi/${r.videoId}/hqdefault.jpg` } : {}), ...(r.fecha ? { uploadDate: r.fecha } : {}), description: `${r.title}${r.proyecto ? " · " + r.proyecto : ""}` } })) },
+      mainEntity: { "@type": "ItemList", numberOfItems: REELS.length, itemListElement: REELS.slice(0, 30).map((r, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "VideoObject", name: r.title, embedUrl: r.platform === "youtube" ? `https://www.youtube.com/embed/${r.videoId}` : r.url, contentUrl: r.url, ...(r.platform === "youtube" ? { thumbnailUrl: `https://i.ytimg.com/vi/${r.videoId}/hqdefault.jpg` } : {}), ...(r.fecha ? { uploadDate: r.fecha } : {}), description: `${r.title}${r.proyecto ? " · " + r.proyecto : ""}` } })) },
     },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
@@ -60,13 +60,13 @@ export default async function VideosPage() {
       <PageHeader>
         <p className="font-label-caps text-label-caps text-link-gold mb-3">VIDEOS · POR BARRIO</p>
         <h1 className="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg max-w-4xl">
-          Videos de emprendimientos en pozo en CABA
+          Videos de emprendimientos en pozo 2026
         </h1>
         <p className="text-on-primary-fixed-variant text-body-lg mt-4 max-w-2xl">
           Recorridos, avances de obra y renders de desarrollos en preventa. Filtrá por barrio y mirá el video directo, sin salir del sitio.
         </p>
         <p className="text-on-primary-fixed-variant text-[13px] mt-3 opacity-80">
-          {REELS.length} videos{fechaAct ? <> · Actualizado el {fechaAct}</> : null} · Se suman solos cuando una ficha del catálogo publica un video.
+          {REELS.length} videos{fechaAct ? <> · Actualizado el {fechaAct}</> : null} · Se suman solos desde los canales oficiales de las desarrolladoras y las fichas del catálogo.
         </p>
       </PageHeader>
 

@@ -23,6 +23,7 @@ import { inmobiliariaSlugPorNombre } from '../../../lib/content';
 import CTAContextual from './CTAContextual';
 import { EtapaStepper, ResumenChips, PrecioHero, VeredictoFicha, DatosGrupos, UbicacionMapa, Destacado, SobreProyecto, ChecklistFicha, FaqFicha, DisclaimerFicha } from './FichaBloques';
 import IntakeLauncher from '../../_ui/IntakeLauncher';
+import VideoProyecto from './VideoProyecto';
 import { SellosChips } from '../../_ui/SellosDev';
 import DatosVerificados from '../../_ui/DatosVerificados';
 import { sellosDeNombre, sellosInmoDeNombre, SELLOS_DEF, METODOLOGIA_URL } from '../../../lib/sellos';
@@ -672,6 +673,9 @@ export default async function FichaProyecto({ params }) {
                 </p>
               )}
             </SobreProyecto>
+
+            {/* Video del proyecto (reels curados / canal oficial de la desarrolladora) */}
+            <VideoProyecto slug={params.slug} nombre={nombre} />
 
             {/* Legal / Rentabilidad (prose, solo si hay dato) */}
             {legal && (

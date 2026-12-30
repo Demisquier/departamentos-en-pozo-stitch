@@ -14,7 +14,7 @@ export default function robots() {
       { userAgent: "*", allow: "/", disallow: PRIVADAS },
       { userAgent: AI_BOTS, allow: "/", disallow: PRIVADAS },
     ],
-    sitemap: `${SITE}/sitemap.xml`,
+    sitemap: [`${SITE}/sitemap.xml`, `${SITE}/video-sitemap.xml`],
     host: SITE,
   };
 }
